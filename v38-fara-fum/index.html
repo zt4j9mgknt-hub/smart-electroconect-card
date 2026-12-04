@@ -215,3 +215,131 @@
   </div>
 </div>
 
+<div id="fum" aria-hidden="true"><video id="fumv" muted playsinline preload="none" poster="img/fum-poster.jpg" disablepictureinpicture disableremoteplayback tabindex="-1"><source src="img/fum.mp4" type="video/mp4"><source src="img/fum.webm" type="video/webm"></video></div>
+<div class="dock" id="dock">
+  <nav class="acts" aria-label="Contact">
+    <a class="act" href="tel:+40757921612"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></svg></i>Sună</a>
+    <a class="act" href="https://wa.me/40757921612"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 8 19.1z"/><path d="M9.2 8.5c.4 2.7 2.6 5 5.3 5.4"/></svg></i>WhatsApp</a>
+    <a class="act" href="mailto:office@smartelectroconect.ro"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></i>E-mail</a>
+  </nav>
+  <a class="save" href="farkas-sebastian.vcf" download="Farkas Sebastian - Smart Electroconect.vcf">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 19.5a6.3 6.3 0 0 1 12.4 0M19 8v6M16 11h6"/></svg>
+    Salvează în contacte
+  </a>
+  <p class="svc"><span class="r"><i>instalații electrice</i><b>·</b> <i>automatizări</i><b>·</b> <i>smart home</i><b>·</b> <i>CCTV</i><b>·</b> <i>interfonie</i></span><span class="r"><i>detecție efracție</i><b>·</b> <i>detecție incendiu</i><b>·</b> <i>stații de încărcare EV</i></span></p>
+  <footer><span>SC SMART ELECTROCONECT SRL</span><span>CUI RO44353721 · J12/2580/2021</span></footer>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<script>
+  (function () {
+    var b = document.body, c = document.getElementById('carte'), dock = document.getElementById('dock');
+    var q = location.search, t1 = null, t2 = null;
+    var linistit = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* încadrarea pozei (fracțiuni din poza 1600 × 2400, măsurate pe grilă):
+       cocktailul x < 0,435 până la y 0,62; lampa y < 0,48; whisky x 0,565–0,86, baza la y 0,64.
+       Cadrul începe la y 0,49 și la x ≥ 0,445, deci cocktailul și lampa nu intră la nicio dimensiune. */
+    var bg = document.getElementById('bg'), foto = document.getElementById('foto'), fumv = document.getElementById('fumv');
+    var Y0 = 0.49, XMIN = 0.445, Z = 1.2, WHB = 0.64;
+    function aseaza() {
+      var H = window.innerHeight, W = window.innerWidth, BW = bg.clientWidth;
+      var s = Z * H / ((1 - Y0) * 2400);                   /* px ecran pe px poză (ușor mărit) */
+      if (BW / s > (1 - XMIN) * 1600) s = BW / ((1 - XMIN) * 1600);
+      var xl = XMIN;                                        /* marginea stângă lipită de limita cocktailului: whisky-ul cade în dreapta */
+      foto.style.width = (1600 * s) + 'px'; foto.style.height = (2400 * s) + 'px';
+      foto.style.left = (-xl * 1600 * s) + 'px'; foto.style.top = (-Y0 * 2400 * s) + 'px';
+      b.style.setProperty('--whX', ((0.712 - xl) * 1600 * s) + 'px');   /* centrul paharului (x 0,565–0,86) */
+      b.style.setProperty('--whW', (0.30 * 1600 * s) + 'px');
+      b.style.setProperty('--whY', ((0.60 - Y0) * 2400 * s) + 'px');
+      /* fumul (v3.6): baza firelor la buza paharului de whisky, coloana urcă spre întunericul de sus */
+      var fx = (0.712 - xl - 0.12 * 0.30) * 1600 * s, fy = (0.60 - Y0 + 0.08 * 0.30 * 1600 / 2400) * 2400 * s;
+      var fh = fy * 1.35, fw = fh * 2 / 3;
+      fumv.style.width = fw + 'px'; fumv.style.height = fh + 'px';
+      fumv.style.left = (fx - fw / 2) + 'px'; fumv.style.top = (fy + 0.15 * fh - fh) + 'px';
+
+      var cw = Math.min(W - 48, 360), ch = cw * 55 / 85;
+      var top = dock.getBoundingClientRect().top;
+      var baza = (WHB - Y0) * 2400 * s + 6;                 /* baza paharului de whisky pe ecran */
+      var up = Math.max(ch / 2 + 16, top / 2 - 6);
+      b.style.setProperty('--upY', up + 'px');
+      /* cartea culcată: în fața whisky-ului, centrată în spațiul liber de deasupra butoanelor */
+      var sus = b.classList.contains('sus');
+      b.classList.add('fara-anim'); b.classList.remove('sus');
+      var sc = Math.min(0.8, (H * 0.34) / cw), lie = (baza + top) / 2, r;
+      for (var i = 0; i < 14; i++) {
+        b.style.setProperty('--lieS', sc); b.style.setProperty('--lieY', lie + 'px');
+        r = c.getBoundingClientRect();
+        var liber = (top - 10) - baza, h = r.bottom - r.top;
+        if (h > liber && sc > 0.4) { sc -= 0.03; continue; }
+        lie += (baza + (liber - h) * 0.45) - r.top;          /* puțin peste mijlocul spațiului liber */
+      }
+      b.style.setProperty('--lieY', lie + 'px');
+      r = c.getBoundingClientRect();
+      b.style.setProperty('--spY', ((r.top + r.bottom) / 2) + 'px');
+      b.style.setProperty('--spW', Math.max(260, (r.right - r.left) * 1.25) + 'px');
+      b.style.setProperty('--spH', Math.max(140, (r.bottom - r.top) * 1.6) + 'px');
+      if (sus) b.classList.add('sus');
+      void c.offsetWidth; b.classList.remove('fara-anim');
+    }
+    aseaza();
+    window.addEventListener('resize', aseaza);
+
+    /* impulsul de lumină prin cupru: o singură trecere, apoi se stinge */
+    var cuF = document.getElementById('cuF'), cuB = document.getElementById('cuB'), t3 = null;
+    function puls(el) { if (!el || linistit) return;   /* v3.8: fără circuite, deci fără impuls */ el.classList.remove('puls'); void el.getBoundingClientRect(); el.classList.add('puls'); }
+    function ridica() {
+      clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); b.classList.add('sus');
+      setTimeout(function () { puls(cuF); }, 350);                     /* pe față, cât se ridică */
+      t2 = setTimeout(function () { b.classList.add('spate'); t3 = setTimeout(function () { puls(cuB); }, 1000); }, linistit ? 0 : 1500);
+    }
+    function pune() { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); b.classList.remove('spate'); t2 = setTimeout(function () { b.classList.remove('sus'); }, linistit ? 0 : 900); }
+    /* atingere: pe masă o ridică; pe spate trimite impulsul; atingerea în afara cărții o pune înapoi pe masă */
+    function atinge() {
+      if (!b.classList.contains('sus')) ridica();
+      else if (b.classList.contains('spate')) puls(cuB);
+    }
+    c.addEventListener('click', function (e) { e.stopPropagation(); atinge(); });
+    c.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); atinge(); }
+      if (e.key === 'Escape' && b.classList.contains('sus')) pune();
+    });
+    document.addEventListener('click', function (e) {
+      if (b.classList.contains('sus') && !e.target.closest('#dock')) pune();
+    });
+
+    /* reflexia de pe cupru urmărește înclinarea telefonului (doar unde nu se cere permisiune; pe iOS rămâne statică) */
+    var hl = document.getElementById('cuHl'), tx = -6, ty = 0, gx = -6, gy = 0, rf = 0;
+    function misca() { rf = 0; tx += (gx - tx) * 0.25; ty += (gy - ty) * 0.25; hl.setAttribute('gradientTransform', 'translate(' + tx.toFixed(2) + ' ' + ty.toFixed(2) + ')');
+      if (Math.abs(gx - tx) > 0.05 || Math.abs(gy - ty) > 0.05) rf = requestAnimationFrame(misca); }
+    if (!linistit && window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+      window.addEventListener('deviceorientation', function (e) {
+        if (e.gamma == null) return;
+        gx = Math.max(-30, Math.min(30, e.gamma)) * 0.9;
+        gy = Math.max(-25, Math.min(25, (e.beta || 45) - 45)) * 0.5;
+        if (!rf) rf = requestAnimationFrame(misca);
+      });
+    }
+
+    /* ---------- FUM v3.6: video real în buclă (muted + playsinline = pornește singur și pe iOS) ----------
+       la prefers-reduced-motion nu rulează deloc (stratul e ascuns în CSS, iar aici se oprește și nu se mai încarcă). */
+    (function () {
+      var v = fumv; if (!v) return;
+      v.muted = true; v.defaultMuted = true;
+      if (linistit) { v.removeAttribute('autoplay'); v.preload = 'none'; try { v.pause(); } catch (e) {} return; }
+      function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      if (v.readyState >= 2) play(); else v.addEventListener('loadeddata', play, { once: true });
+      /* dacă browserul a blocat pornirea automată (ex. economisire baterie), pornește la prima atingere */
+      document.addEventListener('touchstart', function () { if (v.paused) play(); }, { once: true, passive: true });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && v.paused) play(); });
+      window.__fumV36 = 'video';
+    })();
+
+    if (/spate/.test(q)) { b.classList.add('fara-anim'); b.classList.add('sus'); b.classList.add('spate'); if (/puls/.test(q)) puls(cuB); return; }
+    if (/masa|fata/.test(q)) return;
+    /* automat: după ~2 s cartea se ridică de pe masă și se întoarce */
+    t1 = setTimeout(ridica, 2000);
+  })();
+</script>
+</body>
+</html>
