@@ -100,8 +100,22 @@
   }
   .band{position:absolute;left:calc(var(--u)*4);top:calc(var(--u)*7);bottom:calc(var(--u)*7);width:1px;
     background:linear-gradient(180deg,transparent,rgba(0,168,232,.55) 25%,rgba(0,168,232,.55) 75%,transparent)}
-  .wm{position:absolute;right:calc(var(--u)*-7);bottom:calc(var(--u)*-9);width:calc(var(--u)*46);height:auto;opacity:.06;pointer-events:none}
-  .wm *{fill:none;stroke:#7FD3F5;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  /* ---------- CIRCUITE DE CUPRU (v3.4): trasee PCB pe ambele fețe ---------- */
+  .cu{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .cu .sh{stroke:#000;stroke-width:.42;opacity:.35;transform:translate(0,.2px)}
+  .cu .bz{stroke:url(#cuG);stroke-width:.3}
+  .cu .hl{stroke:url(#cuHl);stroke-width:.3}
+  .cu .pd{fill:url(#cuG)}
+  .cu .vi{fill:none;stroke:url(#cuG);stroke-width:.3}
+  .cu .pl{stroke:url(#cuP);stroke-width:.45;stroke-dasharray:9 130;stroke-dashoffset:9;opacity:0}
+  .cuB .bz,.cuB .pd,.cuB .vi{opacity:.42}
+  .cuF .bz,.cuF .pd,.cuF .vi{opacity:.30}
+  .cuB .hl{opacity:.5} .cuF .hl{opacity:.38}
+  .cu.puls .pl{animation:puls 1.5s cubic-bezier(.45,0,.3,1) forwards}
+  @keyframes puls{0%{stroke-dashoffset:9;opacity:0}10%{opacity:1}70%{opacity:.85}100%{stroke-dashoffset:-100;opacity:0}}
+  /* fumul: canvas mic, doar în conul de lumină */
+  #fum{position:absolute;inset:0;z-index:2;width:100%;height:100%;opacity:.12;mix-blend-mode:screen;transition:filter 1.3s,opacity 1.3s}
+  body.sus #fum{filter:blur(3px);opacity:.07}
   .blogo{position:absolute;right:calc(var(--u)*5);top:calc(var(--u)*4.6);width:calc(var(--u)*16);height:auto}
   .back .col{position:absolute;left:calc(var(--u)*9);right:calc(var(--u)*5);top:calc(var(--u)*8)}
   .nm{font-size:clamp(19px,calc(var(--u)*5.5),24px);font-weight:600;line-height:1.12;letter-spacing:-.015em;color:#F2F5F9;
@@ -159,28 +173,45 @@
   }
   body.fara-anim *,body.fara-anim *::before,body.fara-anim *::after{transition:none!important}
   @media (prefers-reduced-motion:reduce){
-    .lift,.card,.shadow,.face,.face::before,.face::after,.bg img,.beam,.act i,.save{transition:none!important}
+    .lift,.card,.shadow,.face,.face::before,.face::after,.bg img,.beam,#fum,.act i,.save{transition:none!important}
+    .cu.puls .pl{animation:none}
   }
 </style>
 </head>
 <body>
-<div class="bg" id="bg" aria-hidden="true"><img id="foto" src="img/lounge-masa.webp" alt="" width="1600" height="2400" fetchpriority="high"><div class="beam"></div></div>
+<div class="bg" id="bg" aria-hidden="true"><img id="foto" src="img/lounge-masa.webp" alt="" width="1600" height="2400" fetchpriority="high"><div class="beam"></div><canvas id="fum"></canvas></div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="cuG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="85" y2="55">
+      <stop offset="0" stop-color="#B87333"/><stop offset=".5" stop-color="#8C5A2B"/><stop offset="1" stop-color="#D4955A"/>
+    </linearGradient>
+    <linearGradient id="cuHl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="85" y2="55" gradientTransform="translate(-6 0)">
+      <stop offset="0" stop-color="#FFE6C2" stop-opacity="0"/><stop offset=".40" stop-color="#FFE6C2" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#FFE9C8" stop-opacity=".9"/>
+      <stop offset=".60" stop-color="#FFE6C2" stop-opacity="0"/><stop offset="1" stop-color="#FFE6C2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cuP" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="85" y2="55">
+      <stop offset="0" stop-color="#FFF1D6"/><stop offset=".5" stop-color="#F3C27E"/><stop offset="1" stop-color="#FFE2AE"/>
+    </linearGradient>
+  </defs>
+</svg>
 <div class="world">
   <div class="lift" id="carte" role="button" tabindex="0" aria-label="Carte de vizită – atinge pentru a o ridica și a o întoarce">
     <div class="shadow" aria-hidden="true"></div>
     <div class="card">
       <div class="face front">
+        <svg class="cu cuF" id="cuF" viewBox="0 0 85 55" preserveAspectRatio="none" aria-hidden="true">
+          <defs><g id="cuFt"><path d="M19 18H13L7 12V0" pathLength="100"/><path d="M66 18H72L78 12V0" pathLength="100"/><path d="M66 33H72L78 39V55" pathLength="100"/><path d="M19 33H13L7 39V55" pathLength="100"/><path d="M66 25.5H85" pathLength="100"/></g></defs>
+          <use href="#cuFt" class="sh"/><use href="#cuFt" class="bz"/><use href="#cuFt" class="hl"/><circle class="pd" cx="19" cy="18" r=".6"/><circle class="pd" cx="66" cy="18" r=".6"/><circle class="pd" cx="66" cy="33" r=".6"/><circle class="pd" cx="19" cy="33" r=".6"/><circle class="pd" cx="66" cy="25.5" r=".6"/><circle class="vi" cx="78" cy="47" r=".85"/><circle class="vi" cx="7" cy="47" r=".85"/><circle class="vi" cx="80" cy="25.5" r=".85"/><use href="#cuFt" class="pl"/>
+        </svg>
         <img class="logo" src="logo.png" alt="Smart Electroconect" width="1200" height="796">
         <div class="rule"></div>
       </div>
       <div class="face back">
-        <svg class="wm" viewBox="0 0 200 150" aria-hidden="true">
-          <path d="M8 104L100 18l92 86"/><path d="M38 76V40h14v24"/>
-          <path d="M70 86h40l12-12h28"/><circle cx="154" cy="74" r="4.5"/>
-          <path d="M78 104h66"/><circle cx="74" cy="104" r="4.5"/><circle cx="148" cy="104" r="4.5"/>
-          <path d="M84 66h26l14 14"/><circle cx="80" cy="66" r="4.5"/>
-          <path d="M104 44l18 18v10"/><circle cx="101" cy="41" r="4.5"/>
+        <svg class="cu cuB" id="cuB" viewBox="0 0 85 55" preserveAspectRatio="none" aria-hidden="true">
+          <defs><g id="cuBt"><path d="M74 16.5V23L78 27V39L83 44H85" pathLength="100"/><path d="M74 16.5V23L78 27V47L82 51V55" pathLength="100"/><path d="M68 16.5V26L71 29V37L66 42H48" pathLength="100"/><path d="M68 16.5V26L71 29V48L74 51V55" pathLength="100"/><path d="M80 12H82.5L85 9.5" pathLength="100"/><path d="M68 20H62L59 23H55" pathLength="100"/></g></defs>
+          <use href="#cuBt" class="sh"/><use href="#cuBt" class="bz"/><use href="#cuBt" class="hl"/><circle class="pd" cx="74" cy="16.5" r=".6"/><circle class="pd" cx="68" cy="16.5" r=".6"/><circle class="pd" cx="80" cy="12" r=".6"/><circle class="vi" cx="48" cy="42" r=".85"/><circle class="vi" cx="55" cy="23" r=".85"/><circle class="vi" cx="78" cy="33" r=".85"/><use href="#cuBt" class="pl"/>
         </svg>
         <div class="band" aria-hidden="true"></div>
         <img class="blogo" src="logo.png" alt="Smart Electroconect" width="1200" height="796">
@@ -234,6 +265,9 @@
       var xl = XMIN;                                        /* marginea stângă lipită de limita cocktailului: whisky-ul cade în dreapta */
       foto.style.width = (1600 * s) + 'px'; foto.style.height = (2400 * s) + 'px';
       foto.style.left = (-xl * 1600 * s) + 'px'; foto.style.top = (-Y0 * 2400 * s) + 'px';
+      b.style.setProperty('--whX', ((0.712 - xl) * 1600 * s) + 'px');   /* centrul paharului (x 0,565–0,86) */
+      b.style.setProperty('--whW', (0.30 * 1600 * s) + 'px');
+      b.style.setProperty('--whY', ((0.60 - Y0) * 2400 * s) + 'px');
 
       var cw = Math.min(W - 48, 360), ch = cw * 55 / 85;
       var top = dock.getBoundingClientRect().top;
@@ -262,13 +296,100 @@
     aseaza();
     window.addEventListener('resize', aseaza);
 
-    function ridica() { clearTimeout(t1); clearTimeout(t2); b.classList.add('sus'); t2 = setTimeout(function () { b.classList.add('spate'); }, linistit ? 0 : 850); }
-    function pune()   { clearTimeout(t1); clearTimeout(t2); b.classList.remove('spate'); t2 = setTimeout(function () { b.classList.remove('sus'); }, linistit ? 0 : 900); }
-    function comuta() { if (b.classList.contains('sus')) pune(); else ridica(); }
-    c.addEventListener('click', comuta);
-    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); comuta(); } });
+    /* impulsul de lumină prin cupru: o singură trecere, apoi se stinge */
+    var cuF = document.getElementById('cuF'), cuB = document.getElementById('cuB'), t3 = null;
+    function puls(el) { if (linistit) return; el.classList.remove('puls'); void el.getBoundingClientRect(); el.classList.add('puls'); }
+    function ridica() {
+      clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); b.classList.add('sus');
+      setTimeout(function () { puls(cuF); }, 350);                     /* pe față, cât se ridică */
+      t2 = setTimeout(function () { b.classList.add('spate'); t3 = setTimeout(function () { puls(cuB); }, 1000); }, linistit ? 0 : 1500);
+    }
+    function pune() { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); b.classList.remove('spate'); t2 = setTimeout(function () { b.classList.remove('sus'); }, linistit ? 0 : 900); }
+    /* atingere: pe masă o ridică; pe spate trimite impulsul; atingerea în afara cărții o pune înapoi pe masă */
+    function atinge() {
+      if (!b.classList.contains('sus')) ridica();
+      else if (b.classList.contains('spate')) puls(cuB);
+    }
+    c.addEventListener('click', function (e) { e.stopPropagation(); atinge(); });
+    c.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); atinge(); }
+      if (e.key === 'Escape' && b.classList.contains('sus')) pune();
+    });
+    document.addEventListener('click', function (e) {
+      if (b.classList.contains('sus') && !e.target.closest('#dock')) pune();
+    });
 
-    if (/spate/.test(q)) { b.classList.add('fara-anim'); b.classList.add('sus'); b.classList.add('spate'); return; }
+    /* reflexia de pe cupru urmărește înclinarea telefonului (doar unde nu se cere permisiune; pe iOS rămâne statică) */
+    var hl = document.getElementById('cuHl'), tx = -6, ty = 0, gx = -6, gy = 0, rf = 0;
+    function misca() { rf = 0; tx += (gx - tx) * 0.25; ty += (gy - ty) * 0.25; hl.setAttribute('gradientTransform', 'translate(' + tx.toFixed(2) + ' ' + ty.toFixed(2) + ')');
+      if (Math.abs(gx - tx) > 0.05 || Math.abs(gy - ty) > 0.05) rf = requestAnimationFrame(misca); }
+    if (!linistit && window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+      window.addEventListener('deviceorientation', function (e) {
+        if (e.gamma == null) return;
+        gx = Math.max(-30, Math.min(30, e.gamma)) * 0.9;
+        gy = Math.max(-25, Math.min(25, (e.beta || 45) - 45)) * 0.5;
+        if (!rf) rf = requestAnimationFrame(misca);
+      });
+    }
+
+    /* ---------- FUM de lounge: textură de turbulență randată o dată, apoi doar deplasată (≤ 30 fps) ---------- */
+    (function () {
+      var cv = document.getElementById('fum'), ctx = cv.getContext('2d'), K = 3, W, H, mA, mB, bufB, pA, pB, gata = 0, rid = 0, ult = 0, t0 = performance.now();
+      function tex(ty, bf, seed, oct, a, bb) {
+        var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512'><filter id='f' x='0' y='0' width='100%' height='100%'>" +
+          "<feTurbulence type='" + ty + "' baseFrequency='" + bf + "' numOctaves='" + oct + "' seed='" + seed + "' stitchTiles='stitch'/>" +
+          "<feColorMatrix values='0 0 0 0 1  0 0 0 0 .94  0 0 0 0 .86  " + a + " 0 0 0 " + bb + "'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>";
+        var im = new Image(); im.onload = function () { gata++; if (gata === 2) porneste(); }; im.src = 'data:image/svg+xml,' + encodeURIComponent(svg); return im;
+      }
+      /* „turbulence” dă filamente subțiri, ca fumul de trabuc; pragul lasă doar firele, fără „nori” */
+      var iA = tex('turbulence', '0.006 0.011', 7, 4, 4.0, -1.25), iB = tex('turbulence', '0.018 0.006', 3, 3, 4.2, -1.40);
+      function masti() {
+        W = Math.max(1, Math.round(cv.clientWidth / K)); H = Math.max(1, Math.round(cv.clientHeight / K)); cv.width = W; cv.height = H;
+        var st = getComputedStyle(b), spY = parseFloat(st.getPropertyValue('--spY')) / K, spW = parseFloat(st.getPropertyValue('--spW')) / K;
+        /* conul de lumină: de la spot în sus, tot mai îngust */
+        mA = document.createElement('canvas'); mA.width = W; mA.height = H; var m = mA.getContext('2d');
+        m.save(); m.translate(W / 2, spY * 0.62); m.scale(spW * 0.62, spY * 0.78);
+        var g = m.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.55, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        m.fillStyle = g; m.beginPath(); m.arc(0, 0, 1, 0, 7); m.fill(); m.restore();
+        /* firele de lângă paharul de whisky (poziția vine din încadrarea pozei) */
+        var px = parseFloat(st.getPropertyValue('--whX')) / K, pw = parseFloat(st.getPropertyValue('--whW')) / K, py = parseFloat(st.getPropertyValue('--whY')) / K;
+        mB = document.createElement('canvas'); mB.width = W; mB.height = H; m = mB.getContext('2d');
+        m.save(); m.translate(px, py); m.scale(pw * 0.55, py * 0.9);
+        g = m.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(0,0,0,.9)'); g.addColorStop(.6, 'rgba(0,0,0,.35)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        m.fillStyle = g; m.beginPath(); m.arc(0, 0, 1, 0, 7); m.fill(); m.restore();
+        bufB = document.createElement('canvas'); bufB.width = W; bufB.height = H;
+      }
+      function strat(c2, p, x, y, sc, a) {
+        var mtx = new DOMMatrix([sc, 0, 0, sc, x, y]); p.setTransform(mtx);
+        c2.globalAlpha = a; c2.fillStyle = p; c2.fillRect(0, 0, W, H);
+      }
+      function cadru(t) {
+        var s = (t - t0) / 1000;
+        ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H);
+        /* două straturi care alunecă diferit: fumul „se rescrie” încet, organic */
+        strat(ctx, pA, s * 1.6, -s * 2.2, 0.55, 0.75);
+        strat(ctx, pA, -s * 1.1 + 170, -s * 3.4 + 90, 0.8, 0.55);
+        ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(mA, 0, 0);
+        var c2 = bufB.getContext('2d'); c2.globalCompositeOperation = 'source-over'; c2.clearRect(0, 0, W, H);
+        strat(c2, pB, Math.sin(s * 0.35) * 4, -s * 6, 0.5, 0.8);
+        strat(c2, pB, Math.sin(s * 0.27 + 2) * 5 + 60, -s * 4.2 + 30, 0.7, 0.5);
+        c2.globalAlpha = 1; c2.globalCompositeOperation = 'destination-in'; c2.drawImage(mB, 0, 0);
+        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 0.8; ctx.drawImage(bufB, 0, 0); ctx.globalAlpha = 1;
+      }
+      function bucla(t) { rid = requestAnimationFrame(bucla); if (t - ult < 33) return; ult = t; cadru(t); }
+      function porneste() {
+        pA = ctx.createPattern(iA, 'repeat'); pB = ctx.createPattern(iB, 'repeat'); masti();
+        if (linistit) { cadru(t0 + 20000); return; }          /* fără mișcare: un cadru static */
+        rid = requestAnimationFrame(bucla);
+      }
+      document.addEventListener('visibilitychange', function () {
+        if (linistit || gata < 2) return;
+        if (document.hidden) { cancelAnimationFrame(rid); rid = 0; } else if (!rid) { rid = requestAnimationFrame(bucla); }
+      });
+      window.addEventListener('resize', function () { if (gata === 2) { masti(); if (linistit) cadru(t0 + 20000); } });
+    })();
+
+    if (/spate/.test(q)) { b.classList.add('fara-anim'); b.classList.add('sus'); b.classList.add('spate'); if (/puls/.test(q)) puls(cuB); return; }
     if (/masa|fata/.test(q)) return;
     /* automat: după ~2 s cartea se ridică de pe masă și se întoarce */
     t1 = setTimeout(ridica, 2000);
