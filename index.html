@@ -113,9 +113,10 @@
   .cuB .hl{opacity:.5} .cuF .hl{opacity:.38}
   .cu.puls .pl{animation:puls 1.5s cubic-bezier(.45,0,.3,1) forwards}
   @keyframes puls{0%{stroke-dashoffset:9;opacity:0}10%{opacity:1}70%{opacity:.85}100%{stroke-dashoffset:-100;opacity:0}}
-  /* fumul: canvas mic, doar în conul de lumină */
-  #fum{position:absolute;inset:0;z-index:2;width:100%;height:100%;opacity:.12;mix-blend-mode:screen;transition:filter 1.3s,opacity 1.3s}
-  body.sus #fum{filter:blur(3px);opacity:.07}
+  /* fumul (v3.5): strat propriu peste scenă, sub butoane; canvas la ½ rezoluție, opacitatea locală e calculată în JS */
+  #fum{position:fixed;top:0;bottom:0;left:50%;width:100%;height:100%;transform:translateX(-50%);z-index:3;pointer-events:none;transition:opacity 1.3s}
+  @media (min-aspect-ratio:2/3){#fum{width:66.667vh}}
+  body.sus #fum{opacity:.8}
   .blogo{position:absolute;right:calc(var(--u)*5);top:calc(var(--u)*4.6);width:calc(var(--u)*16);height:auto}
   .back .col{position:absolute;left:calc(var(--u)*9);right:calc(var(--u)*5);top:calc(var(--u)*8)}
   .nm{font-size:clamp(19px,calc(var(--u)*5.5),24px);font-weight:600;line-height:1.12;letter-spacing:-.015em;color:#F2F5F9;
@@ -179,7 +180,7 @@
 </style>
 </head>
 <body>
-<div class="bg" id="bg" aria-hidden="true"><img id="foto" src="img/lounge-masa.webp" alt="" width="1600" height="2400" fetchpriority="high"><div class="beam"></div><canvas id="fum"></canvas></div>
+<div class="bg" id="bg" aria-hidden="true"><img id="foto" src="img/lounge-masa.webp" alt="" width="1600" height="2400" fetchpriority="high"><div class="beam"></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -232,6 +233,7 @@
   </div>
 </div>
 
+<canvas id="fum" aria-hidden="true"></canvas>
 <div class="dock" id="dock">
   <nav class="acts" aria-label="Contact">
     <a class="act" href="tel:+40757921612"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></svg></i>Sună</a>
@@ -332,61 +334,117 @@
       });
     }
 
-    /* ---------- FUM de lounge: textură de turbulență randată o dată, apoi doar deplasată (≤ 30 fps) ---------- */
+    /* ---------- FUM v3.5: fum de trabuc în spotul de bar, luminat doar de spot (½ rezoluție, ≤ 30 fps) ----------
+       densitatea se desenează într-un tampon (0…1), se înmulțește cu lumina spotului, apoi se pune pe ecran cu FUM_MAX;
+       peste carte rămâne cel mult FUM_CARTE (fumul trece prin fața ei, dar nu o acoperă). */
     (function () {
-      var cv = document.getElementById('fum'), ctx = cv.getContext('2d'), K = 3, W, H, mA, mB, bufB, pA, pB, gata = 0, rid = 0, ult = 0, t0 = performance.now();
-      function tex(ty, bf, seed, oct, a, bb) {
-        var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512'><filter id='f' x='0' y='0' width='100%' height='100%'>" +
-          "<feTurbulence type='" + ty + "' baseFrequency='" + bf + "' numOctaves='" + oct + "' seed='" + seed + "' stitchTiles='stitch'/>" +
-          "<feColorMatrix values='0 0 0 0 1  0 0 0 0 .94  0 0 0 0 .86  " + a + " 0 0 0 " + bb + "'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>";
-        var im = new Image(); im.onload = function () { gata++; if (gata === 2) porneste(); }; im.src = 'data:image/svg+xml,' + encodeURIComponent(svg); return im;
-      }
-      /* „turbulence” dă filamente subțiri, ca fumul de trabuc; pragul lasă doar firele, fără „nori” */
-      var iA = tex('turbulence', '0.006 0.011', 7, 4, 4.0, -1.25), iB = tex('turbulence', '0.018 0.006', 3, 3, 4.2, -1.40);
+      var FUM_MAX = 0.34, FUM_CARTE = 0.10, K = 2;
+      var cv = document.getElementById('fum'); if (!cv.getContext) return;
+      var ctx = cv.getContext('2d'), den = document.createElement('canvas'), d = den.getContext('2d'), sm = document.createElement('canvas'), sx = sm.getContext('2d');
+      var W, H, ox = 0, lum, pat, img, gata = 0, rid = 0, ult = 0, t0 = performance.now();
+      var spY, spW, cH, px, py, pw, fire = [];
+      /* textura de turbulență pentru voalul fin dintre fire (randată o singură dată) */
+      img = new Image();
+      img.onload = function () { gata = 1; pat = d.createPattern(img, 'repeat'); masti(); porneste(); };
+      img.src = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='f' x='0' y='0' width='100%' height='100%'>" +
+        "<feTurbulence type='fractalNoise' baseFrequency='0.012 0.02' numOctaves='3' seed='11' stitchTiles='stitch'/>" +
+        "<feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.2 0 0 0 -1.35'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>");
+      function v(n) { return parseFloat(getComputedStyle(b).getPropertyValue(n)) || 0; }
       function masti() {
-        W = Math.max(1, Math.round(cv.clientWidth / K)); H = Math.max(1, Math.round(cv.clientHeight / K)); cv.width = W; cv.height = H;
-        var st = getComputedStyle(b), spY = parseFloat(st.getPropertyValue('--spY')) / K, spW = parseFloat(st.getPropertyValue('--spW')) / K;
-        /* conul de lumină: de la spot în sus, tot mai îngust */
-        mA = document.createElement('canvas'); mA.width = W; mA.height = H; var m = mA.getContext('2d');
-        m.save(); m.translate(W / 2, spY * 0.62); m.scale(spW * 0.62, spY * 0.78);
-        var g = m.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.55, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        var r = cv.getBoundingClientRect(); ox = r.left;
+        W = Math.max(1, Math.round(r.width / K)); H = Math.max(1, Math.round(r.height / K));
+        cv.width = den.width = W; cv.height = den.height = H; sm.width = Math.ceil(W / 3); sm.height = Math.ceil(H / 3);
+        spY = v('--spY') / K; spW = v('--spW') / K; cH = v('--spH') / K / 1.6;
+        px = v('--whX') / K; pw = v('--whW') / K; py = v('--whY') / K;
+        /* lumina spotului: con îngust sus, larg jos; zero în umbră și în negrul de sus */
+        lum = document.createElement('canvas'); lum.width = W; lum.height = H; var m = lum.getContext('2d'), y, k, s, hw, a, g;
+        for (y = 0; y < H; y++) {
+          k = Math.min(1, y / spY);
+          hw = spW * (0.10 + 0.40 * k);                          /* jumătatea lățimii conului */
+          s = Math.min(1, Math.max(0, (y - H * 0.06) / (H * 0.16)));  /* intră din negrul de sus */
+          a = s * (0.55 + 0.45 * k);
+          if (y > spY - cH * 0.9) a *= Math.max(0, 1 - (y - (spY - cH * 0.9)) / (cH * 1.4)); /* fumul plutește deasupra mesei */
+          if (a <= 0) continue;
+          g = m.createLinearGradient(W / 2 - hw * 1.35, 0, W / 2 + hw * 1.35, 0);
+          g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.22, 'rgba(0,0,0,' + (a * 0.85) + ')');
+          g.addColorStop(0.5, 'rgba(0,0,0,' + a + ')');
+          g.addColorStop(0.78, 'rgba(0,0,0,' + (a * 0.85) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
+          m.fillStyle = g; m.fillRect(0, y, W, 1);
+        }
+        /* lumina care cade și pe paharul de whisky: firele lui se văd de la buză în sus */
+        m.save(); m.translate(px - pw * 0.18, py - pw * 0.25); m.scale(pw * 0.42, pw * 0.75);
+        g = m.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(0,0,0,.95)'); g.addColorStop(.6, 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)');
         m.fillStyle = g; m.beginPath(); m.arc(0, 0, 1, 0, 7); m.fill(); m.restore();
-        /* firele de lângă paharul de whisky (poziția vine din încadrarea pozei) */
-        var px = parseFloat(st.getPropertyValue('--whX')) / K, pw = parseFloat(st.getPropertyValue('--whW')) / K, py = parseFloat(st.getPropertyValue('--whY')) / K;
-        mB = document.createElement('canvas'); mB.width = W; mB.height = H; m = mB.getContext('2d');
-        m.save(); m.translate(px, py); m.scale(pw * 0.55, py * 0.9);
-        g = m.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(0,0,0,.9)'); g.addColorStop(.6, 'rgba(0,0,0,.35)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-        m.fillStyle = g; m.beginPath(); m.arc(0, 0, 1, 0, 7); m.fill(); m.restore();
-        bufB = document.createElement('canvas'); bufB.width = W; bufB.height = H;
+        /* firele: 3 de la pahar (urcă, se lățesc, se apleacă spre con), 6 în con (se încolăcesc lent) */
+        fire = [];
+        var buza = py + pw * 0.08, inc = Math.max(spY * 0.55, buza - H * 0.04);
+        for (var i = 0; i < 3; i++) fire.push({ x: px - pw * 0.12 + (i - 1) * pw * 0.08, y: buza + (i % 2) * pw * 0.03, len: inc * (0.78 + i * 0.1),
+          lean: (W / 2 - px) * (0.45 + i * 0.15), sw: pw * (0.10 + i * 0.03), w0: 1.2, w1: 10 + i * 3, a: 0.95, fi: 7, sd: i * 2.1 + 0.7, v: 0.55 + i * 0.08 });
+        for (i = 0; i < 6; i++) {
+          var u = (i + 0.5) / 6, yy = spY * (0.42 + 0.42 * ((i * 0.618) % 1));
+          fire.push({ x: W / 2 + (u - 0.5) * spW * 0.75 * (0.3 + 0.7 * yy / spY), y: yy, len: spY * (0.45 + 0.25 * ((i * 0.37) % 1)),
+            lean: (0.5 - u) * spW * 0.12, sw: spW * 0.16, w0: 3, w1: 14, a: 0.78, fi: 2.2, sd: i * 1.7 + 3, v: 0.32 + (i % 3) * 0.06 });
+        }
       }
-      function strat(c2, p, x, y, sc, a) {
-        var mtx = new DOMMatrix([sc, 0, 0, sc, x, y]); p.setTransform(mtx);
-        c2.globalAlpha = a; c2.fillStyle = p; c2.fillRect(0, 0, W, H);
+      /* un fir de fum: traseu care urcă, se unduiește și se încolăcește; 4 fibre apropiate îi dau textura */
+      var N = 36, P = 6, xs = new Float32Array(N + 1), ys = new Float32Array(N + 1);
+      function fir(f, s) {
+        for (var q = 0; q < 4; q++) {
+          var ph = f.sd + q * 0.45, i, u, r, c;
+          for (i = 0; i <= N; i++) {
+            u = i / N; r = f.sw * Math.pow(u, 0.9);
+            c = u * 8.5 - s * f.v + ph;                         /* încolăcirea: offset rotit lent */
+            xs[i] = f.x + f.lean * u * u + r * (0.55 * Math.sin(u * 4.6 + ph - s * f.v * 0.6) + 0.6 * Math.cos(c)) + (q - 1.5) * (0.8 + u * f.sw * 0.22) * (1 + 0.5 * Math.sin(c * 0.5 + q));
+            ys[i] = f.y - u * f.len + r * 0.6 * Math.sin(c);
+          }
+          for (var j = 0; j < N; j += P) {
+            u = (j + P / 2) / N;
+            d.globalAlpha = f.a * Math.pow(Math.min(1, u * f.fi), 1.5) * Math.pow(1 - u, 1.3) * (q === 1 || q === 2 ? 1 : 0.55);
+            d.lineWidth = f.w0 + (f.w1 - f.w0) * u * (q === 0 ? 1.6 : 1);
+            d.beginPath(); d.moveTo(xs[j], ys[j]);
+            for (i = j + 1; i <= Math.min(N, j + P); i++) d.lineTo(xs[i], ys[i]);
+            d.stroke();
+          }
+        }
       }
       function cadru(t) {
-        var s = (t - t0) / 1000;
-        ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H);
-        /* două straturi care alunecă diferit: fumul „se rescrie” încet, organic */
-        strat(ctx, pA, s * 1.6, -s * 2.2, 0.55, 0.75);
-        strat(ctx, pA, -s * 1.1 + 170, -s * 3.4 + 90, 0.8, 0.55);
-        ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(mA, 0, 0);
-        var c2 = bufB.getContext('2d'); c2.globalCompositeOperation = 'source-over'; c2.clearRect(0, 0, W, H);
-        strat(c2, pB, Math.sin(s * 0.35) * 4, -s * 6, 0.5, 0.8);
-        strat(c2, pB, Math.sin(s * 0.27 + 2) * 5 + 60, -s * 4.2 + 30, 0.7, 0.5);
-        c2.globalAlpha = 1; c2.globalCompositeOperation = 'destination-in'; c2.drawImage(mB, 0, 0);
-        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 0.8; ctx.drawImage(bufB, 0, 0); ctx.globalAlpha = 1;
+        var s = (t - t0) / 1000, i;
+        d.globalCompositeOperation = 'source-over'; d.globalAlpha = 1; d.clearRect(0, 0, W, H);
+        /* voalul: textura alunecă încet în sus, în două straturi */
+        d.fillStyle = pat;
+        pat.setTransform(new DOMMatrix([1.6, 0, 0, 1.6, s * 2, -s * 4])); d.globalAlpha = 0.42; d.fillRect(0, 0, W, H);
+        pat.setTransform(new DOMMatrix([1.1, 0, 0, 1.1, -s * 1.5 + 90, -s * 6 + 40])); d.globalAlpha = 0.30; d.fillRect(0, 0, W, H);
+        d.strokeStyle = '#fff'; d.lineCap = 'butt'; d.lineJoin = 'round';
+        for (i = 0; i < fire.length; i++) fir(fire[i], s);
+        /* difuzia: o copie micșorată (ieftină, merge pe orice telefon) se adaugă peste fibrele fine, ca fumul să fie moale */
+        sx.globalCompositeOperation = 'copy'; sx.imageSmoothingQuality = 'high'; sx.drawImage(den, 0, 0, sm.width, sm.height);
+        d.globalCompositeOperation = 'destination-out'; d.globalAlpha = 0.5; d.fillStyle = '#000'; d.fillRect(0, 0, W, H);
+        d.globalCompositeOperation = 'lighter'; d.globalAlpha = 0.9; d.drawImage(sm, 0, 0, W, H);
+        /* doar ce e în lumină se vede */
+        d.globalAlpha = 1; d.globalCompositeOperation = 'destination-in'; d.drawImage(lum, 0, 0);
+        /* pe ecran: alb-cald, cel mult FUM_MAX local */
+        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#FFF1DE'; ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'destination-in'; ctx.globalAlpha = FUM_MAX; ctx.drawImage(den, 0, 0);
+        /* peste carte: cel mult FUM_CARTE, cu margine moale */
+        var r = c.getBoundingClientRect(), x0 = (r.left - ox) / K, y0 = r.top / K, x1 = (r.right - ox) / K, y1 = r.bottom / K;
+        ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000';
+        var pas = [[9, 0.25], [6, 0.3], [3, 0.35], [0, 1 - 0.95 * FUM_CARTE / FUM_MAX / (0.75 * 0.7 * 0.65)]];   /* rămâne ≤ 0,95 × FUM_CARTE */
+        for (i = 0; i < pas.length; i++) { var e = pas[i][0]; ctx.globalAlpha = pas[i][1]; ctx.fillRect(x0 - e, y0 - e, x1 - x0 + 2 * e, y1 - y0 + 2 * e); }
+        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
       }
       function bucla(t) { rid = requestAnimationFrame(bucla); if (t - ult < 33) return; ult = t; cadru(t); }
       function porneste() {
-        pA = ctx.createPattern(iA, 'repeat'); pB = ctx.createPattern(iB, 'repeat'); masti();
-        if (linistit) { cadru(t0 + 20000); return; }          /* fără mișcare: un cadru static */
-        rid = requestAnimationFrame(bucla);
+        if (linistit) { cadru(t0 + 12000); return; }          /* fără mișcare: un singur cadru static, vizibil */
+        if (!document.hidden) rid = requestAnimationFrame(bucla);
       }
       document.addEventListener('visibilitychange', function () {
-        if (linistit || gata < 2) return;
+        if (linistit || !gata) return;
         if (document.hidden) { cancelAnimationFrame(rid); rid = 0; } else if (!rid) { rid = requestAnimationFrame(bucla); }
       });
-      window.addEventListener('resize', function () { if (gata === 2) { masti(); if (linistit) cadru(t0 + 20000); } });
+      window.addEventListener('resize', function () { if (gata) { masti(); cadru(linistit ? t0 + 12000 : performance.now()); } });
+      if (linistit && window.MutationObserver) new MutationObserver(function () { if (gata) setTimeout(function () { cadru(t0 + 12000); }, 50); }).observe(b, { attributes: true, attributeFilter: ['class'] });
+      window.__fumV35 = { max: FUM_MAX, carte: FUM_CARTE };
     })();
 
     if (/spate/.test(q)) { b.classList.add('fara-anim'); b.classList.add('sus'); b.classList.add('spate'); if (/puls/.test(q)) puls(cuB); return; }
