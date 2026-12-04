@@ -16,7 +16,7 @@
     --cw:min(calc(100vw - 48px),360px);
     --u:calc(var(--cw) / 85);
     /* poziții calculate în JS (px): unde stă pe masă și unde vine când e ridicată */
-    --lieY:62vh; --upY:34vh; --lieS:.6; --k:90%; --tilt:68deg;
+    --lieY:55vh; --upY:34vh; --lieS:.6; --tilt:62deg; --spW:300px; --spH:160px; --spY:55vh;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -30,18 +30,24 @@
   .bg{position:fixed;top:0;bottom:0;left:50%;width:100%;transform:translateX(-50%);overflow:hidden;pointer-events:none;background:#0B0806}
   /* pe ecrane late, scena rămâne o coloană în proporția pozei (2:3), ca masa să rămână sub carte */
   @media (min-aspect-ratio:2/3){.bg{width:66.667vh}}
-  /* poza ocupă ~90% din înălțime, de sus; jos se topește în întuneric, sub butoane */
-  .bg img{position:absolute;left:0;top:0;width:100%;height:var(--k);object-fit:cover;object-position:50% 0;
-    -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%);
-    transform-origin:50% 60%;transform:scale(1);
+  /* încadrare (v3.3): doar colțul din dreapta-jos al pozei - marmura, meniul de piele și paharul de whisky.
+     Paharul de cocktail și lampa rămân în afara cadrului (dimensiunile și poziția se calculează în JS). */
+  .bg img{position:absolute;left:0;top:0;max-width:none;
+    transform-origin:50% 40%;transform:scale(1);
     transition:filter 1.3s cubic-bezier(.4,0,.2,1),transform 1.6s cubic-bezier(.4,0,.2,1)}
   /* profunzime de câmp: când cartea vine spre privitor, sala intră în fundal */
   body.sus .bg img{filter:blur(5px) brightness(.62) saturate(.9);transform:scale(1.04)}
-  /* vignetă + întunecarea de jos pentru butoane */
-  .bg::after{content:"";position:absolute;inset:0;
-    background:
-      radial-gradient(120% 75% at 50% 42%,transparent 50%,rgba(5,3,2,.55) 100%),
-      linear-gradient(180deg,rgba(5,3,2,.35) 0%,transparent 14%,transparent 58%,rgba(5,3,2,.72) 76%,rgba(5,3,2,.94) 100%)}
+  /* lumina: sala întunecată puternic, un singur spot cald de sus care cade pe carte */
+  .bg::before{content:"";position:absolute;inset:0;z-index:1;
+    background:radial-gradient(var(--spW) var(--spH) at 50% var(--spY),rgba(8,5,3,.30) 0%,rgba(8,5,3,.36) 38%,rgba(8,5,3,.66) 68%,rgba(6,4,3,.80) 100%)}
+  /* conul de lumină, abia vizibil în aerul din lounge */
+  .beam{position:absolute;left:50%;top:0;z-index:2;width:var(--spW);height:var(--spY);transform:translateX(-50%);
+    background:linear-gradient(180deg,rgba(255,214,160,0) 0%,rgba(255,214,160,.03) 50%,rgba(255,214,160,.05) 100%);
+    clip-path:polygon(40% 0,60% 0,96% 100%,4% 100%);filter:blur(22px);transition:opacity 1.3s}
+  body.sus .beam{opacity:.4}
+  /* sus: întuneric total; jos: întunecare pentru butoane */
+  .bg::after{content:"";position:absolute;inset:0;z-index:3;
+    background:linear-gradient(180deg,#060403 0%,rgba(6,4,3,.85) 5%,rgba(6,4,3,.45) 18%,rgba(6,4,3,.15) 30%,transparent 40%,transparent 62%,rgba(5,3,2,.75) 78%,rgba(5,3,2,.96) 100%)}
   .grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.45;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
@@ -57,7 +63,7 @@
   body.sus .lift{transform:translate3d(-50%,calc(var(--upY) - 50%),80px) rotateX(4deg) rotateZ(0deg) scale(.93)}
   /* umbra de contact: în planul mesei, sub carte; dispare când cartea se ridică */
   .shadow{position:absolute;inset:0;border-radius:calc(var(--u)*1.4);transform:translateZ(-1px);
-    box-shadow:0 0 1px 1px rgba(0,0,0,.85),0 3px 4px rgba(0,0,0,.75),0 16px 22px -4px rgba(0,0,0,.7),0 30px 46px -10px rgba(0,0,0,.45);
+    box-shadow:0 0 1px 1px rgba(0,0,0,.85),0 2px 3px rgba(0,0,0,.8),0 6px 14px rgba(0,0,0,.65),0 12px 34px 4px rgba(0,0,0,.45);
     transition:opacity .5s ease-out,transform 1.5s cubic-bezier(.45,.05,.2,1)}
   body.sus .shadow{opacity:0;transform:translateZ(-60px)}
   .card{
@@ -73,14 +79,14 @@
   body.sus .face{box-shadow:0 30px 60px -18px rgba(0,0,0,.85),0 12px 24px -10px rgba(0,0,0,.6)}
   /* lumina caldă a lămpii pe carte: tentă + reflex care alunecă la ridicare */
   .face::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-    background:linear-gradient(180deg,rgba(255,170,90,.34) 0%,rgba(255,150,70,.12) 50%,rgba(30,14,0,.30) 100%);mix-blend-mode:soft-light;
-    box-shadow:inset 0 1px 0 rgba(255,214,160,.38),inset 0 -1px 0 rgba(0,0,0,.4);transition:opacity 1.5s}
+    background:radial-gradient(120% 90% at 50% 30%,rgba(255,214,160,.42) 0%,rgba(255,170,100,.16) 55%,rgba(30,14,0,.22) 100%);mix-blend-mode:soft-light;
+    box-shadow:inset 0 1px 0 rgba(255,226,185,.55),inset 0 -1px 0 rgba(0,0,0,.4);transition:opacity 1.5s}
   body.sus .face::before{opacity:.55}
   .face::after{content:"";position:absolute;inset:-40%;z-index:4;pointer-events:none;
     background:linear-gradient(115deg,transparent 38%,rgba(255,226,180,.11) 47%,rgba(255,236,205,.20) 50%,rgba(255,226,180,.10) 53%,transparent 62%);
     transform:translate(-18%,-22%);transition:transform 1.5s cubic-bezier(.45,.05,.2,1),opacity 1.5s;opacity:.9}
   body.sus .face::after{transform:translate(16%,10%);opacity:.55}
-  .front{background:linear-gradient(160deg,#0E2B50 0%,var(--navy) 45%,var(--navy2) 100%);
+  .front{background:linear-gradient(160deg,#16395F 0%,#0F2E54 45%,var(--navy) 100%);
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -1px 0 rgba(255,220,170,.10)}
   .front .logo{position:absolute;left:calc(var(--u)*21);width:calc(var(--u)*43);top:calc(var(--u)*10.6);height:auto}
   .front .rule{position:absolute;left:calc(var(--u)*36.5);width:calc(var(--u)*12);top:calc(var(--u)*46.2);height:max(1px,calc(var(--u)*.2));background:var(--cyan)}
@@ -153,12 +159,12 @@
   }
   body.fara-anim *,body.fara-anim *::before,body.fara-anim *::after{transition:none!important}
   @media (prefers-reduced-motion:reduce){
-    .lift,.card,.shadow,.face,.face::before,.face::after,.bg img,.act i,.save{transition:none!important}
+    .lift,.card,.shadow,.face,.face::before,.face::after,.bg img,.beam,.act i,.save{transition:none!important}
   }
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><img src="img/lounge-masa.webp" alt="" width="1600" height="2400" fetchpriority="high"></div>
+<div class="bg" id="bg" aria-hidden="true"><img id="foto" src="img/lounge-masa.webp" alt="" width="1600" height="2400" fetchpriority="high"><div class="beam"></div></div>
 
 <div class="world">
   <div class="lift" id="carte" role="button" tabindex="0" aria-label="Carte de vizită – atinge pentru a o ridica și a o întoarce">
@@ -216,26 +222,40 @@
     var q = location.search, t1 = null, t2 = null;
     var linistit = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* poziții: pe masă (legat de poză: baza paharelor e la ~0,64 din înălțimea pozei; cartea stă în fața lor)
-       și ridicată (centrul spațiului liber de deasupra butoanelor) */
+    /* încadrarea pozei (fracțiuni din poza 1600 × 2400, măsurate pe grilă):
+       cocktailul x < 0,435 până la y 0,62; lampa y < 0,48; whisky x 0,565–0,86, baza la y 0,64.
+       Cadrul începe la y 0,49 și la x ≥ 0,445, deci cocktailul și lampa nu intră la nicio dimensiune. */
+    var bg = document.getElementById('bg'), foto = document.getElementById('foto');
+    var Y0 = 0.49, XMIN = 0.445, Z = 1.2, WHB = 0.64;
     function aseaza() {
-      var H = window.innerHeight, W = window.innerWidth;
+      var H = window.innerHeight, W = window.innerWidth, BW = bg.clientWidth;
+      var s = Z * H / ((1 - Y0) * 2400);                   /* px ecran pe px poză (ușor mărit) */
+      if (BW / s > (1 - XMIN) * 1600) s = BW / ((1 - XMIN) * 1600);
+      var xl = XMIN;                                        /* marginea stângă lipită de limita cocktailului: whisky-ul cade în dreapta */
+      foto.style.width = (1600 * s) + 'px'; foto.style.height = (2400 * s) + 'px';
+      foto.style.left = (-xl * 1600 * s) + 'px'; foto.style.top = (-Y0 * 2400 * s) + 'px';
+
       var cw = Math.min(W - 48, 360), ch = cw * 55 / 85;
       var top = dock.getBoundingClientRect().top;
-      var baza = 0.625 * 0.90 * H;                    /* --k = 90%: baza paharelor în poză */
+      var baza = (WHB - Y0) * 2400 * s + 6;                 /* baza paharului de whisky pe ecran */
       var up = Math.max(ch / 2 + 16, top / 2 - 6);
       b.style.setProperty('--upY', up + 'px');
-      /* se măsoară cartea culcată (cu perspectivă) și se potrivește în fața paharelor, deasupra butoanelor */
+      /* cartea culcată: în fața whisky-ului, centrată în spațiul liber de deasupra butoanelor */
       var sus = b.classList.contains('sus');
       b.classList.add('fara-anim'); b.classList.remove('sus');
-      var sc = Math.min(0.66, (H * 0.32) / cw), lie = baza + 60, r;
-      for (var i = 0; i < 12; i++) {
+      var sc = Math.min(0.8, (H * 0.34) / cw), lie = (baza + top) / 2, r;
+      for (var i = 0; i < 14; i++) {
         b.style.setProperty('--lieS', sc); b.style.setProperty('--lieY', lie + 'px');
         r = c.getBoundingClientRect();
-        lie += baza + 2 - r.top;                                    /* marginea din spate, imediat în fața paharelor */
-        if (r.bottom + (baza + 2 - r.top) > top - 8 && sc > 0.4) sc -= 0.03;   /* nu intră sub butoane */
+        var liber = (top - 10) - baza, h = r.bottom - r.top;
+        if (h > liber && sc > 0.4) { sc -= 0.03; continue; }
+        lie += (baza + (liber - h) * 0.45) - r.top;          /* puțin peste mijlocul spațiului liber */
       }
       b.style.setProperty('--lieY', lie + 'px');
+      r = c.getBoundingClientRect();
+      b.style.setProperty('--spY', ((r.top + r.bottom) / 2) + 'px');
+      b.style.setProperty('--spW', Math.max(260, (r.right - r.left) * 1.25) + 'px');
+      b.style.setProperty('--spH', Math.max(140, (r.bottom - r.top) * 1.6) + 'px');
       if (sus) b.classList.add('sus');
       void c.offsetWidth; b.classList.remove('fara-anim');
     }

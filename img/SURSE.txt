@@ -15,3 +15,8 @@ lounge-masa.webp
               din imagine ne sustin; nu se foloseste ca parte dintr-o marca inregistrata.
               Meniul din piele din poza are un logo in relief al localului; in pagina ramane sub carte si
               sub zona intunecata a butoanelor, abia vizibil, nerecognoscibil.
+
+v3.3 (04.12.2026) - aceeasi fotografie, modificata doar la afisare (fisierul WEBP e neschimbat):
+  pagina arata doar coltul dreapta-jos al pozei (marmura, meniul de piele, paharul de whisky);
+  paharul de cocktail si lampa raman in afara cadrului; scena e intunecata ~65-80% si are un spot
+  cald de sus pe carte. Licenta Pexels permite modificari ("You can modify the photos and videos from Pexels.").
