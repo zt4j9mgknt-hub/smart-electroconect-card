@@ -113,10 +113,19 @@
   .cuB .hl{opacity:.5} .cuF .hl{opacity:.38}
   .cu.puls .pl{animation:puls 1.5s cubic-bezier(.45,0,.3,1) forwards}
   @keyframes puls{0%{stroke-dashoffset:9;opacity:0}10%{opacity:1}70%{opacity:.85}100%{stroke-dashoffset:-100;opacity:0}}
-  /* fumul (v3.5): strat propriu peste scenă, sub butoane; canvas la ½ rezoluție, opacitatea locală e calculată în JS */
-  #fum{position:fixed;top:0;bottom:0;left:50%;width:100%;height:100%;transform:translateX(-50%);z-index:3;pointer-events:none;transition:opacity 1.3s}
+  /* fumul (v3.6): fum real, filmat (Pexels, vezi img/SURSE.txt), video în buclă de 8 s.
+     Negrul clipului dispare prin mix-blend-mode:screen, rămân doar firele, colorate cald la codare.
+     Urcă din paharul de whisky și se apleacă spre conul de lumină; masca estompează marginile, ca să nu se vadă dreptunghiul.
+     Poziția și mărimea se calculează în JS (aseaza). */
+  #fum{position:fixed;top:0;bottom:0;left:50%;width:100%;transform:translateX(-50%);z-index:3;pointer-events:none;overflow:hidden;
+    mix-blend-mode:screen;opacity:.72;transition:opacity 1.3s}
   @media (min-aspect-ratio:2/3){#fum{width:66.667vh}}
-  body.sus #fum{opacity:.8}
+  #fum video{position:absolute;left:0;top:0;width:200px;height:300px;object-fit:cover;background:#000;
+    transform-origin:50% 100%;transform:skewX(13deg);
+    -webkit-mask-image:radial-gradient(closest-side,#000 42%,rgba(0,0,0,.5) 72%,transparent 100%);
+    mask-image:radial-gradient(closest-side,#000 42%,rgba(0,0,0,.5) 72%,transparent 100%)}
+  /* cartea ridicată: fumul trece prin fața ei, dar abia se vede */
+  body.sus #fum{opacity:.3}
   .blogo{position:absolute;right:calc(var(--u)*5);top:calc(var(--u)*4.6);width:calc(var(--u)*16);height:auto}
   .back .col{position:absolute;left:calc(var(--u)*9);right:calc(var(--u)*5);top:calc(var(--u)*8)}
   .nm{font-size:clamp(19px,calc(var(--u)*5.5),24px);font-weight:600;line-height:1.12;letter-spacing:-.015em;color:#F2F5F9;
@@ -174,6 +183,7 @@
   }
   body.fara-anim *,body.fara-anim *::before,body.fara-anim *::after{transition:none!important}
   @media (prefers-reduced-motion:reduce){
+    #fum{display:none}
     .lift,.card,.shadow,.face,.face::before,.face::after,.bg img,.beam,#fum,.act i,.save{transition:none!important}
     .cu.puls .pl{animation:none}
   }
@@ -233,7 +243,7 @@
   </div>
 </div>
 
-<canvas id="fum" aria-hidden="true"></canvas>
+<div id="fum" aria-hidden="true"><video id="fumv" autoplay muted loop playsinline preload="auto" poster="img/fum-poster.jpg" disablepictureinpicture disableremoteplayback tabindex="-1"><source src="img/fum.mp4" type="video/mp4"><source src="img/fum.webm" type="video/webm"></video></div>
 <div class="dock" id="dock">
   <nav class="acts" aria-label="Contact">
     <a class="act" href="tel:+40757921612"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></svg></i>Sună</a>
@@ -258,7 +268,7 @@
     /* încadrarea pozei (fracțiuni din poza 1600 × 2400, măsurate pe grilă):
        cocktailul x < 0,435 până la y 0,62; lampa y < 0,48; whisky x 0,565–0,86, baza la y 0,64.
        Cadrul începe la y 0,49 și la x ≥ 0,445, deci cocktailul și lampa nu intră la nicio dimensiune. */
-    var bg = document.getElementById('bg'), foto = document.getElementById('foto');
+    var bg = document.getElementById('bg'), foto = document.getElementById('foto'), fumv = document.getElementById('fumv');
     var Y0 = 0.49, XMIN = 0.445, Z = 1.2, WHB = 0.64;
     function aseaza() {
       var H = window.innerHeight, W = window.innerWidth, BW = bg.clientWidth;
@@ -270,6 +280,11 @@
       b.style.setProperty('--whX', ((0.712 - xl) * 1600 * s) + 'px');   /* centrul paharului (x 0,565–0,86) */
       b.style.setProperty('--whW', (0.30 * 1600 * s) + 'px');
       b.style.setProperty('--whY', ((0.60 - Y0) * 2400 * s) + 'px');
+      /* fumul (v3.6): baza firelor la buza paharului de whisky, coloana urcă spre întunericul de sus */
+      var fx = (0.712 - xl - 0.12 * 0.30) * 1600 * s, fy = (0.60 - Y0 + 0.08 * 0.30 * 1600 / 2400) * 2400 * s;
+      var fh = fy * 1.35, fw = fh * 2 / 3;
+      fumv.style.width = fw + 'px'; fumv.style.height = fh + 'px';
+      fumv.style.left = (fx - fw / 2) + 'px'; fumv.style.top = (fy + 0.15 * fh - fh) + 'px';
 
       var cw = Math.min(W - 48, 360), ch = cw * 55 / 85;
       var top = dock.getBoundingClientRect().top;
@@ -334,117 +349,18 @@
       });
     }
 
-    /* ---------- FUM v3.5: fum de trabuc în spotul de bar, luminat doar de spot (½ rezoluție, ≤ 30 fps) ----------
-       densitatea se desenează într-un tampon (0…1), se înmulțește cu lumina spotului, apoi se pune pe ecran cu FUM_MAX;
-       peste carte rămâne cel mult FUM_CARTE (fumul trece prin fața ei, dar nu o acoperă). */
+    /* ---------- FUM v3.6: video real în buclă (muted + playsinline = pornește singur și pe iOS) ----------
+       la prefers-reduced-motion nu rulează deloc (stratul e ascuns în CSS, iar aici se oprește și nu se mai încarcă). */
     (function () {
-      var FUM_MAX = 0.34, FUM_CARTE = 0.10, K = 2;
-      var cv = document.getElementById('fum'); if (!cv.getContext) return;
-      var ctx = cv.getContext('2d'), den = document.createElement('canvas'), d = den.getContext('2d'), sm = document.createElement('canvas'), sx = sm.getContext('2d');
-      var W, H, ox = 0, lum, pat, img, gata = 0, rid = 0, ult = 0, t0 = performance.now();
-      var spY, spW, cH, px, py, pw, fire = [];
-      /* textura de turbulență pentru voalul fin dintre fire (randată o singură dată) */
-      img = new Image();
-      img.onload = function () { gata = 1; pat = d.createPattern(img, 'repeat'); masti(); porneste(); };
-      img.src = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='f' x='0' y='0' width='100%' height='100%'>" +
-        "<feTurbulence type='fractalNoise' baseFrequency='0.012 0.02' numOctaves='3' seed='11' stitchTiles='stitch'/>" +
-        "<feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.2 0 0 0 -1.35'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>");
-      function v(n) { return parseFloat(getComputedStyle(b).getPropertyValue(n)) || 0; }
-      function masti() {
-        var r = cv.getBoundingClientRect(); ox = r.left;
-        W = Math.max(1, Math.round(r.width / K)); H = Math.max(1, Math.round(r.height / K));
-        cv.width = den.width = W; cv.height = den.height = H; sm.width = Math.ceil(W / 3); sm.height = Math.ceil(H / 3);
-        spY = v('--spY') / K; spW = v('--spW') / K; cH = v('--spH') / K / 1.6;
-        px = v('--whX') / K; pw = v('--whW') / K; py = v('--whY') / K;
-        /* lumina spotului: con îngust sus, larg jos; zero în umbră și în negrul de sus */
-        lum = document.createElement('canvas'); lum.width = W; lum.height = H; var m = lum.getContext('2d'), y, k, s, hw, a, g;
-        for (y = 0; y < H; y++) {
-          k = Math.min(1, y / spY);
-          hw = spW * (0.10 + 0.40 * k);                          /* jumătatea lățimii conului */
-          s = Math.min(1, Math.max(0, (y - H * 0.06) / (H * 0.16)));  /* intră din negrul de sus */
-          a = s * (0.55 + 0.45 * k);
-          if (y > spY - cH * 0.9) a *= Math.max(0, 1 - (y - (spY - cH * 0.9)) / (cH * 1.4)); /* fumul plutește deasupra mesei */
-          if (a <= 0) continue;
-          g = m.createLinearGradient(W / 2 - hw * 1.35, 0, W / 2 + hw * 1.35, 0);
-          g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.22, 'rgba(0,0,0,' + (a * 0.85) + ')');
-          g.addColorStop(0.5, 'rgba(0,0,0,' + a + ')');
-          g.addColorStop(0.78, 'rgba(0,0,0,' + (a * 0.85) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
-          m.fillStyle = g; m.fillRect(0, y, W, 1);
-        }
-        /* lumina care cade și pe paharul de whisky: firele lui se văd de la buză în sus */
-        m.save(); m.translate(px - pw * 0.18, py - pw * 0.25); m.scale(pw * 0.42, pw * 0.75);
-        g = m.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(0,0,0,.95)'); g.addColorStop(.6, 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-        m.fillStyle = g; m.beginPath(); m.arc(0, 0, 1, 0, 7); m.fill(); m.restore();
-        /* firele: 3 de la pahar (urcă, se lățesc, se apleacă spre con), 6 în con (se încolăcesc lent) */
-        fire = [];
-        var buza = py + pw * 0.08, inc = Math.max(spY * 0.55, buza - H * 0.04);
-        for (var i = 0; i < 3; i++) fire.push({ x: px - pw * 0.12 + (i - 1) * pw * 0.08, y: buza + (i % 2) * pw * 0.03, len: inc * (0.78 + i * 0.1),
-          lean: (W / 2 - px) * (0.45 + i * 0.15), sw: pw * (0.10 + i * 0.03), w0: 1.2, w1: 10 + i * 3, a: 0.95, fi: 7, sd: i * 2.1 + 0.7, v: 0.55 + i * 0.08 });
-        for (i = 0; i < 6; i++) {
-          var u = (i + 0.5) / 6, yy = spY * (0.42 + 0.42 * ((i * 0.618) % 1));
-          fire.push({ x: W / 2 + (u - 0.5) * spW * 0.75 * (0.3 + 0.7 * yy / spY), y: yy, len: spY * (0.45 + 0.25 * ((i * 0.37) % 1)),
-            lean: (0.5 - u) * spW * 0.12, sw: spW * 0.16, w0: 3, w1: 14, a: 0.78, fi: 2.2, sd: i * 1.7 + 3, v: 0.32 + (i % 3) * 0.06 });
-        }
-      }
-      /* un fir de fum: traseu care urcă, se unduiește și se încolăcește; 4 fibre apropiate îi dau textura */
-      var N = 36, P = 6, xs = new Float32Array(N + 1), ys = new Float32Array(N + 1);
-      function fir(f, s) {
-        for (var q = 0; q < 4; q++) {
-          var ph = f.sd + q * 0.45, i, u, r, c;
-          for (i = 0; i <= N; i++) {
-            u = i / N; r = f.sw * Math.pow(u, 0.9);
-            c = u * 8.5 - s * f.v + ph;                         /* încolăcirea: offset rotit lent */
-            xs[i] = f.x + f.lean * u * u + r * (0.55 * Math.sin(u * 4.6 + ph - s * f.v * 0.6) + 0.6 * Math.cos(c)) + (q - 1.5) * (0.8 + u * f.sw * 0.22) * (1 + 0.5 * Math.sin(c * 0.5 + q));
-            ys[i] = f.y - u * f.len + r * 0.6 * Math.sin(c);
-          }
-          for (var j = 0; j < N; j += P) {
-            u = (j + P / 2) / N;
-            d.globalAlpha = f.a * Math.pow(Math.min(1, u * f.fi), 1.5) * Math.pow(1 - u, 1.3) * (q === 1 || q === 2 ? 1 : 0.55);
-            d.lineWidth = f.w0 + (f.w1 - f.w0) * u * (q === 0 ? 1.6 : 1);
-            d.beginPath(); d.moveTo(xs[j], ys[j]);
-            for (i = j + 1; i <= Math.min(N, j + P); i++) d.lineTo(xs[i], ys[i]);
-            d.stroke();
-          }
-        }
-      }
-      function cadru(t) {
-        var s = (t - t0) / 1000, i;
-        d.globalCompositeOperation = 'source-over'; d.globalAlpha = 1; d.clearRect(0, 0, W, H);
-        /* voalul: textura alunecă încet în sus, în două straturi */
-        d.fillStyle = pat;
-        pat.setTransform(new DOMMatrix([1.6, 0, 0, 1.6, s * 2, -s * 4])); d.globalAlpha = 0.42; d.fillRect(0, 0, W, H);
-        pat.setTransform(new DOMMatrix([1.1, 0, 0, 1.1, -s * 1.5 + 90, -s * 6 + 40])); d.globalAlpha = 0.30; d.fillRect(0, 0, W, H);
-        d.strokeStyle = '#fff'; d.lineCap = 'butt'; d.lineJoin = 'round';
-        for (i = 0; i < fire.length; i++) fir(fire[i], s);
-        /* difuzia: o copie micșorată (ieftină, merge pe orice telefon) se adaugă peste fibrele fine, ca fumul să fie moale */
-        sx.globalCompositeOperation = 'copy'; sx.imageSmoothingQuality = 'high'; sx.drawImage(den, 0, 0, sm.width, sm.height);
-        d.globalCompositeOperation = 'destination-out'; d.globalAlpha = 0.5; d.fillStyle = '#000'; d.fillRect(0, 0, W, H);
-        d.globalCompositeOperation = 'lighter'; d.globalAlpha = 0.9; d.drawImage(sm, 0, 0, W, H);
-        /* doar ce e în lumină se vede */
-        d.globalAlpha = 1; d.globalCompositeOperation = 'destination-in'; d.drawImage(lum, 0, 0);
-        /* pe ecran: alb-cald, cel mult FUM_MAX local */
-        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
-        ctx.fillStyle = '#FFF1DE'; ctx.fillRect(0, 0, W, H);
-        ctx.globalCompositeOperation = 'destination-in'; ctx.globalAlpha = FUM_MAX; ctx.drawImage(den, 0, 0);
-        /* peste carte: cel mult FUM_CARTE, cu margine moale */
-        var r = c.getBoundingClientRect(), x0 = (r.left - ox) / K, y0 = r.top / K, x1 = (r.right - ox) / K, y1 = r.bottom / K;
-        ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000';
-        var pas = [[9, 0.25], [6, 0.3], [3, 0.35], [0, 1 - 0.95 * FUM_CARTE / FUM_MAX / (0.75 * 0.7 * 0.65)]];   /* rămâne ≤ 0,95 × FUM_CARTE */
-        for (i = 0; i < pas.length; i++) { var e = pas[i][0]; ctx.globalAlpha = pas[i][1]; ctx.fillRect(x0 - e, y0 - e, x1 - x0 + 2 * e, y1 - y0 + 2 * e); }
-        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-      }
-      function bucla(t) { rid = requestAnimationFrame(bucla); if (t - ult < 33) return; ult = t; cadru(t); }
-      function porneste() {
-        if (linistit) { cadru(t0 + 12000); return; }          /* fără mișcare: un singur cadru static, vizibil */
-        if (!document.hidden) rid = requestAnimationFrame(bucla);
-      }
-      document.addEventListener('visibilitychange', function () {
-        if (linistit || !gata) return;
-        if (document.hidden) { cancelAnimationFrame(rid); rid = 0; } else if (!rid) { rid = requestAnimationFrame(bucla); }
-      });
-      window.addEventListener('resize', function () { if (gata) { masti(); cadru(linistit ? t0 + 12000 : performance.now()); } });
-      if (linistit && window.MutationObserver) new MutationObserver(function () { if (gata) setTimeout(function () { cadru(t0 + 12000); }, 50); }).observe(b, { attributes: true, attributeFilter: ['class'] });
-      window.__fumV35 = { max: FUM_MAX, carte: FUM_CARTE };
+      var v = fumv; if (!v) return;
+      v.muted = true; v.defaultMuted = true;
+      if (linistit) { v.removeAttribute('autoplay'); v.preload = 'none'; try { v.pause(); } catch (e) {} return; }
+      function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      if (v.readyState >= 2) play(); else v.addEventListener('loadeddata', play, { once: true });
+      /* dacă browserul a blocat pornirea automată (ex. economisire baterie), pornește la prima atingere */
+      document.addEventListener('touchstart', function () { if (v.paused) play(); }, { once: true, passive: true });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && v.paused) play(); });
+      window.__fumV36 = 'video';
     })();
 
     if (/spate/.test(q)) { b.classList.add('fara-anim'); b.classList.add('sus'); b.classList.add('spate'); if (/puls/.test(q)) puls(cuB); return; }
