@@ -109,21 +109,11 @@
   .cuF .bz,.cuF .pd,.cuF .vi{opacity:.24}
   .cuB .hl{opacity:.9} .cuF .hl{opacity:.3}
   .cuF .sh{opacity:.06}
+  /* v4.0 B: impulsul venit de pe masă intră în carte, de la margine spre pastile (invers față de „puls”) */
+  .cu.intra .pl{animation:intra 1.1s cubic-bezier(.3,0,.5,1) forwards}
+  @keyframes intra{0%{stroke-dashoffset:-91;opacity:0}12%{opacity:1}75%{opacity:.85}100%{stroke-dashoffset:9;opacity:0}}
   .cu.puls .pl{animation:puls 1.5s cubic-bezier(.45,0,.3,1) forwards}
   @keyframes puls{0%{stroke-dashoffset:9;opacity:0}10%{opacity:1}70%{opacity:.85}100%{stroke-dashoffset:-100;opacity:0}}
-  /* fumul (v3.6): fum real, filmat (Pexels, vezi img/SURSE.txt), video în buclă de 8 s.
-     Negrul clipului dispare prin mix-blend-mode:screen, rămân doar firele, colorate cald la codare.
-     Urcă din paharul de whisky și se apleacă spre conul de lumină; masca estompează marginile, ca să nu se vadă dreptunghiul.
-     Poziția și mărimea se calculează în JS (aseaza). */
-  #fum{position:fixed;top:0;bottom:0;left:50%;width:100%;transform:translateX(-50%);z-index:3;pointer-events:none;overflow:hidden;
-    mix-blend-mode:screen;opacity:.72;transition:opacity 1.3s}
-  @media (min-aspect-ratio:2/3){#fum{width:66.667vh}}
-  #fum video{position:absolute;left:0;top:0;width:200px;height:300px;object-fit:cover;background:#000;
-    transform-origin:50% 100%;transform:skewX(13deg);
-    -webkit-mask-image:radial-gradient(closest-side,#000 42%,rgba(0,0,0,.5) 72%,transparent 100%);
-    mask-image:radial-gradient(closest-side,#000 42%,rgba(0,0,0,.5) 72%,transparent 100%)}
-  /* cartea ridicată: fumul trece prin fața ei, dar abia se vede */
-  body.sus #fum{opacity:.3}
   .blogo{position:absolute;right:calc(var(--u)*5);top:calc(var(--u)*4.6);width:calc(var(--u)*16);height:auto}
   .back .col{position:absolute;left:calc(var(--u)*9);right:calc(var(--u)*5);top:calc(var(--u)*8)}
   .nm{font-size:clamp(19px,calc(var(--u)*5.5),24px);font-weight:600;line-height:1.12;letter-spacing:-.015em;color:var(--navy)}
@@ -177,10 +167,26 @@
     .save{min-height:42px}
     .svc{line-height:16px}
   }
+  /* ---------- v4.0 B „Impuls cupru pe masă”: circuitul de pe carte continuă pe masă, în perspectiva mesei
+     (punctele sunt în unități de carte, proiectate prin aceeași transformare 3D ca și cartea culcată).
+     La câteva secunde, un impuls de lumină aleargă pe trasee spre carte și intră în circuitul de pe față. ---------- */
+  #fire{position:fixed;top:0;bottom:0;left:50%;width:100%;height:100%;transform:translateX(-50%);z-index:1;pointer-events:none;
+    fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity 1.3s;
+    -webkit-mask-image:radial-gradient(calc(var(--spW) * 1.3) calc(var(--spH) * 1.45) at 50% var(--spY),#000 30%,rgba(0,0,0,.5) 62%,transparent 100%);
+    mask-image:radial-gradient(calc(var(--spW) * 1.3) calc(var(--spH) * 1.45) at 50% var(--spY),#000 30%,rgba(0,0,0,.5) 62%,transparent 100%)}
+  @media (min-aspect-ratio:2/3){#fire{width:66.667vh}}
+  #fire .fs{stroke:#1A0E05;stroke-width:2.2;opacity:.45}
+  #fire .fb{stroke:url(#fG);stroke-width:1.1;opacity:.6}
+  #fire .fv{stroke:url(#fG);stroke-width:.9;opacity:.7}
+  #fire .fp{stroke:#F2C46E;stroke-width:1.6;stroke-dasharray:7 200;stroke-dashoffset:7;opacity:0;filter:drop-shadow(0 0 2.5px rgba(240,170,70,.95))}
+  #fire.flux .fp{animation:flux 1.6s cubic-bezier(.45,0,.55,1) forwards}
+  @keyframes flux{0%{stroke-dashoffset:7;opacity:0}12%{opacity:.95}85%{opacity:.9}100%{stroke-dashoffset:-100;opacity:0}}
+  body.sus #fire{opacity:.3}
   body.fara-anim *,body.fara-anim *::before,body.fara-anim *::after{transition:none!important}
   @media (prefers-reduced-motion:reduce){
-    #fum{display:none}
-    .lift,.card,.shadow,.face,.face::before,.face::after,.bg img,.beam,#fum,.act i,.save{transition:none!important}
+    #fire .fp{display:none}
+    .cu.intra .pl{animation:none}
+    .lift,.card,.shadow,.face,.face::before,.face::after,.bg img,.beam,.act i,.save{transition:none!important}
     .cu.puls .pl{animation:none}
   }
 </style>
@@ -239,7 +245,7 @@
   </div>
 </div>
 
-<div id="fum" aria-hidden="true"><video id="fumv" autoplay muted loop playsinline preload="auto" poster="img/fum-poster.jpg" disablepictureinpicture disableremoteplayback tabindex="-1"><source src="img/fum.mp4" type="video/mp4"><source src="img/fum.webm" type="video/webm"></video></div>
+<svg id="fire" aria-hidden="true" focusable="false"></svg>
 <div class="dock" id="dock">
   <nav class="acts" aria-label="Contact">
     <a class="act" href="tel:+40757921612"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></svg></i>Sună</a>
@@ -264,7 +270,7 @@
     /* încadrarea pozei (fracțiuni din poza 1600 × 2400, măsurate pe grilă):
        cocktailul x < 0,435 până la y 0,62; lampa y < 0,48; whisky x 0,565–0,86, baza la y 0,64.
        Cadrul începe la y 0,49 și la x ≥ 0,445, deci cocktailul și lampa nu intră la nicio dimensiune. */
-    var bg = document.getElementById('bg'), foto = document.getElementById('foto'), fumv = document.getElementById('fumv');
+    var bg = document.getElementById('bg'), foto = document.getElementById('foto');
     var Y0 = 0.49, XMIN = 0.445, Z = 1.2, WHB = 0.64;
     function aseaza() {
       var H = window.innerHeight, W = window.innerWidth, BW = bg.clientWidth;
@@ -276,11 +282,6 @@
       b.style.setProperty('--whX', ((0.712 - xl) * 1600 * s) + 'px');   /* centrul paharului (x 0,565–0,86) */
       b.style.setProperty('--whW', (0.30 * 1600 * s) + 'px');
       b.style.setProperty('--whY', ((0.60 - Y0) * 2400 * s) + 'px');
-      /* fumul (v3.6): baza firelor la buza paharului de whisky, coloana urcă spre întunericul de sus */
-      var fx = (0.712 - xl - 0.12 * 0.30) * 1600 * s, fy = (0.60 - Y0 + 0.08 * 0.30 * 1600 / 2400) * 2400 * s;
-      var fh = fy * 1.35, fw = fh * 2 / 3;
-      fumv.style.width = fw + 'px'; fumv.style.height = fh + 'px';
-      fumv.style.left = (fx - fw / 2) + 'px'; fumv.style.top = (fy + 0.15 * fh - fh) + 'px';
 
       var cw = Math.min(W - 48, 360), ch = cw * 55 / 85;
       var top = dock.getBoundingClientRect().top;
@@ -303,8 +304,40 @@
       b.style.setProperty('--spY', ((r.top + r.bottom) / 2) + 'px');
       b.style.setProperty('--spW', Math.max(260, (r.right - r.left) * 1.25) + 'px');
       b.style.setProperty('--spH', Math.max(140, (r.bottom - r.top) * 1.6) + 'px');
+      traseeMasa();
       if (sus) b.classList.add('sus');
       void c.offsetWidth; b.classList.remove('fara-anim');
+    }
+
+    /* v4.0 B: traseele de pe masă, în unități de carte (85 × 55), proiectate cu transformarea cărții culcate */
+    function traseeMasa() {
+      var sv = document.getElementById('fire'), fr = document.querySelector('#carte .front'); if (!sv || !fr) return;
+      var T = [                                                   /* cu impuls: de la marginea mesei la ieșirile circuitului de pe față */
+        [[132, 38], [103, 38], [90.5, 25.5], [85, 25.5]],
+        [[132, -18], [90, -18], [78, -6], [78, 0]],
+        [[-47, -22], [-9, -22], [7, -6], [7, 0]],
+        [[-47, 80], [-10, 80], [7, 63], [7, 55]],
+        [[132, 76], [92, 76], [78, 62], [78, 55]]
+      ], D = [                                                    /* ramuri scurte, fără impuls, cu via la capăt */
+        [[132, 52], [110, 52], [104, 46]],
+        [[-47, 8], [-24, 8], [-18, 14]]
+      ];
+      var m = document.createElement('span'), o = sv.getBoundingClientRect();
+      m.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none';
+      fr.appendChild(m);
+      function pt(p) {
+        m.style.left = 'calc(var(--u) * ' + p[0] + ')'; m.style.top = 'calc(var(--u) * ' + p[1] + ')';
+        var r = m.getBoundingClientRect(); return [(r.left - o.left).toFixed(1), (r.top - o.top).toFixed(1)];
+      }
+      function d(t) { return 'M' + t.map(function (p) { return pt(p).join(' '); }).join('L'); }
+      var W = sv.clientWidth, H = sv.clientHeight, s = '', p = '', v = '';
+      T.forEach(function (t) { var x = d(t); s += '<path d="' + x + '"/>'; p += '<path class="fp" pathLength="100" d="' + x + '"/>'; });
+      D.forEach(function (t) { s += '<path d="' + d(t) + '"/>'; var e = pt(t[t.length - 1]); v += '<circle class="fv" cx="' + e[0] + '" cy="' + e[1] + '" r="1.6"/>'; });
+      fr.removeChild(m);
+      sv.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      sv.innerHTML = '<defs><linearGradient id="fG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + W + '" y2="' + H + '">' +
+        '<stop offset="0" stop-color="#B87333"/><stop offset=".5" stop-color="#8C5A2B"/><stop offset="1" stop-color="#D4955A"/></linearGradient></defs>' +
+        '<g class="fs" transform="translate(0 .8)">' + s + '</g><g class="fb">' + s + '</g>' + v + '<g>' + p + '</g>';
     }
     aseaza();
     window.addEventListener('resize', aseaza);
@@ -345,24 +378,24 @@
       });
     }
 
-    /* ---------- FUM v3.6: video real în buclă (muted + playsinline = pornește singur și pe iOS) ----------
-       la prefers-reduced-motion nu rulează deloc (stratul e ascuns în CSS, iar aici se oprește și nu se mai încarcă). */
+    /* ---------- v4.0 B: impulsul pe masă, în buclă lentă (la 7 s), discret; nu rulează la prefers-reduced-motion ---------- */
     (function () {
-      var v = fumv; if (!v) return;
-      v.muted = true; v.defaultMuted = true;
-      if (linistit) { v.removeAttribute('autoplay'); v.preload = 'none'; try { v.pause(); } catch (e) {} return; }
-      function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      if (v.readyState >= 2) play(); else v.addEventListener('loadeddata', play, { once: true });
-      /* dacă browserul a blocat pornirea automată (ex. economisire baterie), pornește la prima atingere */
-      document.addEventListener('touchstart', function () { if (v.paused) play(); }, { once: true, passive: true });
-      document.addEventListener('visibilitychange', function () { if (!document.hidden && v.paused) play(); });
-      window.__fumV36 = 'video';
+      var sv = document.getElementById('fire'); if (!sv || linistit) return;
+      function ciclu() {
+        if (document.hidden) return;
+        sv.classList.remove('flux'); void sv.getBoundingClientRect(); sv.classList.add('flux');
+        setTimeout(function () {
+          if (b.classList.contains('sus') || !cuF) return;
+          cuF.classList.remove('puls', 'intra'); void cuF.getBoundingClientRect(); cuF.classList.add('intra');
+        }, 1450);
+      }
+      setTimeout(ciclu, 200); setInterval(ciclu, 7000);
     })();
 
     if (/spate/.test(q)) { b.classList.add('fara-anim'); b.classList.add('sus'); b.classList.add('spate'); if (/puls/.test(q)) puls(cuB); return; }
     if (/masa|fata/.test(q)) return;
-    /* automat: după ~2 s cartea se ridică de pe masă și se întoarce */
-    t1 = setTimeout(ridica, 2000);
+    /* automat: după ~3 s (după intro) cartea se ridică de pe masă și se întoarce */
+    t1 = setTimeout(ridica, 2800);
   })();
 </script>
 </body>
