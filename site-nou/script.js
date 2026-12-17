@@ -35,7 +35,7 @@
   if (zona) (function () {
     var lista = $('[data-file]'), taburi = toate('a', lista), file = toate('.fila', zona), lat = window.matchMedia('(min-width:901px)');
     var titluri = file.map(function (f) { return f.querySelector('h2').textContent; });
-    function dinAdresa() { return file.findIndex(function (f) { return '#' + f.id === location.hash; }); }
+    function dinAdresa() { if (location.hash === '#iluminat') history.replaceState(null, '', '#instalatie-completa'); /* legătura veche */ return file.findIndex(function (f) { return '#' + f.id === location.hash; }); }
     function alege(i, scrie) {
       taburi.forEach(function (t, k) {
         t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1;

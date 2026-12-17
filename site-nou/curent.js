@@ -273,7 +273,7 @@
       if (k === ales) return; var v = ales; ales = k; if (v >= 0) { butoane[v].classList.remove('ales'); module[v].classList.remove('ales'); semne(v); }
       butoane[k].classList.add('ales'); module[k].classList.add('ales'); semne(k);
       ecran.classList.remove('nou'); void ecran.offsetWidth; ecran.classList.add('nou');
-      $('b', ecran).textContent = butoane[k].querySelector('.nume').firstChild.textContent.trim(); $('span', ecran).textContent = butoane[k].dataset.fraza;
+      $('b', ecran).textContent = butoane[k].querySelector('.nume').firstChild.textContent.trim();
     }
     function trage() {
       var z = panou.getBoundingClientRect();
@@ -350,9 +350,41 @@
   toate('[data-foto]').forEach(function (f) {
     if (f.closest('.cadre-start') || f.closest('.previz')) return;
     if (linistit.matches || !('IntersectionObserver' in window)) { f.classList.add('aprinse'); return; }
+    if (f.dataset.led) bandaLed(f);
     f.classList.add('asteapta');
-    new IntersectionObserver(function (es, o) { var e = es[es.length - 1]; if (e.isIntersecting) f.classList.remove('asteapta'); if (e.intersectionRatio > .45 || e.intersectionRect.height > innerHeight * .5) { f.classList.add('aprinse'); o.disconnect(); } }, { threshold: [.15, .3, .46, .6, .8] }).observe(f);
+    new IntersectionObserver(function (es, o) { var e = es[es.length - 1]; if (e.isIntersecting) f.classList.remove('asteapta'); if (e.intersectionRatio > .45 || e.intersectionRect.height > innerHeight * .5) { f.classList.add('aprinse'); o.disconnect(); if (f.porneste) f.porneste(); } }, { threshold: [.15, .3, .46, .6, .8] }).observe(f);
   });
+
+  /* Banda LED: lumina merge pe bandă de la un capăt la altul, apoi se aprind spoturile. Se vede poza adevărată, descoperită de-a lungul benzii; la final rămâne poza întreagă. */
+  function bandaLed(f) {
+    var D = JSON.parse(f.dataset.led), cadraj = $('.cadraj', f), poza = new Image(), gata = null;
+    f.classList.add('led');
+    f.porneste = function () { if (gata) return; gata = 1; poza.onload = merge; poza.onerror = function () { f.classList.add('intreaga'); }; poza.src = getComputedStyle($('.baza', f)).backgroundImage.replace(/^url\(["']?|["']?\)$/g, ''); };
+    function merge() {
+      var W = Math.min(poza.naturalWidth, Math.round(cadraj.clientWidth * Math.min(2, devicePixelRatio || 1))), H = Math.round(W * poza.naturalHeight / poza.naturalWidth), k = 420 / D.l;
+      var c = document.createElement('canvas'), m = document.createElement('canvas'), x = c.getContext('2d'), y = m.getContext('2d'), L = [0], t0 = 0, i;
+      if (!x || !y) { f.classList.add('intreaga'); return; }
+      c.width = W; c.height = H; m.width = 420; m.height = Math.round(420 * H / W); cadraj.appendChild(c);
+      for (i = 1; i < D.t.length; i++) L.push(L[i - 1] + Math.hypot(D.t[i][0] - D.t[i - 1][0], D.t[i][1] - D.t[i - 1][1]));
+      function pas(t) {
+        if (!t0) t0 = t; var s = (t - t0) / 1000, p = Math.min(1, s / 2.8), d = (p * p * (3 - 2 * p) * .45 + p * .55) * L[L.length - 1], rest = Math.max(0, Math.min(1, (s - 3) / 1.1)), j;
+        y.globalCompositeOperation = 'source-over'; y.clearRect(0, 0, m.width, m.height); y.lineJoin = y.lineCap = 'round';
+        y.beginPath(); y.moveTo(D.t[0][0] * k, D.t[0][1] * k);
+        for (j = 1; j < L.length && L[j - 1] < d; j++) { var q = Math.min(1, (d - L[j - 1]) / (L[j] - L[j - 1])); y.lineTo((D.t[j - 1][0] + (D.t[j][0] - D.t[j - 1][0]) * q) * k, (D.t[j - 1][1] + (D.t[j][1] - D.t[j - 1][1]) * q) * k); }
+        for (j = 0; j < 14; j++) { y.lineWidth = 3 + 48 * Math.pow(1 - j / 13, 1.5); y.strokeStyle = 'rgba(0,0,0,' + (.06 + .012 * j) + ')'; y.stroke(); }
+        y.lineWidth = 4; y.strokeStyle = '#000'; y.stroke();
+        if (rest) { y.fillStyle = 'rgba(0,0,0,' + rest * rest * (3 - 2 * rest) + ')'; y.fillRect(0, 0, m.width, m.height); }
+        D.s.forEach(function (o, n) {
+          var a = 1 - Math.max(0, Math.min(1, (s - 2.9 - n * .14) / .22)); if (!a) return;
+          var g = y.createRadialGradient(o[0] * k, o[1] * k, o[2] * k * .6, o[0] * k, o[1] * k, o[2] * k * 1.25);
+          g.addColorStop(0, 'rgba(0,0,0,' + a + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); y.globalCompositeOperation = 'destination-out'; y.fillStyle = g; y.fillRect(0, 0, m.width, m.height);
+        });
+        x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H); x.imageSmoothingQuality = 'high'; x.drawImage(m, 0, 0, W, H); x.globalCompositeOperation = 'source-in'; x.drawImage(poza, 0, 0, W, H);
+        if (s < 4.15) requestAnimationFrame(pas); else { f.classList.add('intreaga'); setTimeout(function () { c.remove(); }, 500); }
+      }
+      requestAnimationFrame(pas);
+    }
+  }
 
 
   /* ---------- Lumina caldă: urmărește lin mouse-ul sau degetul peste poze ---------- */
@@ -396,7 +428,7 @@
   /* ---------- Panoul „Cere ofertă” ---------- */
   var cere = $('#cere');
   if (cere && cere.showModal) (function () {
-    var din = null;
+    var din = null, spre = null;
     function aseaza() {
       if (!din || innerWidth <= 700) { cere.style.left = cere.style.top = ''; return; }
       var r = din.getBoundingClientRect(), w = cere.offsetWidth, h = cere.offsetHeight, jos = r.bottom + 12;
@@ -410,8 +442,17 @@
       e.preventDefault(); e.stopPropagation(); din = b; $('.cere-formular', cere).setAttribute('href', b.getAttribute('href')); simte(8);
       cere.showModal(); aseaza(); $('a', cere).focus({ preventScroll: true });
     }, true);
-    cere.addEventListener('click', function (e) { if (e.target === cere || e.target.closest('button, .cere-formular')) cere.close(); });
-    cere.addEventListener('close', function () { if (din) din.focus({ preventScroll: true }); din = null; });
+    cere.addEventListener('click', function (e) { var l = e.target.closest('.cere-formular');
+      if (l && l.pathname === location.pathname) { spre = $(l.hash); if (spre && spre.hidden) spre = $('#gata'); }
+      if (e.target === cere || l || e.target.closest('button')) cere.close();
+    });
+    /* la închidere, focusul revine pe butonul apăsat. Dacă ați ales formularul, merge la formular; dacă butonul nu se mai vede (bara de jos se ascunde lângă formular), la butonul de meniu */
+    cere.addEventListener('close', function () {
+      var b = din, f = spre; din = spre = null;
+      if (f) { if (!f.hasAttribute('tabindex')) f.tabIndex = -1; f.focus({ preventScroll: true }); return; }
+      if (!b) return; b.focus({ preventScroll: true });
+      setTimeout(function () { if (cere.open || document.activeElement !== document.body) return; b.focus({ preventScroll: true }); if (document.activeElement === document.body) { var m = $('.meniu-buton'); if (m) m.focus({ preventScroll: true }); } }, 350);
+    });
     addEventListener('resize', aseaza); addEventListener('scroll', aseaza, { passive: true });
   })();
 
@@ -529,7 +570,9 @@
     panza.className = 'fire-poza'; foto.appendChild(panza);
     try {
       sc = fire(panza, foto, function (m, z, W, H, linie) {
-        var r = cadraj.getBoundingClientRect(), a = r.left - z.left, b = r.top - z.top, w = r.width, h = r.height;
+        var r = cadraj.getBoundingClientRect(), w = cadraj.offsetWidth, h = cadraj.offsetHeight, s = r.width / w, a = r.left - z.left, b = r.top - z.top;
+        /* poza încă se apropie (scale): traseele se pun pe locul ei final */
+        if (Math.abs(s - 1) > .002) { var cx = cadraj.offsetLeft + w / 2, cy = cadraj.offsetTop + h / 2; a = cx + (a + r.width / 2 - cx) / s - w / 2; b = cy + (b + r.height / 2 - cy) / s - h / 2; } else { w = r.width; h = r.height; }
         X.forEach(function (x) {
           var P = Y.map(function (y, j) { return [a + x[j] * w, b + y * h]; }), c = [];
           for (var j = 0; j < P.length - 1; j++) { var A = P[Math.max(0, j - 1)], B = P[j], C = P[j + 1], D = P[Math.min(P.length - 1, j + 2)]; for (var k = 0; k < 8; k++) { var e = k / 8; c.push([0, 1].map(function (q) { return .5 * (2 * B[q] + (C[q] - A[q]) * e + (2 * A[q] - 5 * B[q] + 4 * C[q] - D[q]) * e * e + (3 * B[q] - A[q] - 3 * C[q] + D[q]) * e * e * e); })); } }
@@ -541,7 +584,7 @@
     if (!sc) panza.remove();
     return sc;
   }
-  toate('.fila .f-trasee').forEach(function (f) {
+  toate('.fila .f-trasee,.capitol .f-trasee').forEach(function (f) {
     if (!('IntersectionObserver' in window)) return; var sc = null;
     new IntersectionObserver(function (es) { var e = es[es.length - 1]; if (e.intersectionRatio < .4) return; if (!sc) { sc = copexuri(f); if (sc) sc.curent(true, linistit.matches); } }, { threshold: [0, .42, .7] }).observe(f);
   });

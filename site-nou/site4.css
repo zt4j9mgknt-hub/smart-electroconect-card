@@ -64,7 +64,7 @@ h2{font-size:var(--t2);line-height:var(--rand)}h2 span{display:block}h3{font-siz
 .cadraj .lum{opacity:0;-webkit-mask:radial-gradient(var(--w) var(--h) at var(--x) var(--y),#000 25%,rgba(0,0,0,.55) 55%,transparent);mask:radial-gradient(var(--w) var(--h) at var(--x) var(--y),#000 25%,rgba(0,0,0,.55) 55%,transparent);transition:opacity .25s}
 .aprinse .baza{opacity:.8}
 .aprinse .lum{opacity:1;transition:opacity .5s calc(var(--i)*.2s + .15s)}
-html:not(.js) .lum{opacity:1}html:not(.js) .cadraj .baza{opacity:.8}
+.f-tavan-contur .baza{opacity:.2!important}.cadraj canvas{position:absolute;inset:0;width:100%;height:100%}.cadraj .plin{opacity:1}.led .plin{opacity:0;transition:opacity .4s}.led.intreaga .plin{opacity:1}html:not(.js) .lum{opacity:1}html:not(.js) .cadraj .baza{opacity:.8}
 .pe-rand .lum{transition-duration:.35s!important}.pe-rand.aprinse .lum{transition-delay:calc(var(--i)*.28s + .2s)}
 .pe-rand .baza{opacity:.26}.pe-rand.aprinse .baza{opacity:.5}
 .cadraj svg{position:absolute;inset:0;width:100%;height:100%}.cadraj path{fill:none;stroke:var(--curent);stroke-width:2.6;stroke-linejoin:round;stroke-dasharray:.16 1.2;stroke-dashoffset:.17}.aprinse path{stroke-dashoffset:-1.02;transition:stroke-dashoffset 2.6s .2s linear}
@@ -182,9 +182,8 @@ h1 .plin{color:var(--ceata)}
 .modul.sus .maneta::before{transform:translateY(calc(-117% + 1px));background:linear-gradient(#FFF0D8,#FFB566);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 24px rgba(255,181,102,.6)}
 .modul.sus .borna{box-shadow:inset 0 0 0 2px var(--cablu-viu),0 0 12px var(--cablu)}
 .modul b{font:400 .875rem/1 var(--cod);color:var(--text)}
-.ecran{grid-column:2;min-height:clamp(112px,12.5vw,190px);margin-top:clamp(26px,3vw,48px);padding:clamp(16px,1.7vw,28px);background:#02060D;border:1px solid var(--linie-tare)}
-.ecran b{display:block;font:400 .9375rem/1.3 var(--cod);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-viu);margin-bottom:10px}.ecran span{display:block;font-size:clamp(1.0625rem,1.4vw,1.4375rem);line-height:1.42;text-wrap:balance}
-.js .fara-js{display:none}.fara-js{padding:0 18px 16px;color:var(--text)}
+.ecran{grid-column:2;align-self:center;margin-top:clamp(26px,3vw,48px);padding:clamp(14px,1.3vw,20px) clamp(16px,1.7vw,28px);background:#02060D;border:1px solid var(--linie-tare)}
+.ecran b{display:block;font:400 .9375rem/1.3 var(--cod);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-viu)}
 html:not(.js) :is(.sina,.panou-fire,.ecran,.alegeri,.fisa,.previz,.varf,.pauza){display:none}
 
 /* 03 Cum lucrăm: pe laptop toți cei cinci pași stau pe un rând; lumina trece de la unul la altul pe măsură ce derulați */
@@ -322,7 +321,7 @@ fieldset{margin-bottom:40px}legend,.marime label,.numere label{font-weight:700;f
 dl,dd{margin:0}.lucrare dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:20px clamp(28px,4vw,72px);margin-top:34px}.lucrare dd{font:400 clamp(2.5rem,4.6vw,5rem)/1.25 var(--titlu)}.lucrare dt{color:var(--text)}
 .deschidere{font-size:clamp(1.375rem,2.3vw,2.375rem);line-height:1.42;max-width:32em;text-wrap:pretty}.poveste{padding:clamp(56px,7vw,110px) 0 var(--aer)}
 .capitol{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6.6fr);gap:0 clamp(16px,2vw,36px);margin-top:clamp(56px,6.4vw,108px);padding-top:28px;border-top:1px solid var(--linie-tare)}.capitol>b{font:500 var(--mic)/1.4 var(--cod);color:var(--accent-viu);padding-top:14px}.capitol h2{font-size:clamp(1.875rem,3.6vw,4.25rem);text-wrap:balance}.capitol p{color:var(--text);max-width:38em}.capitol p+p{margin-top:16px}.capitol .poza{grid-column:1/-1;aspect-ratio:2.35;margin-top:44px}
-.acte dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.acte dl div{border-top:1px solid #9fb6c9;padding-top:18px}.acte dt{font:500 var(--mic)/1.4 var(--cod);letter-spacing:.1em;text-transform:uppercase;color:#00698f;margin-bottom:10px}.acte dd{font-weight:700;font-size:1.1875rem;line-height:1.4}
+.acte dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.acte dl div{border-top:1px solid #9fb6c9;padding-top:18px}.acte dt{font:500 var(--mic)/1.4 var(--cod);letter-spacing:.1em;text-transform:uppercase;color:#00698f;margin-bottom:10px}.acte dd{font-weight:700;font-size:1.1875rem;line-height:1.4}
 .oferta{padding:160px 0 var(--aer)}.oferta>.cadru{display:grid;grid-template-columns:minmax(0,5.6fr) minmax(0,6.4fr);gap:56px clamp(32px,5vw,96px);align-items:start}.oferta h1{font-size:clamp(2.5rem,4.8vw,5.75rem)}
 .contact>p:not(.date-firma):not(.et){margin-top:20px;font-size:1.1875rem;max-width:28em;color:var(--text)}.contact ul{margin-top:36px}.contact li{display:grid;grid-template-columns:6.6em minmax(0,1fr);align-items:center;min-height:66px;border-top:1px solid var(--linie-tare)}.contact li:last-child{border-bottom:1px solid var(--linie-tare)}
 .contact li span{font:500 var(--mic)/1.3 var(--cod);letter-spacing:.06em;text-transform:uppercase;color:var(--text)}.contact li a,.contact li b{display:flex;flex-wrap:wrap;align-items:center;min-height:48px;font-weight:700;font-size:1.125rem;line-height:1.4;text-decoration:none}.contact li a:hover{color:var(--accent-viu)}.contact li:first-child a{font:400 2rem/1.2 var(--titlu);color:var(--accent-viu)}.date-firma{margin-top:28px;color:var(--text-slab)}
@@ -332,7 +331,7 @@ dl,dd{margin:0}.lucrare dl{display:grid;grid-template-columns:repeat(3,auto);jus
 .eroare{display:block;margin-top:8px;color:#FFB4A3;font-weight:700}.confid{font-size:1rem;color:var(--text)}#formular .confid{margin:20px 0 0}.gata pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0 0 22px;padding:20px;background:var(--noapte);border:1px solid var(--linie)}.gata .confid{margin-top:18px}.inapoi{min-height:48px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .p-contact .intrebari{border-top:1px solid var(--linie)}.p-contact .intrebari h2+p{margin-top:16px;color:var(--text)}.p-contact .intrebari h2+p a{white-space:nowrap}
 .text-simplu{padding-top:20px;padding-bottom:var(--aer)}.text-simplu>*{max-width:46em}.text-simplu h2{font-size:clamp(1.5rem,2.2vw,2.25rem);margin:52px 0 16px}.text-simplu p,.text-simplu li{color:var(--text);margin-bottom:14px}.text-simplu b{color:var(--ceata)}.text-simplu li{padding-left:24px;position:relative}.text-simplu li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--cablu-viu);transform:rotate(45deg)}.text-simplu .pe-scurt{font-size:1.25rem;color:var(--ceata);padding:24px 28px;border-left:2px solid var(--accent);background:var(--adanc)}.text-simplu a{overflow-wrap:anywhere}.lipit{white-space:nowrap}
-@media (max-width:960px){.moduri,.oferta>.cadru{grid-template-columns:minmax(0,1fr)}.acte dl{grid-template-columns:1fr 1fr}.lucrare{grid-template-columns:minmax(0,1fr)}.capitol{grid-template-columns:minmax(0,1fr)}.capitol>div{grid-column:1/-1;margin-top:18px}.capitol .poza{aspect-ratio:1.5;width:calc(100% + var(--margine)*2);max-width:none;margin:34px calc(var(--margine)*-1) 0}.oferta{padding-top:124px}.prag>.foto::after{background:linear-gradient(rgba(4,11,23,.85),transparent 26%),linear-gradient(transparent 22%,rgba(4,11,23,.84) 62%,var(--noapte))}}
+@media (max-width:960px){.moduri,.oferta>.cadru{grid-template-columns:minmax(0,1fr)}.acte dl{grid-template-columns:minmax(0,1fr)}.lucrare{grid-template-columns:minmax(0,1fr)}.capitol{grid-template-columns:minmax(0,1fr)}.capitol>div{grid-column:1/-1;margin-top:18px}.capitol .poza{aspect-ratio:1.5;width:calc(100% + var(--margine)*2);max-width:none;margin:34px calc(var(--margine)*-1) 0}.oferta{padding-top:124px}.prag>.foto::after{background:linear-gradient(rgba(4,11,23,.85),transparent 26%),linear-gradient(transparent 22%,rgba(4,11,23,.84) 62%,var(--noapte))}}
 @media (max-width:700px){.prag{min-height:560px}.prag.fara-foto{padding-top:130px}.fila-corp ul,.rand{grid-template-columns:minmax(0,1fr)}.fila-corp .buton,#formular .buton{width:100%}.fila:focus-visible{outline:none}.fila:focus-visible h2{color:var(--accent-viu)}.fila-corp .poza{aspect-ratio:1.5}.lucrare dl{gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}.lucrare dt{font-size:1rem;line-height:1.35}.contact li{grid-template-columns:5.9em minmax(0,1fr)}.contact li a,.contact li b{font-size:1.0625rem}}
 
 /* Titlurile urcă la vedere */
@@ -381,7 +380,7 @@ dl,dd{margin:0}.lucrare dl{display:grid;grid-template-columns:repeat(3,auto);jus
   .pauza{width:48px}
   .lista a{padding-right:0}
   .panou,.servicii-tablou .panou{grid-template-columns:minmax(0,54fr) minmax(0,46fr);column-gap:14px;padding:12px 12px 14px}.circuit{min-height:46px;font-size:1.0625rem;padding:0 0 0 13px}
-  .sina{gap:2px;margin-top:20px}.sina::before{left:-4px;right:-4px}.modul{height:108px}.modul b{display:none}.maneta{width:72%}.borna{width:8px;height:8px}.nume small{display:block;font-size:.875rem}.ecran{grid-column:1/-1;min-height:136px;margin-top:16px}
+  .sina{gap:2px;margin-top:20px}.sina::before{left:-4px;right:-4px}.modul{height:108px}.modul b{display:none}.maneta{width:72%}.borna{width:8px;height:8px}.nume small{display:block;font-size:.875rem}.ecran{grid-column:1/-1;margin-top:16px}
   .numere{gap:12px}.numar{grid-template-columns:44px 1fr 44px}
   .subsol .cadru{grid-template-columns:minmax(0,1fr);gap:26px}.subsol a{min-height:44px;line-height:44px}.subsol{padding-bottom:60px}
   .bara{position:fixed;inset:auto 0 0;z-index:35;display:grid;background:var(--noapte);border-top:1px solid var(--linie);padding-bottom:env(safe-area-inset-bottom);transition:transform .22s,visibility .22s}
@@ -441,3 +440,6 @@ dl,dd{margin:0}.lucrare dl{display:grid;grid-template-columns:repeat(3,auto);jus
 .banda:not(.lipita){height:var(--hb);background:rgba(4,11,23,.5);border-top:1px solid var(--linie)}
 .banda:not(.lipita) a{padding:0 clamp(18px,2vw,32px);font-size:clamp(1.1875rem,1.6vw,1.75rem);line-height:calc(var(--hb) - 2px);letter-spacing:.01em}
 .banda .pauza{opacity:0;pointer-events:none}.banda .pauza:focus-visible{opacity:1;pointer-events:auto}
+.fila-corp p+.poza{margin-top:30px}
+/* Lucrări: ce s-a montat, pe listă */
+.facute{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:0 clamp(16px,2vw,36px)}.facute li{padding:11px 0;border-top:1px solid var(--linie);color:var(--text)}
