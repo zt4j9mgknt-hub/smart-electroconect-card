@@ -32,8 +32,7 @@
       <a href="despre.html">Despre noi</a>
       <a href="contact.html" aria-current="page">Contact</a>
     </nav>
-    <a class="tel" href="tel:+40757921612">0757 921 612</a>
-    <a class="buton mic" href="contact.html#formular">Cere ofertă</a>
+    <a class="buton mic" data-cere href="contact.html#formular">Cere ofertă</a>
     <button class="meniu-buton" type="button" aria-expanded="false" aria-controls="meniu"><span class="doar-cititor">Meniu</span><i></i><i></i></button>
   </div>
   <span class="progres" aria-hidden="true"></span>
@@ -101,9 +100,9 @@
   </div>
 </section>
 <section class="intrebari" id="intrebari" aria-labelledby="t-intrebari"><div class="cadru"><div><h2 id="t-intrebari">Întrebări frecvente</h2><p>Nu găsiți răspunsul? Sunați-ne la <a href="tel:+40757921612">0757 921 612</a>.</p></div><div>
-    <details><summary>Ce să pregătesc ca să primesc o ofertă?<i></i></summary><p>Planul locuinței sau al spațiului, dacă îl aveți, câteva poze și o listă cu ce doriți. Dacă nu aveți planuri, spuneți-ne suprafața și localitatea și stabilim cum facem măsurătorile.</p></details>
-    <details><summary>Materialele le cumpărați dumneavoastră sau le cumpăr eu?<i></i></summary><p>Se poate în ambele feluri. Facem oferte cu materiale și manoperă sau doar cu manopera.</p></details>
-    <details><summary>Pot pregăti acum casa pentru lucruri pe care le montez mai târziu?<i></i></summary><p>Da, și cel mai simplu e cât pereții sunt deschiși. Putem trage din timp cablurile pentru stația de încărcare a mașinii, jaluzele electrice, camere video sau un sistem inteligent.</p></details>
+    <details><summary>Ce să pregătesc ca să primesc o ofertă?<i></i></summary><p>Planul, dacă îl aveți, câteva poze și o listă cu ce doriți. Nu aveți plan? Spuneți-ne ce suprafață are și în ce localitate e. Vedem împreună cum măsurăm.</p></details>
+    <details><summary>Materialele le cumpărați dumneavoastră sau le cumpăr eu?<i></i></summary><p>Cum vreți. Vă facem oferta cu materiale și manoperă sau doar cu manopera.</p></details>
+    <details><summary>Pot pregăti acum casa pentru lucruri pe care le montez mai târziu?<i></i></summary><p>Da. Cel mai ușor e cât pereții sunt deschiși. Putem trage de acum cablurile pentru stația de încărcare, jaluzele electrice, camere video sau casă inteligentă.</p></details>
     <details><summary>Sunteți firmă autorizată?<i></i></summary><p>Da, suntem firmă autorizată. Vă arătăm documentele la cerere.</p></details>
     <details><summary>Ce garanție primesc?<i></i></summary><p>Aveți garanție 24 de luni, conform contractului.</p></details>
     <details><summary>Cum se plătește?<i></i></summary><p>În etape, trecute în ofertă: un avans când acceptați oferta și restul la predarea lucrării.</p></details>
@@ -122,11 +121,16 @@
   <p class="urias" aria-hidden="true">Smart Electroconect</p>
 </footer>
 
-<nav class="bara" aria-label="Contact rapid">
-  <a href="tel:+40757921612">Sună</a>
-  <a href="https://wa.me/40757921612" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="plin" href="contact.html#formular">Cere ofertă</a>
+<nav class="bara" aria-label="Cere ofertă">
+  <a class="plin" data-cere href="contact.html#formular">Cere ofertă</a>
 </nav>
+<dialog class="cere" id="cere" aria-labelledby="t-cere">
+  <div class="cere-sus"><h2 id="t-cere">Cum vă e mai ușor?</h2><button type="button" aria-label="Închide"><i></i><i></i></button></div>
+  <a href="tel:+40757921612"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.5 4.2-2 1.6a12.500 12.500 0 0 0 6 6l1.600-2 4.200 1.500v3a2 2 0 0 1-2.200 2A16 16 0 0 1 4.200 5.700a2 2 0 0 1 2-2.200Z"/></svg><span><small>Telefon</small><b>0757 921 612</b></span></a>
+  <a href="https://wa.me/40757921612" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1.300-4.200a8.200 8.200 0 1 1 3.100 3Z"/><path d="M8.500 10.500h7M8.500 13.500h4.500"/></svg><span><small>WhatsApp</small><b>0757 921 612</b></span></a>
+  <a href="mailto:office@smartelectroconect.ro?subject=Cerere%20de%20ofert%C4%83"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="1"/><path d="m4 6.500 8 6.500 8-6.500"/></svg><span><small>E-mail</small><b>office@smartelectroconect.ro</b></span></a>
+  <a class="cere-formular" href="contact.html#formular">Completează cererea pe site <svg class="sag" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg></a>
+</dialog>
 <button class="varf" type="button" aria-label="Înapoi sus"><svg class="sag" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg></button>
 <script src="script.js" defer fetchpriority="high"></script>
 <script src="curent.js" defer fetchpriority="high"></script>

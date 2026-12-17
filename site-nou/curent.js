@@ -5,7 +5,7 @@
   var toate = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var radacina = document.documentElement;
   var linistit = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function simte(ms) { try { if (navigator.vibrate && !linistit.matches) navigator.vibrate(ms); } catch (e) {} }
+  function simte(ms) { var u = navigator.userActivation; try { if (navigator.vibrate && u && u.hasBeenActive && matchMedia('(pointer:coarse)').matches && !linistit.matches) navigator.vibrate(ms); } catch (e) {} }
   function culoare(n) { var c = getComputedStyle(radacina).getPropertyValue(n).trim(); return [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); }); }
   function laVedere(el, f) {
     if (!('IntersectionObserver' in window)) { f(true); return; }
@@ -50,14 +50,14 @@
     /* DURATELE primei imagini, în secunde. Doar de aici se reglează.
        copexuri: cât stă 01; camera: retragerea de la copexuri la casă (01 -> 02); casa: cât stă 02; casaAprinsa: când sunt aprinse toate ledurile ei;
        altele: cât stă fiecare dintre celelalte; aprinse: când sunt aprinse toate luminile lor; trecere: schimbarea dintre celelalte imagini */
-    var DURATE = { copexuri: 2, camera: .65, casa: 2.6, casaAprinsa: 1.5, altele: 2, aprinse: 1, trecere: .3 };
+    var DURATE = { copexuri: 1, camera: .65, casa: 2.6, casaAprinsa: 1.5, altele: 2.5, aprinse: 1.35, trecere: .3 };
     if (!scena) start.classList.add('fara-fire');
     if (scena) scena.durate(DURATE);
-    var pornit = false, acum = -1, alege = $('.alege', start), ales = false, gata = [], cadre = toate('.cadre-start .foto', start), alegeri = toate('.alege button:not(.opreste)', start);
+    var pornit = false, acum = -1, ceas = $('.ceas', start), gata = [], cadre = toate('.cadre-start .foto', start), ture = toate('i', ceas);
     start.style.setProperty('--trecere', DURATE.trecere + 's');
     cadre.forEach(function (f, k) {
       f.style.setProperty('--lumini', (k === 1 ? DURATE.casaAprinsa : DURATE.aprinse) + 's'); f.style.setProperty('--n', Math.max.apply(0, [1].concat(toate('.lum', f).map(function (l) { return +l.style.getPropertyValue('--i'); }))));
-      alegeri[k].style.setProperty('--sta', [DURATE.copexuri, DURATE.casa, DURATE.altele, DURATE.altele][k] + 's');
+      ture[k].style.setProperty('--sta', [DURATE.copexuri, DURATE.casa, DURATE.altele, DURATE.altele][k] + 's');
       /* pozele se încarcă dinainte: o imagine intră numai când e gata */
       var u = /url\(["']?([^"')]+)/.exec(getComputedStyle($('.baza', f)).backgroundImage), p = new Image(); if (!u) { gata[k] = 1; return; }
       p.onload = function () { var bun = function () { gata[k] = 1; document.dispatchEvent(new Event('poza-gata')); }; if (p.decode) p.decode().then(bun, bun); else bun(); }; p.onerror = function () { gata[k] = 2; document.dispatchEvent(new Event('poza-gata')); }; p.src = u[1];
@@ -67,17 +67,25 @@
       i = (i + cadre.length) % cadre.length;
       cadre.forEach(function (f, k) { f.classList.toggle('activ', k === i); f.classList.remove('aprinse'); });
       start.classList.toggle('altul', i !== 1); start.classList.toggle('fara-trasee', i > 1);
-      /* 01 -> 02: scena continuă, camera se retrage; altfel imaginea apare direct */
-      if (scena) scena.scena(i, acum === 0 && i === 1 && !linistit.matches); acum = i;
-      alegeri.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      /* scena e continuă: firele trec de la o imagine la alta; la casă se retrage și camera */
+      if (acum >= 0 && i !== acum) start.classList.add('reluat');
+      if (scena) scena.scena(i, acum >= 0 && i !== acum && !linistit.matches); acum = i;
+      ture.forEach(function (b, k) { b.classList.toggle('acum', k === i); });
       void start.offsetWidth; if (pornit) cadre[i].classList.add('aprinse');
     }
-    alegeri.forEach(function (b, k) { b.addEventListener('click', function () { ales = true; alege.classList.add('oprit'); cadrul(k); }); b.addEventListener('animationend', function () { if (linistit.matches) return; var u = (k + 1) % cadre.length; candEGata(u, function () { if (!ales) cadrul(u); }); }); });
+    ture.forEach(function (b, k) { b.addEventListener('animationend', function () { if (linistit.matches) return; var u = (k + 1) % cadre.length; candEGata(u, function () { cadrul(u); }); }); });
     laVedere(start, function (da) { start.classList.toggle('departe', !da); });
-    $('.opreste', start).addEventListener('click', function () { var o = start.classList.toggle('oprit-tot'); this.setAttribute('aria-pressed', String(o)); this.setAttribute('aria-label', o ? 'Pornește imaginile' : 'Oprește imaginile'); if (scena) scena.opreste(o); });
+    /* o atingere pe imagine oprește scena, încă una o pornește; de la tastatură, butonul */
+    var bo = $('.opreste', start), stins = 0;
+    function comuta() {
+      if (linistit.matches) return; var o = start.classList.toggle('oprit-tot'); bo.setAttribute('aria-pressed', String(o)); bo.setAttribute('aria-label', o ? 'Pornește imaginile' : 'Oprește imaginile'); if (scena) scena.opreste(o);
+      bo.classList.add('arata'); clearTimeout(stins); stins = setTimeout(function () { bo.classList.remove('arata'); }, 900);
+    }
+    bo.addEventListener('click', comuta);
+    start.addEventListener('click', function (e) { if (!e.target.closest('a, button') && !String(getSelection())) comuta(); });
     /* curentul pornește singur la deschiderea paginii; cu mișcarea redusă rămâne casa aprinsă, cu copexurile lângă ea */
     if (linistit.matches) { radacina.classList.add('aprins', 'imediat'); pornit = true; cadrul(1); }
-    else { cadrul(0); radacina.classList.add('aprins'); candEGata(0, function () { pornit = true; cadre[acum].classList.add('aprinse'); /* lumina curge deja, nu o ia de la capăt */ alege.classList.add('merge'); }); }
+    else { cadrul(0); radacina.classList.add('aprins'); candEGata(0, function () { pornit = true; if (scena) scena.gata(); cadre[acum].classList.add('aprinse'); /* lumina curge deja, nu o ia de la capăt */ ceas.classList.add('merge'); }); }
   })();
 
   /* plan: traseele secțiunii; erou: scena din prima imagine (copexurile din poză, duse până în casă), cu cameră */
@@ -147,22 +155,29 @@
         /* unde intră în casă: stâlpul de la parter; dacă titlul e mai sus, conturul de la etaj */
         var xE = cx + cw * (q > .5 ? .085 - (q - .666) * .064 : .13 - (q - .15) * .084);
         var x1 = cx + cw * (telefon ? .06 : .02), x0 = telefon ? -W * .2 : 0, l = x1 - x0, y0 = Math.min(yE - .42 * l, text - 10 - .73 * l);
-        var fire11 = []; var mare = telefon ? Math.max(W * 1.2, Math.min(W * 1.5, (text - 30) / .62)) : W * .72, S = mare / l, X0 = telefon ? -W * .12 : 0, Y0 = telefon ? text - 14 - .7 * mare : Math.max(text + 120 - .786 * mare, -mare * .24);
+        var mare = telefon ? Math.max(W * 1.2, Math.min(W * 1.5, (text - 30) / .62)) : W * .72, S = mare / l, X0 = telefon ? -W * .12 : 0, Y0 = telefon ? text - 14 - .7 * mare : Math.max(text + 120 - .786 * mare, -mare * .24);
         aproape = [S, X0 - x0 * S, Y0 - y0 * S]; lung = 0;
-        /* 02: unsprezece fire vin din stânga și intră în casă la parter */
+        /* unsprezece fire vin din stânga și intră în clădire. sus(v): înălțimea unui fir la capătul din stânga */
+        function spre11(xE, yE, l, x0, sus) { var fire11 = [];
         var M = [0,0.12,0.28,0.44,0.6,0.78], TUB = [[0.1575,0.1441,0.133,0.1304,0.1261,0.1244],[0.164,0.1615,0.1571,0.1599,0.1619,0.1653],[0.1739,0.1738,0.1722,0.1783,0.182,0.1901],[0.187,0.1929,0.2012,0.2129,0.2247,0.2374],[0.2042,0.2122,0.2259,0.241,0.2567,0.2727],[0.2266,0.2376,0.257,0.2771,0.3002,0.321],[0.2573,0.2727,0.2963,0.3229,0.3506,0.378],[0.2865,0.299,0.3211,0.3545,0.3839,0.4178],[0.3357,0.348,0.3766,0.4187,0.4626,0.4983]];
         for (var i = 0; i < 11; i++) {
-          var o = i * .8, o1 = Math.min(7, o | 0), P = M.map(function (m, j) { return [x0 + m * l, y0 + (TUB[o1][j] + (TUB[o1 + 1][j] - TUB[o1][j]) * (o - o1)) * 1.3096 * l]; }), c = [];
+          var o = i * .8, o1 = Math.min(7, o | 0), P = M.map(function (m, j) { return [x0 + m * l, sus(TUB[o1][j] + (TUB[o1 + 1][j] - TUB[o1][j]) * (o - o1))]; }), c = [];
           for (var j = 0; j < P.length - 1; j++) { var A = P[Math.max(0, j - 1)], B = P[j], C = P[j + 1], D = P[Math.min(P.length - 1, j + 2)]; for (var k = 0; k < 10; k++) { var e = k / 10; c.push([0, 1].map(function (h) { return .5 * (2 * B[h] + (C[h] - A[h]) * e + (2 * A[h] - 5 * B[h] + 4 * C[h] - D[h]) * e * e + (3 * B[h] - A[h] - 3 * C[h] + D[h]) * e * e * e); })); } }
           /* la ieșirea din poză, copexul se continuă cu traseul de cupru până în casă */
           var E = P[P.length - 1], F = [xE, yE + (o - (n - 1) / 2) * pas], dir = (E[1] - P[P.length - 2][1]) / (E[0] - P[P.length - 2][0]), dx = F[0] - E[0];
           for (k = 0; k <= 24; k++) { e = k / 24; var h1 = [E[0] + dx * .45, E[1] + dx * .45 * dir], h2 = [F[0] - dx * .5, F[1]]; c.push([0, 1].map(function (h) { var r = 1 - e; return r * r * r * E[h] + 3 * r * r * e * h1[h] + 3 * r * e * e * h2[h] + e * e * e * F[h]; })); }
           fire11.push(egale(c));
         }
+        return fire11; }
+        function loc(s, x, y) { var f = $(s + ' .cadraj', zona); return [f.offsetLeft + f.offsetWidth * x, f.offsetTop + f.offsetHeight * y]; }
+        /* la bloc și garaj evantaiul rămâne deasupra titlului */
+        function evantai(p) { var yy = Math.min(p[1], text - 14 - jum), l = p[0] - Math.max(telefon ? 16 : 40, (p[0] - x0) * .1) - x0, v = Math.min(1.31 * l, (text - 18 - yy) / .18); return spre11(p[0], yy, l, x0, function (t) { return yy + (t - .3206) * v; }); }
+        /* casa: stâlpul de la parter. Blocul: colțul din stânga al parterului. Garajul: primul corp vertical din linie (pe telefon, al doilea: primul nu încape) */
+        var tinte = [null, spre11(xE, yE, l, x0, function (t) { return y0 + t * 1.3096 * l; }), evantai(loc('.c-bloc', .095, .8)), evantai(telefon ? loc('.c-garaj', .207, .45) : loc('.c-garaj', .1, .38))];
         /* 01: aceleași 11 copexuri ca la „Instalația completă”, pe traseele lor din poză */
         var ct = $('.foto-tuburi .cadraj', zona), pw = ct.offsetWidth, ph = ct.offsetHeight; gros = Math.max(1, pw / (W <= 700 ? 355 : 867));
-        perechi = EROU.x.map(function (x, i) { var a = egale(neted(EROU.y.map(function (y, j) { return [ct.offsetLeft + x[j] * pw, ct.offsetTop + y * ph]; }))), sem = r01(), f = 1.25 * (.6 + .4 * r01()); return { a: a, b: fire11[10 - i], s: sem, f: f }; });
-        lung = ph; var m = []; perechi.forEach(function (p, i) { for (var j = 1; j < PCT; j++) { var b = (i * PCT + j) * 2; m.push(b - 2, b - 1, b, b - 1, b + 1, b); } }); I = m; amestec = -1;
+        perechi = EROU.x.map(function (x, i) { var a = egale(neted(EROU.y.map(function (y, j) { return [ct.offsetLeft + x[j] * pw, ct.offsetTop + y * ph]; }))), sem = r01(), f = 1.25 * (.6 + .4 * r01()); return { t: [a, tinte[1][10 - i], tinte[2][10 - i], tinte[3][10 - i]], s: sem, f: f }; });
+        lung = ph; var m = []; perechi.forEach(function (p, i) { for (var j = 1; j < PCT; j++) { var b = (i * PCT + j) * 2; m.push(b - 2, b - 1, b, b - 1, b + 1, b); } }); I = m; amestec = -1; deLa = null;
         aseaza();
       }
       if (!erou) gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
@@ -170,19 +185,20 @@
       numar = I.length; marime();
     }
     /* camera: 0 = copexurile (01), 1 = se vede casa (02) */
-    var casa = erou && $('.c-casa', zona), aproape = [1, 0, 0], cam = 0, spre = 0, camT = 9, sc = 0, scT = 0, DU = { copexuri: 2, camera: .65 };
+    var casa = erou && $('.c-casa', zona), aproape = [1, 0, 0], cam = 0, reluat = 0, pozaGata = false, retrage = false, camT = 9, sc = 0, scT = 0, DU = { copexuri: 2, camera: .65 };
     function vedere() { var e = cam * cam * (3 - 2 * cam), s = Math.exp(Math.log(aproape[0]) * (1 - e)), f = aproape[0] === 1 ? 1 : (aproape[0] - s) / (aproape[0] - 1); return [s, aproape[1] * (1 - f), aproape[2] * (1 - f)]; }
     function aseaza() {
       if (!erou) return; var v = vedere();
       casa.style.transform = v[0] === 1 ? '' : 'translate(' + v[1] + 'px,' + v[2] + 'px) scale(' + v[0] + ')';
     }
-    /* firele aprinse: la 0 stau pe copexurile din poză, la 1 intră în casă. Între ele se desprind și se adună, odată cu retragerea camerei */
+    /* aceleași unsprezece fire în toate imaginile: de unde sunt acum, spre locul lor din imaginea aleasă. cop: cât de mult stau pe copexurile din poză */
+    var deLa = null, acumP = null, cop = 1, copDe = 1;
     function firele() {
-      var e = Math.min(1, camT / (DU.camera * .9)), m = !sc ? 0 : 1 - Math.pow(1 - e, 3), v = vedere();
-      if (m === amestec && (m === 0 || v[0] === 1)) return; amestec = m;
+      var e = Math.min(1, camT / (DU.camera * .9)), m = deLa ? 1 - Math.pow(1 - e, 3) : 1, v = sc === 1 ? vedere() : [1, 0, 0];
+      if (m === 1 && amestec === 1 && v[0] === 1) return; amestec = m; cop = copDe + ((sc ? 0 : 1) - copDe) * m; acumP = [];
       var D = new Float32Array(perechi.length * PCT * 18), q = 0;
-      perechi.forEach(function (p) {
-        var c = p.a.map(function (a, j) { var b = p.b[j]; return [a[0] + (b[0] * v[0] + v[1] - a[0]) * m, a[1] + (b[1] * v[0] + v[2] - a[1]) * m]; }), s = 0;
+      perechi.forEach(function (p, i) {
+        var c = p.t[sc].map(function (b, j) { var x = b[0] * v[0] + v[1], y = b[1] * v[0] + v[2], a = m < 1 && deLa[i][j]; return a ? [a[0] + (x - a[0]) * m, a[1] + (y - a[1]) * m] : [x, y]; }), s = 0; acumP.push(c);
         for (var j = 0; j < PCT; j++) {
           var n = c[Math.min(j + 1, PCT - 1)], a = c[Math.max(j - 1, 0)], tx = n[0] - a[0], ty = n[1] - a[1], l = Math.hypot(tx, ty) || 1; if (j) s += Math.hypot(c[j][0] - a[0], c[j][1] - a[1]);
           for (var w = -1; w < 2; w += 2) { D.set([c[j][0], c[j][1], 0, tx / l, ty / l, w, s, p.s, p.f], q); q += 9; }
@@ -203,10 +219,9 @@
       lente = dt > .024 ? lente + 1 : Math.max(0, lente - .5);
       if (lente > 24 && dens0 > 1) { dens0 = Math.max(1, dens0 * .75); lente = 0; marime(); }
       if (erou) {
-        /* lumina e pe copexuri din primul cadru și le umple în aproape o secundă, în ritmul de la „Instalația completă” */
-        scT += real; putere = 1; frontal = sc === 0 ? Math.min(lung + 300, lung * (.45 + .62 * scT) + 60 * scT) : 6000;
-        if (camT < DU.camera) { camT += real; cam = spre ? Math.min(1, camT / DU.camera) : 0; aseaza(); }
-        if (sc > 1 && scT > .4) { cere(); return; }
+        /* lumina e pe copexuri din primul cadru; de când se vede poza, le parcurge cât ține cadrul lor (DURATE.copexuri) */
+        if (pozaGata || sc) scT += real; putere = 1; frontal = sc === 0 && !reluat ? Math.min(lung + 300, lung * (.35 + .83 * scT / DU.copexuri)) : 6000;
+        if (camT < DU.camera) { camT += real; if (retrage) { cam = Math.min(1, camT / DU.camera); aseaza(); } }
       } else if (tinta) { frontal += dt * lung * .62; putere = 1; if (frontal > 6000) frontal = 6000; } else putere += (0 - putere) * Math.min(1, dt * 7);
       mx += (tx - mx) * Math.min(1, dt * 9); my += (ty - my) * Math.min(1, dt * 9);
       var cx = tx < -999 ? 0 : tx / W - .5, cy = tx < -999 ? 0 : ty / H - .5;
@@ -218,8 +233,8 @@
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(u.R, W, H); gl.uniform2f(u.O, ox, oy); gl.uniform2f(u.M, mx, my);
       gl.uniform3f(u.U, 0, 0, telefon ? 60 : 110); gl.uniform3f(u.V, 1, 0, 0);
-      gl.uniform2f(u.N, panza.height, erou ? dens : 0); /* sub logo și meniu, firele sunt mai stinse */ gl.uniform1f(u.Q, 0); gl.uniform1f(u.L, 900); gl.uniform1f(u.E, erou && amestec < 1 ? lung * (W <= 700 ? 1.04 : .74) * (1 + 12 * amestec) : 0); /* capătul firelor se stinge odată cu marginea pozei */
-      gl.uniform1f(u.k, erou ? 1 + (gros - 1) * (1 - Math.max(0, amestec)) : 1); /* grosimea luminii, în aceeași proporție cu poza ca la „Instalația completă” */ gl.uniform3f(u.C, cul[0] / 255, cul[1] / 255, cul[2] / 255); gl.uniform1f(u.F, frontal); gl.uniform1f(u.P, putere); gl.uniform1f(u.T, T);
+      gl.uniform2f(u.N, panza.height, erou ? dens : 0); /* sub logo și meniu, firele sunt mai stinse */ gl.uniform1f(u.Q, 0); gl.uniform1f(u.L, 900); gl.uniform1f(u.E, erou && cop > 0 ? lung * (W <= 700 ? 1.04 : .74) * (1 + 12 * (1 - cop)) : 0); /* capătul firelor se stinge odată cu marginea pozei */
+      gl.uniform1f(u.k, erou ? 1 + (gros - 1) * cop : 1); /* grosimea luminii, în aceeași proporție cu poza ca la „Instalația completă” */ gl.uniform3f(u.C, cul[0] / 255, cul[1] / 255, cul[2] / 255); gl.uniform1f(u.F, frontal); gl.uniform1f(u.P, putere); gl.uniform1f(u.T, T);
       gl.drawElements(gl.TRIANGLES, numar, gl.UNSIGNED_SHORT, 0);
     }
     function cere() { if (!cadru && !linistit.matches) cadru = requestAnimationFrame(cadrul); }
@@ -236,7 +251,7 @@
     new ResizeObserver(function () { clearTimeout(asteapta); asteapta = setTimeout(function () { var z = zona.getBoundingClientRect(), c = z.width + 'x' + z.height; if (c !== ultim) { ultim = c; deseneaza(); porneste(); } }, 60); }).observe(zona);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { deseneaza(); porneste(); });
     deseneaza(); porneste();
-    return { durate: function (d) { DU = d; }, scena: function (i, miscat) { sc = i; scT = 0; spre = i ? 1 : 0; if (miscat) camT = 0; else { camT = 9; cam = spre; aseaza(); } if (linistit.matches) { frontal = 6000; putere = 1; } porneste(); }, opreste: function (da) { oprit = da; if (!da) porneste(); }, curent: function (da, instant) { tinta = da ? 1 : 0; if (da) { frontal = instant ? 6000 : -80; putere = 1; } porneste(); } };
+    return { durate: function (d) { DU = d; }, gata: function () { pozaGata = true; }, scena: function (i, miscat) { if (miscat && acumP) { deLa = acumP; copDe = cop; camT = 0; reluat = 1; } else { deLa = null; camT = 9; copDe = i ? 0 : 1; } retrage = miscat && sc === 0 && i === 1; sc = i; scT = 0; amestec = -1; cam = i && !retrage ? 1 : 0; aseaza(); if (linistit.matches) { frontal = 6000; putere = 1; } porneste(); }, opreste: function (da) { oprit = da; if (!da) porneste(); }, curent: function (da, instant) { tinta = da ? 1 : 0; if (da) { frontal = instant ? 6000 : -80; putere = 1; } porneste(); } };
   }
 
   /* ---------- 2. Tabloul interactiv ---------- */
@@ -378,6 +393,28 @@
     banda.addEventListener('touchstart', function () { banda.classList.add('tinuta'); clearTimeout(ceas); ceas = setTimeout(function () { banda.classList.remove('tinuta'); }, 4000); }, { passive: true });
   })();
 
+  /* ---------- Panoul „Cere ofertă” ---------- */
+  var cere = $('#cere');
+  if (cere && cere.showModal) (function () {
+    var din = null;
+    function aseaza() {
+      if (!din || innerWidth <= 700) { cere.style.left = cere.style.top = ''; return; }
+      var r = din.getBoundingClientRect(), w = cere.offsetWidth, h = cere.offsetHeight, jos = r.bottom + 12;
+      var y = jos + h <= innerHeight - 12 ? jos : r.top - 12 - h;
+      cere.style.left = Math.max(16, Math.min(r.left + r.width / 2 > innerWidth / 2 ? r.right - w : r.left, document.documentElement.clientWidth - w - 16)) + 'px';
+      cere.style.top = Math.max(12, Math.min(y, innerHeight - h - 12)) + 'px';
+    }
+    toate('[data-cere]').forEach(function (b) { b.setAttribute('aria-haspopup', 'dialog'); });
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cere]'); if (!b || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); e.stopPropagation(); din = b; $('.cere-formular', cere).setAttribute('href', b.getAttribute('href')); simte(8);
+      cere.showModal(); aseaza(); $('a', cere).focus({ preventScroll: true });
+    }, true);
+    cere.addEventListener('click', function (e) { if (e.target === cere || e.target.closest('button, .cere-formular')) cere.close(); });
+    cere.addEventListener('close', function () { if (din) din.focus({ preventScroll: true }); din = null; });
+    addEventListener('resize', aseaza); addEventListener('scroll', aseaza, { passive: true });
+  })();
+
   /* ---------- Lista de servicii, cu previzualizare vie ---------- */
   var previz = $('.previz');
   if (previz) (function () {
@@ -407,7 +444,7 @@
       previz.classList.toggle('cu-foto', !!f);
       toate('.foto', previz).forEach(function (e) { var da = e.classList.contains('p-' + f); e.classList.toggle('vazuta', da); e.classList.remove('aprinse'); if (da) { void e.offsetWidth; e.classList.add('aprinse'); } });
       if (f === 'trasee') { if (trasee === undefined) trasee = copexuri($('.p-trasee', previz)); if (trasee) { trasee.opreste(0); trasee.curent(true, linistit.matches); } } else if (trasee) trasee.opreste(1);
-      $('.et b', previz).textContent = $('b', rand[i]).textContent; $('.et span', previz).textContent = $('strong', rand[i]).textContent;
+      $('.et span', previz).textContent = $('strong', rand[i]).textContent;
       desen = f ? null : SCENE[v[0]]; de = T; cere();
     }
     rand.forEach(function (a, i) { a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') alege(i); }); a.addEventListener('focus', function () { alege(i); }); });
@@ -428,7 +465,16 @@
 
   /* ---------- Lucruri discrete ---------- */
   var progres = $('.progres'), sus = $('.varf'), antet = $('.antet'), astept = 0;
-  function derulat() { astept = 0; var m = document.documentElement.scrollHeight - innerHeight; if (progres) progres.style.setProperty('--p', m > 0 ? Math.min(1, scrollY / m) : 0); if (sus) sus.classList.toggle('vazut', scrollY > innerHeight); antet.classList.toggle('plin', scrollY > 40); }
+  /* banda: cât e prima imagine pe ecran stă la locul ei; după aceea, lipită sub antet */
+  var fir = $('.banda'), loc = $('.banda-loc');
+  function lipeste() {
+    if (!fir) return; var da = scrollY > 40 && loc.getBoundingClientRect().top <= (innerWidth > 960 ? 76 : 64);
+    if (da === fir.classList.contains('lipita')) return; loc.style.height = da ? fir.offsetHeight + 'px' : ''; fir.classList.toggle('lipita', da);
+  }
+  function derulat() { astept = 0; lipeste(); var m = document.documentElement.scrollHeight - innerHeight; if (progres) progres.style.setProperty('--p', m > 0 ? Math.min(1, scrollY / m) : 0); if (sus) sus.classList.toggle('vazut', scrollY > innerHeight); }
+  /* antetul devine opac pe loc, la primii pixeli, ca titlul să nu se vadă niciodată sub logo */
+  function opac() { antet.classList.toggle('plin', scrollY > 8); lipeste(); }
+  addEventListener('scroll', opac, { passive: true }); opac();
   window.addEventListener('scroll', function () { if (!astept) astept = requestAnimationFrame(derulat); }, { passive: true }); derulat();
   if (sus) sus.addEventListener('click', function () { window.scrollTo({ top: 0 }); $('.logo').focus({ preventScroll: true }); });
 
