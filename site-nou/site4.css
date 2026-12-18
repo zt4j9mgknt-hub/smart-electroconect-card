@@ -552,3 +552,28 @@ dl,dd{margin:0}.lucrare dl{display:grid;grid-template-columns:repeat(3,auto);jus
 @media (max-width:700px){.subsol .subsol-meniu a{display:block;min-height:0;line-height:1.35;padding:9px 0}}
 .p-serviciu :is(.ce-facem,.lucrari-tip) h2{font-size:clamp(2.25rem,3.6vw,3.75rem)}.p-serviciu .lucrari-tip .cap{margin-bottom:clamp(28px,3vw,48px)}
 .galerie.detalii.n2{max-width:780px}
+
+/* 18.12 – Varianta A (Sebastian): taburile stau mereu la vedere. Pe ecran îngust, un rând sub logo, fără meniul cu trei linii. */
+.meniu .lung{display:inline}
+@media (max-width:1180px){
+  :root{--antet:104px}html{scroll-padding-top:116px}html:has(.acasa){scroll-padding-top:116px}.acasa{--lipit:var(--antet)}
+  .antet{background:var(--noapte);border-color:var(--linie)}
+  .antet .cadru,.antet.plin .cadru,html:not(.js) .antet .cadru{height:auto;flex-wrap:wrap;column-gap:16px;row-gap:0;padding-top:8px}
+  .logo img,.antet.plin .logo img{height:44px}.antet .buton.mic{min-height:38px}
+  .meniu,.js .meniu,html:not(.js) .meniu{order:9;display:flex;position:static;inset:auto;height:auto;width:calc(100% + var(--margine)*2);margin:8px calc(var(--margine)*-1) 0;padding:0 calc(var(--margine) - 10px);flex-direction:row;flex-wrap:nowrap;justify-content:space-between;gap:0;overflow-x:auto;overflow-y:hidden;background:none;border-top:1px solid var(--linie);scrollbar-width:none}
+  .meniu::-webkit-scrollbar{display:none}
+  .js .meniu a,.meniu a{flex:none;font:500 .8125rem/1 var(--cod);letter-spacing:.08em;text-transform:uppercase;padding:15px 10px 14px;border:0;color:#C9D6E3}
+  .js .meniu a[aria-current],.js .meniu a.in{color:#fff}
+  .js .meniu a::after,.meniu a::after{display:block;left:10px;right:10px;bottom:0;height:2px}
+  .js .meniu .meniu-grup{display:flex;flex:none;border:0}.js .meniu .meniu-grup>a{padding-bottom:14px}
+  .js .meniu .sub-buton,.meniu .sub-buton,.js .meniu .sub,.meniu .sub{display:none}
+  .opreste{top:118px}
+  .prag.fara-foto{padding-top:160px}.prag{padding-top:170px}
+}
+@media (max-width:700px){.meniu .lung{display:none}.js .meniu a,.meniu a{font-size:.75rem;letter-spacing:.06em;padding-left:8px;padding-right:8px}.js .meniu a::after,.meniu a::after{left:8px;right:8px}.meniu,.js .meniu{padding:0 calc(var(--margine) - 8px)}}
+/* Servicii: legătura discretă spre pagina serviciului */
+.mai-mult{display:inline-flex;align-items:center;gap:10px;margin-right:22px;font:500 var(--mic)/1.4 var(--cod);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-viu);text-decoration:none;border-bottom:1px solid transparent;min-height:44px}
+.mai-mult .sag{width:16px;height:16px;stroke-width:1.6;transition:transform .3s var(--lent)}.mai-mult:hover .sag{transform:translateX(4px)}.mai-mult:hover{color:#fff}
+@media (max-width:380px){.js .meniu a,.meniu a{font-size:.6875rem;letter-spacing:.03em;padding-left:6px;padding-right:6px}.js .meniu a::after,.meniu a::after{left:6px;right:6px}.meniu,.js .meniu{padding:0 calc(var(--margine) - 6px)}}
+@media (max-width:1180px){.meniu a:focus-visible{outline-offset:-3px}}
+@media (max-width:700px){.mai-mult{display:block;min-height:0;padding:12px 0;margin:0 0 4px}.mai-mult .sag{display:inline-block;vertical-align:-3px;margin-left:8px}}

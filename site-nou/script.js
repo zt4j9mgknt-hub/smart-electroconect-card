@@ -3,21 +3,11 @@
   var $ = function (s) { return document.querySelector(s); };
   var toate = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* Meniul de pe telefon */
-  var buton = $('.meniu-buton'), meniu = $('#meniu');
-  function inchide() { meniu.classList.remove('deschis'); document.body.classList.remove('cu-meniu'); buton.setAttribute('aria-expanded', 'false'); }
-  buton.addEventListener('click', function () {
-    var da = meniu.classList.toggle('deschis');
-    document.body.classList.toggle('cu-meniu', da);
-    buton.setAttribute('aria-expanded', String(da));
-  });
-  meniu.addEventListener('click', function (e) { if (e.target.closest('a')) inchide(); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && meniu.classList.contains('deschis')) { inchide(); buton.focus(); }
-  });
-  window.addEventListener('pageshow', inchide);
+  /* Taburile (Acasă, Servicii, Lucrări, Despre noi, Contact) stau mereu la vedere; pe ecran îngust, tabul paginii curente se aduce în rând */
+  var meniu = $('#meniu'), curent = meniu && meniu.querySelector(':scope > a[aria-current], :scope > .meniu-grup > a[aria-current], :scope > .meniu-grup > a.in');
+  if (curent && meniu.scrollWidth > meniu.clientWidth) meniu.scrollLeft = curent.offsetLeft - (meniu.clientWidth - curent.offsetWidth) / 2;
 
-  /* Servicii în meniu: pe laptop se deschide lista celor 7 (la trecerea mouse-ului sau cu butonul de lângă), pe telefon lista stă sub „Servicii” */
+  /* Servicii în antet: pe laptop se deschide lista celor 7 (la trecerea mouse-ului sau cu butonul de lângă) */
   var grup = $('.meniu-grup'), sb = $('.sub-buton');
   if (grup && sb) {
     var sub = function (da) { grup.classList.toggle('sub-deschis', da); sb.setAttribute('aria-expanded', String(da)); };
@@ -27,11 +17,6 @@
     document.addEventListener('click', function (e) { if (!grup.contains(e.target)) sub(false); });
   }
 
-  /* Legăturile vechi către secțiunile din pagina Servicii duc acum la pagina fiecărui serviciu */
-  if ($('.p-servicii')) {
-    var vechi = { '#tablouri': 'tablouri-electrice.html', '#tablou': 'tablouri-electrice.html#tablou', '#casa-inteligenta': 'casa-inteligenta.html', '#curenti-slabi': 'curenti-slabi.html', '#internet-tv-camere': 'curenti-slabi.html', '#instalatie-completa': 'instalatie-completa.html', '#cablare': 'instalatie-completa.html', '#iluminat': 'instalatie-completa.html#iluminat', '#masina-electrica': 'incarcare-masina-electrica.html', '#defecte': 'defecte-reparatii.html' };
-    if (vechi[location.hash]) location.replace(vechi[location.hash]);
-  }
 
   /* Bara de pe telefon se retrage când butoanele ei sunt deja pe ecran */
   if ('IntersectionObserver' in window) {

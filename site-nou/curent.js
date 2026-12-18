@@ -522,7 +522,8 @@
   var progres = $('.progres'), sus = $('.varf'), antet = $('.antet'), astept = 0;
   /* banda: cât e prima imagine pe ecran stă la locul ei; după aceea, lipită sub antet */
   var fir = $('.banda'), loc = $('.banda-loc');
-  function lipeste() {
+  /* banda nu se mai lipește sub antet (18.12): cu taburile sus ar fi două rânduri lipite pe telefon */
+  function lipeste() { return;
     if (!fir) return; var da = scrollY > 40 && loc.getBoundingClientRect().top <= (innerWidth > 960 ? 76 : 64);
     if (da === fir.classList.contains('lipita')) return; loc.style.height = da ? fir.offsetHeight + 'px' : ''; fir.classList.toggle('lipita', da);
   }
