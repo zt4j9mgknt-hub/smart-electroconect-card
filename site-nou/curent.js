@@ -42,6 +42,9 @@
     return fin;
   }
 
+  /* viteză: pozele din previzualizarea serviciilor (Acasă) se cer doar când secțiunea ajunge la ~900px de ecran */
+  toate('.previz').forEach(function (p) { if (!('IntersectionObserver' in window)) { p.classList.add('aproape'); return; } new IntersectionObserver(function (es, o) { if (es[es.length - 1].isIntersecting) { o.disconnect(); p.classList.add('aproape'); } }, { rootMargin: '900px 0px' }).observe(p); });
+
   /* ---------- 1. Pornește curentul ---------- */
   var start = $('#start');
   /* Prima imagine (18.12): casa noaptea; pornește stinsă și luminile se aprind pe rând, difuz, o singură dată. Cu mișcare redusă: direct aprinsă. */
@@ -51,7 +54,12 @@
     function porneste() { if (dat) return; dat = true; requestAnimationFrame(function () { requestAnimationFrame(function () { start.classList.add('pornit'); }); }); }
     tot.addEventListener('transitionend', function (e) { if (e.propertyName === 'opacity') start.classList.add('lux-gata'); });
     if (!u) { start.classList.add('lux-gata'); return; }
-    p.onload = function () { if (p.decode) p.decode().then(porneste, porneste); else porneste(); }; p.onerror = function () { start.classList.add('lux-gata'); }; p.src = u[1];
+    /* viteză: toate imaginile scenei (amurgul, cele 6 lumini, casa aprinsă) se decodează ÎNAINTE de aprindere, ca să nu sacadeze în timpul ei */
+    var imagini = [].map.call(start.querySelectorAll('.lux-poza i'), function (e) { var m = /url\(["']?([^"')]+)/.exec(getComputedStyle(e).backgroundImage); return m && m[1]; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }), ramase = imagini.length;
+    function gata1() { if (--ramase <= 0) porneste(); }
+    p.onload = function () { if (p.decode) p.decode().then(gata1, gata1); else gata1(); }; p.onerror = function () { start.classList.add('lux-gata'); }; p.src = u[1];
+    imagini.forEach(function (x) { if (x === u[1]) return; var q = new Image(); q.onload = function () { if (q.decode) q.decode().then(gata1, gata1); else gata1(); }; q.onerror = gata1; q.src = x; });
+    setTimeout(porneste, 5000);
   })();
   else if (start) (function () {
     var scena = null;
