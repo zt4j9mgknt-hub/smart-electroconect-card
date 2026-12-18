@@ -44,7 +44,16 @@
 
   /* ---------- 1. Pornește curentul ---------- */
   var start = $('#start');
-  if (start) (function () {
+  /* Prima imagine (18.12): casa noaptea; pornește stinsă și luminile se aprind pe rând, difuz, o singură dată. Cu mișcare redusă: direct aprinsă. */
+  if (start && start.classList.contains('lux')) (function () {
+    if (linistit.matches) { start.classList.add('lux-gata'); return; }
+    var tot = $('.lux-tot', start), u = /url\(["']?([^"')]+)/.exec(getComputedStyle(tot).backgroundImage), p = new Image(), dat = false;
+    function porneste() { if (dat) return; dat = true; requestAnimationFrame(function () { requestAnimationFrame(function () { start.classList.add('pornit'); }); }); }
+    tot.addEventListener('transitionend', function (e) { if (e.propertyName === 'opacity') start.classList.add('lux-gata'); });
+    if (!u) { start.classList.add('lux-gata'); return; }
+    p.onload = function () { if (p.decode) p.decode().then(porneste, porneste); else porneste(); }; p.onerror = function () { start.classList.add('lux-gata'); }; p.src = u[1];
+  })();
+  else if (start) (function () {
     var scena = null;
     try { scena = fire($('.fire', start), start, null, 1); } catch (e) { scena = null; }
     /* DURATELE primei imagini, în secunde. Doar de aici se reglează.
@@ -415,7 +424,7 @@
       zona.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') stinge(); });
       if (singur) { b.classList.add('da'); laVedere(zona, function (v) { vede = v; if (v) { var r = gazda.getBoundingClientRect(); W = r.width; H = r.height; t0 = performance.now(); cere(); } }); document.addEventListener('visibilitychange', cere); }
     }
-    if (start) bec(start, $('.cadre-start', start), innerWidth < 700 ? 420 : 720, atinge);
+    if (start && !start.classList.contains('lux')) bec(start, $('.cadre-start', start), innerWidth < 700 ? 420 : 720, atinge);
     toate('[data-foto]').forEach(function (f) { if (!f.closest('.cadre-start') && !f.closest('.previz')) bec(f.closest('.prag') || f, f, f.closest('.galerie') ? 360 : innerWidth < 700 ? 340 : 560); });
     if ($('.previz')) bec($('.previz'), $('.previz'), 340);
   })();

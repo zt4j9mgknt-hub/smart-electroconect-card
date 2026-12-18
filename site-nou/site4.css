@@ -577,3 +577,28 @@ dl,dd{margin:0}.lucrare dl{display:grid;grid-template-columns:repeat(3,auto);jus
 @media (max-width:380px){.js .meniu a,.meniu a{font-size:.6875rem;letter-spacing:.03em;padding-left:6px;padding-right:6px}.js .meniu a::after,.meniu a::after{left:6px;right:6px}.meniu,.js .meniu{padding:0 calc(var(--margine) - 6px)}}
 @media (max-width:1180px){.meniu a:focus-visible{outline-offset:-3px}}
 @media (max-width:700px){.mai-mult{display:block;min-height:0;padding:12px 0;margin:0 0 4px}.mai-mult .sag{display:inline-block;vertical-align:-3px;margin-left:8px}}
+
+/* 18.12 – Prima imagine „lux”: casa noaptea; stinsă, apoi luminile se aprind pe rând, difuz, o singură dată */
+.lux-scena{position:absolute;inset:0;z-index:-2;overflow:hidden;container-type:size;background:#030406}
+.lux-poza{--r:1.4534;--W:max(100cqw,100cqh*var(--r));--px:.58;--py:.42;position:absolute;width:var(--W);aspect-ratio:var(--r);left:calc((100cqw - var(--W))*var(--px));top:calc((100cqh - var(--W)/var(--r))*var(--py));transform-origin:62% 45%}
+.lux-poza i{position:absolute;inset:0;background:url(img/casa-lux.jpg) center/100% 100% no-repeat}
+.lux-stins{filter:brightness(.13) saturate(.55)}
+.lux-l,.lux-tot{opacity:0}
+.lux.pornit .lux-l{opacity:1;transition:opacity 2.6s cubic-bezier(.4,0,.2,1) var(--t)}
+.lux.pornit .lux-tot{opacity:1;transition:opacity 3s ease-in-out 6.4s}
+.lux.lux-gata .lux-l{display:none}.lux.lux-gata .lux-tot{opacity:1;transition:none}
+html:not(.js) .lux .lux-tot{opacity:1}
+@media (prefers-reduced-motion:no-preference){.lux.pornit .lux-poza{animation:lux-apropie 16s cubic-bezier(.3,0,.2,1) both}@keyframes lux-apropie{from{transform:scale(1.045)}to{transform:none}}}
+@media (prefers-reduced-motion:reduce){.lux .lux-tot{opacity:1;transition:none}}
+.start.lux .umbra,.start.lux.fara-trasee .umbra{background:linear-gradient(rgba(2,3,5,.6),transparent 20%),linear-gradient(90deg,rgba(2,3,5,.62),rgba(2,3,5,.25) 42%,transparent 62%),linear-gradient(transparent 58%,rgba(2,3,5,.55) 78%,var(--noapte))}
+.start.lux .umbra::before,.start.lux .umbra::after{display:none}
+.lux h1 .contur{animation:none!important}
+@media (max-width:700px){.lux-poza{--px:.74}.start.lux .umbra,.start.lux.fara-trasee .umbra{background:linear-gradient(rgba(2,3,5,.55),transparent 22%),linear-gradient(transparent 40%,rgba(2,3,5,.6) 56%,rgba(2,3,5,.9) 72%,var(--noapte))}}
+@media (max-width:700px) and (max-resolution:1.5dppx){.lux-poza i{background-image:url(img/casa-lux-m.jpg)}}
+.lux .start-et::before{display:none}.lux-stins{filter:brightness(.1) saturate(.5)}
+/* 18.12 – Acasă: prima lucrare (interiorul cu panouri luminate) pe toată lățimea, două detalii dedesubt */
+.acasa .lucrari .galerie.detalii,.acasa .lucrari .galerie.detalii{grid-template-columns:repeat(2,minmax(0,1fr))}
+.acasa .lucrari .galerie.detalii .inalt{grid-column:1/-1;grid-row:auto}.acasa .lucrari .galerie.detalii .inalt a{flex:none;aspect-ratio:2.1}
+@media (min-width:961px){.acasa .lucrari .galerie.detalii li:not(.inalt) a{aspect-ratio:1.9}}
+@media (max-width:700px){.acasa .lucrari .galerie.detalii .inalt a{aspect-ratio:1.45}}
+.acasa .lucrari .galerie.detalii .inalt img{object-position:50% 22%}@media (min-width:961px){.acasa .lucrari .galerie.detalii .inalt a{aspect-ratio:1.75}}
