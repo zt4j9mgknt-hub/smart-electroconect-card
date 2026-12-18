@@ -17,6 +17,22 @@
   });
   window.addEventListener('pageshow', inchide);
 
+  /* Servicii în meniu: pe laptop se deschide lista celor 7 (la trecerea mouse-ului sau cu butonul de lângă), pe telefon lista stă sub „Servicii” */
+  var grup = $('.meniu-grup'), sb = $('.sub-buton');
+  if (grup && sb) {
+    var sub = function (da) { grup.classList.toggle('sub-deschis', da); sb.setAttribute('aria-expanded', String(da)); };
+    sb.addEventListener('click', function () { sub(sb.getAttribute('aria-expanded') !== 'true'); });
+    grup.addEventListener('keydown', function (e) { if (e.key === 'Escape' && grup.classList.contains('sub-deschis')) { e.stopPropagation(); sub(false); sb.focus(); } });
+    grup.addEventListener('focusout', function (e) { if (!grup.contains(e.relatedTarget)) sub(false); });
+    document.addEventListener('click', function (e) { if (!grup.contains(e.target)) sub(false); });
+  }
+
+  /* Legăturile vechi către secțiunile din pagina Servicii duc acum la pagina fiecărui serviciu */
+  if ($('.p-servicii')) {
+    var vechi = { '#tablouri': 'tablouri-electrice.html', '#tablou': 'tablouri-electrice.html#tablou', '#casa-inteligenta': 'casa-inteligenta.html', '#curenti-slabi': 'curenti-slabi.html', '#internet-tv-camere': 'curenti-slabi.html', '#instalatie-completa': 'instalatie-completa.html', '#cablare': 'instalatie-completa.html', '#iluminat': 'instalatie-completa.html#iluminat', '#masina-electrica': 'incarcare-masina-electrica.html', '#defecte': 'defecte-reparatii.html' };
+    if (vechi[location.hash]) location.replace(vechi[location.hash]);
+  }
+
   /* Bara de pe telefon se retrage când butoanele ei sunt deja pe ecran */
   if ('IntersectionObserver' in window) {
     var bara = $('.bara'), vizibile = [];
@@ -91,6 +107,11 @@
   /* Formularul: pregătește textul, nu trimite nimic nicăieri */
   var f = $('#formular');
   if (!f) return;
+  /* Venit de pe pagina unui serviciu: serviciul apare deja în mesaj */
+  var SERV = ['Instalația completă', 'Tablouri electrice', 'Casă inteligentă', 'Curenți slabi', 'Mentenanță blocuri', 'Încărcare mașină electrică', 'Defecte și reparații'];
+  var ales = null; try { ales = new URLSearchParams(location.search).get('serviciu'); } catch (e) {}
+  if (SERV.indexOf(ales) < 0) ales = null;
+  if (ales) { var pa = document.createElement('p'); pa.className = 'ales'; pa.innerHTML = 'Serviciul: <b></b>'; pa.lastChild.textContent = ales; f.insertBefore(pa, f.querySelector('fieldset')); }
   var gata = $('#gata'), eroare = $('#e-detalii'), stare = $('#stare'), detalii = $('#detalii');
   /* Mentenanța pentru blocuri are două câmpuri în plus */
   function bloc() { var x = $('input[name=lucrare]:checked'); return !!x && x.value.indexOf('Mentenanță') === 0; }
@@ -115,6 +136,7 @@
   function mesaj() {
     var d = new FormData(f), v = function (n) { return (d.get(n) || '').trim(); };
     var r = ['Bună ziua! Doresc o ofertă pentru o lucrare electrică.', ''];
+    if (ales) r.push('Serviciul: ' + ales);
     if (v('lucrare')) r.push('Lucrarea: ' + v('lucrare'));
     if (bloc()) {
       if (v('marime')) r.push('Scări și apartamente: ' + v('marime'));
@@ -128,7 +150,7 @@
   function arataEroare(da) { eroare.hidden = !da; detalii.setAttribute('aria-invalid', String(da)); }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!detalii.value.trim() && !$('input[name=lucrare]:checked')) { arataEroare(true); detalii.focus(); return; }
+    if (!ales && !detalii.value.trim() && !$('input[name=lucrare]:checked')) { arataEroare(true); detalii.focus(); return; }
     var t = mesaj();
     $('#mesaj').textContent = t;
     $('#prin-email').href = 'mailto:office@smartelectroconect.ro?subject=' + encodeURIComponent('Cerere de ofertă') + '&body=' + encodeURIComponent(t.replace(/\n/g, '\r\n'));

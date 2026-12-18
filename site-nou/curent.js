@@ -430,7 +430,7 @@
 
   /* ---------- Ancore vechi de pe Acasă (secțiuni mutate pe 18.12) ---------- */
   if (document.body.classList.contains('acasa')) (function () {
-    var D = { '#despre': 'despre.html', '#casa-inteligenta': 'servicii.html#casa-inteligenta', '#casa': 'servicii.html#casa-inteligenta', '#intrebari': 'contact.html#intrebari', '#unde': 'contact.html', '#standarde': '#cum-lucram', '#tablou': 'servicii.html#tablou' };
+    var D = { '#despre': 'despre.html', '#casa-inteligenta': 'casa-inteligenta.html', '#casa': 'casa-inteligenta.html', '#intrebari': 'contact.html#intrebari', '#unde': 'contact.html', '#standarde': '#cum-lucram', '#tablou': 'tablouri-electrice.html#tablou' };
     function du() { var d = D[location.hash]; if (d) { if (d.charAt(0) === '#') { history.replaceState(null, '', d); var e = $(d); if (e) e.scrollIntoView(); } else location.replace(d); } }
     du(); addEventListener('hashchange', du);
   })();
@@ -450,6 +450,10 @@
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-cere]'); if (!b || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault(); e.stopPropagation(); din = b; $('.cere-formular', cere).setAttribute('href', b.getAttribute('href')); simte(8);
+      /* de pe pagina unui serviciu, mesajul pe WhatsApp și subiectul e-mailului spun deja serviciul */
+      var s = b.getAttribute('data-serviciu'), wa = $('a[href^="https://wa.me"]', cere), em = $('a[href^="mailto:"]', cere);
+      wa.href = 'https://wa.me/40757921612' + (s ? '?text=' + encodeURIComponent('Bună ziua! Doresc o ofertă pentru: ' + s + '.') : '');
+      em.href = 'mailto:office@smartelectroconect.ro?subject=' + encodeURIComponent('Cerere de ofertă' + (s ? ': ' + s : ''));
       cere.showModal(); aseaza(); $('a', cere).focus({ preventScroll: true });
     }, true);
     cere.addEventListener('click', function (e) { var l = e.target.closest('.cere-formular');

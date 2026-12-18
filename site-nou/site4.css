@@ -465,3 +465,90 @@ dl,dd{margin:0}.lucrare dl{display:grid;grid-template-columns:repeat(3,auto);jus
 .facut .galerie.detalii{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:960px){.lucrare-mare,.lucrari-mici{grid-template-columns:minmax(0,1fr)}.lucrare-mare img{max-height:none}}
 @media (max-width:700px){.galerie.detalii,.p-lucrari .galerie.detalii{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.galerie.detalii p{font-size:.75rem;letter-spacing:.06em}.galerie.detalii a>svg{display:none}}
+
+/* 18.12 – meniul cu 5 intrări; „Servicii” deschide lista celor 7 */
+.meniu-grup{position:relative;display:flex;align-items:center;gap:2px}
+.meniu a.in{color:#fff}.meniu a.in::after{transform:none}
+.sub-buton{display:grid;place-items:center;width:28px;height:40px;margin-right:-8px;padding:0;background:none;border:0;color:#D5DFE9;cursor:pointer}
+.sub-buton i{width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.sub-buton:hover{color:var(--accent-viu)}.meniu-grup.sub-deschis .sub-buton i{transform:translateY(2px) rotate(225deg)}
+.sub{position:absolute;top:100%;left:-22px;z-index:2;display:none;flex-direction:column;min-width:300px;padding:10px 0;background:var(--noapte);border:1px solid var(--linie-tare);box-shadow:0 24px 48px rgba(0,0,0,.45)}
+.sub::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:14px}
+.meniu-grup:hover .sub,.meniu-grup.sub-deschis .sub,html:not(.js) .meniu-grup:focus-within .sub{display:flex}
+.meniu .sub a{padding:13px 22px;letter-spacing:.08em}.meniu .sub a::after{display:none}.meniu .sub a:hover,.meniu .sub a[aria-current]{background:rgba(0,224,255,.06)}.meniu .sub a[aria-current]{color:var(--accent-viu)}
+@media (max-width:1180px){
+  .js .meniu .meniu-grup{display:block;border-bottom:1px solid var(--linie)}.js .meniu .meniu-grup>a{display:block;border-bottom:0;padding-bottom:6px}
+  .js .meniu .sub-buton{display:none}
+  .js .meniu .sub{display:flex;position:static;min-width:0;padding:0 0 14px 2px;background:none;border:0;box-shadow:none}.js .meniu .sub::before{display:none}
+  .js .meniu .sub a{font:500 .875rem/1.3 var(--cod);letter-spacing:.08em;text-transform:uppercase;padding:10px 0 10px 18px;border:0;border-left:1px solid var(--cablu);color:#D5DFE9}
+  .js .meniu .sub a[aria-current]{color:var(--accent-viu);background:none}
+}
+
+/* 18.12 – cardurile de servicii (Acasă și Servicii) */
+.carduri{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.3vw,22px)}
+.carduri a{position:relative;display:flex;flex-direction:column;height:100%;text-decoration:none;background:var(--adanc);border:1px solid var(--linie);transition:border-color .3s}
+.carduri .ram{position:relative;display:block;aspect-ratio:1.45;overflow:hidden;background:var(--noapte)}
+.carduri .ram .cadraj{transition:scale 1.2s var(--lent)}.carduri a:hover .ram .cadraj{scale:1.04}
+.card-text{display:block;padding:20px 22px 58px}
+.carduri strong{display:block;font:400 clamp(1.25rem,1.55vw,1.75rem)/1.15 var(--titlu);text-transform:uppercase;color:var(--ceata);transition:color .25s}
+.carduri em{display:block;margin-top:10px;font-style:normal;font-size:1rem;line-height:1.5;color:var(--text);text-wrap:pretty}
+.carduri .sag{position:absolute;right:20px;bottom:20px;width:20px;height:20px;stroke-width:1.6;color:var(--accent-viu);transition:transform .35s var(--lent)}
+.carduri a:hover{border-color:var(--cablu-viu)}.carduri a:hover strong{color:#fff}.carduri a:hover .sag{transform:translateX(5px)}
+.carduri .toate a{justify-content:flex-end;background:none;border-color:var(--linie-tare)}.carduri .toate strong{color:var(--accent-viu)}
+.carduri.mari li:first-child{grid-column:span 2}.carduri.mari li:first-child .ram{aspect-ratio:auto;flex:1;min-height:0}.carduri.mari li:first-child a{min-height:100%}
+.carduri.mari em{font-size:1.0625rem}
+.p-servicii .servicii{padding:clamp(56px,6vw,104px) 0 var(--aer)}
+@media (max-width:960px){.carduri{grid-template-columns:repeat(2,minmax(0,1fr))}.carduri.mari li:first-child .ram{aspect-ratio:2.2;flex:none}}
+@media (max-width:700px){
+  .carduri:not(.mari){grid-template-columns:minmax(0,1fr);gap:0;border-bottom:1px solid var(--linie)}
+  .carduri:not(.mari) a{flex-direction:row;align-items:center;gap:16px;padding:12px 36px 12px 0;background:none;border:0;border-top:1px solid var(--linie)}
+  .carduri:not(.mari) .ram{flex:none;width:112px;aspect-ratio:1.3}
+  .carduri:not(.mari) .card-text{padding:0}.carduri:not(.mari) strong{font-size:1.1875rem}.carduri:not(.mari) em{margin-top:4px;font-size:.9375rem;line-height:1.4}
+  .carduri:not(.mari) .sag{right:0;bottom:auto;top:50%;margin-top:-10px}
+  .carduri:not(.mari) .toate a{padding-left:128px;min-height:64px}
+  .carduri.mari{grid-template-columns:minmax(0,1fr)}.carduri.mari li:first-child{grid-column:auto}.carduri.mari li:first-child .ram{aspect-ratio:1.45}
+}
+
+/* 18.12 – Acasă: trei lucrări cu poze reale */
+.acasa .lucrari .galerie.detalii{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.acasa .lucrari .actiuni{margin-top:clamp(28px,3vw,48px)}
+
+/* 18.12 – pagina fiecărui serviciu */
+.ce-facem{padding:clamp(56px,6vw,104px) 0}
+.ce-facem .cadru{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7.6fr);gap:0 clamp(32px,4.4vw,80px);align-items:start}.ce-facem .cap{display:block;margin:0}
+.ce-corp>*+*{margin-top:22px}.ce-corp p{font-size:1.125rem;line-height:1.6;max-width:36em}
+.ce-corp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(16px,2vw,36px)}
+.ce-corp ul li{position:relative;padding:16px 0 16px 26px;border-top:1px solid var(--linie-tare);font-size:1.125rem;color:var(--ceata)}
+.ce-corp ul li::before{content:"";position:absolute;left:2px;top:24px;width:8px;height:8px;background:var(--cablu-viu);transform:rotate(45deg)}
+.ce-corp .poza.vie{aspect-ratio:1.6}
+.p-serviciu .tablou-sec{padding:0 0 var(--aer)}.p-serviciu .servicii-tablou{margin-top:0;padding-top:clamp(48px,5vw,88px);border-top:1px solid var(--linie)}
+.lucrari-tip{padding:var(--aer) 0;background:var(--adanc);border-top:1px solid var(--linie)}.lucrari-tip .actiuni{margin-top:clamp(28px,3vw,48px)}
+.galerie.detalii.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1100px}.galerie.detalii.n2 .inalt{grid-row:auto}.galerie.detalii.n2 a{aspect-ratio:.72}
+.galerie.detalii.n2 .inalt a{flex:none;aspect-ratio:.72}
+@media (max-width:960px){.ce-facem .cadru{grid-template-columns:minmax(0,1fr)}.ce-facem .cap{margin-bottom:28px}}
+@media (max-width:700px){.ce-corp ul{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:961px){.acasa .lucrari .galerie.detalii{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.acasa .lucrari .galerie.detalii li:not(.inalt) a{aspect-ratio:2.25}}
+/* 18.12 – Acasă pe telefon: mai puțin aer între secțiuni, ca pagina să fie scurtă */
+@media (max-width:700px){
+  body.acasa main>:is(.servicii,.lucrari,.cerere){padding-top:60px;padding-bottom:60px}body.acasa .pasi-fix{padding:60px 0}
+  body.acasa main .cap{margin-bottom:28px}
+  body.acasa .cifre dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}body.acasa .cifre dt{font-size:.9375rem;line-height:1.35}
+  body.acasa .pasi ol li{padding-bottom:20px}body.acasa .pasi ol p{margin-top:4px;font-size:1rem}
+  .subsol .cadru{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px 20px;padding-top:48px}.subsol .cadru>:not(.subsol-meniu){grid-column:1/-1}.subsol img{width:130px}
+  .subsol .subsol-meniu a{min-height:40px;line-height:40px}
+}
+@media (max-width:700px){
+  /* Cum lucrăm: pe telefon, pașii stau pe un rând care se derulează în lateral */
+  body.acasa .pasi ol{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--margine);padding:0 var(--margine) 6px;scrollbar-width:none}
+  body.acasa .pasi ol::-webkit-scrollbar{display:none}
+  body.acasa .pasi ol li{flex:0 0 74%;scroll-snap-align:start;padding:20px 18px 22px;border:1px solid var(--linie-tare);border-top:2px solid var(--cablu-viu);background:var(--adanc)}
+  body.acasa .pasi ol li::before{display:none}body.acasa .pasi ol li:last-child{padding-bottom:22px}
+  body.acasa .pasi ol h3{font-size:1.375rem}
+  body.acasa .placi span{min-height:76px;padding:12px 14px}body.acasa .placi span::before{top:12px;right:12px}
+  body.acasa .fisa ol{min-height:0}
+  body.acasa .carduri:not(.mari) a{padding-top:10px;padding-bottom:10px}body.acasa .carduri:not(.mari) .ram{width:96px}
+  .subsol .cadru>p:first-of-type{line-height:1.6}
+}
+@media (max-width:700px){.subsol .subsol-meniu a{display:block;min-height:0;line-height:1.35;padding:9px 0}}
+.p-serviciu :is(.ce-facem,.lucrari-tip) h2{font-size:clamp(2.25rem,3.6vw,3.75rem)}.p-serviciu .lucrari-tip .cap{margin-bottom:clamp(28px,3vw,48px)}
+.galerie.detalii.n2{max-width:780px}
