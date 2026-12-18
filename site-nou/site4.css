@@ -773,3 +773,10 @@ legend,.marime label,.numere label,#formular label:not(.optiuni label),#formular
 @media (max-width:700px){.prag h1,.oferta h1{font-size:clamp(1.45rem,7vw,2rem);letter-spacing:.06em;overflow-wrap:break-word}}
 @media (max-width:700px){.galerie.detalii.n2{grid-template-columns:1fr}.galerie.detalii.n2 a,.galerie.detalii.n2 .inalt a{aspect-ratio:4/3}}
 @media (min-width:701px){.detalii-sec .galerie.detalii.n2{max-width:1040px}.detalii-sec .galerie.detalii.n2 a,.detalii-sec .galerie.detalii.n2 .inalt a{aspect-ratio:.9}}
+/* etapa 2: secțiunile „deschise” (Despre – Firmă autorizată, Mentenanță) trec pe tema închisă */
+section.deschis{background:var(--adanc);color:var(--ceata);border-top:1px solid var(--linie)}
+section.deschis .et,section.deschis .intro,section.deschis p{color:var(--text)}
+section.deschis .et{color:var(--accent)}
+section.deschis h2,section.deschis h3,section.deschis dd{color:var(--ceata)}
+section.deschis dt,section.deschis small{color:var(--accent)}
+section.deschis :is(dl>div,li,article){border-color:var(--linie-tare)}
