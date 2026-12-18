@@ -422,6 +422,7 @@ dl,dd{margin:0}.lucrare dl{display:grid;grid-template-columns:repeat(3,auto);jus
 .banda.lipita a{padding:0 20px;font-size:1.0625rem;line-height:calc(var(--fir) - 1px);letter-spacing:.02em}.banda.lipita li::after{width:4px;height:4px}.banda.lipita .pauza{width:44px;gap:4px}.banda.lipita .pauza i{height:11px}
 .acasa{--lipit:calc(var(--antet) + var(--fir))}html:has(.acasa){scroll-padding-top:calc(var(--antet) + var(--fir) + 10px)}
 .acasa :is(.servicii-st,.facut>div,.cui .cap,.fisa){top:calc(var(--lipit) + 28px)}
+/* pe ecran îngust fișa nu e lipită: fără deplasare, altfel iese din secțiune */@media (max-width:960px){.acasa .cerere .fisa.fisa{top:0}}
 @media (max-width:960px){.acasa .previz{top:var(--lipit)}}
 .cu-meniu .banda.lipita{visibility:hidden}
 /* panoul „Cere ofertă” */

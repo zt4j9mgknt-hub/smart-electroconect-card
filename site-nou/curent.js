@@ -425,6 +425,13 @@
     banda.addEventListener('touchstart', function () { banda.classList.add('tinuta'); clearTimeout(ceas); ceas = setTimeout(function () { banda.classList.remove('tinuta'); }, 4000); }, { passive: true });
   })();
 
+  /* ---------- Ancore vechi de pe Acasă (secțiuni mutate pe 18.12) ---------- */
+  if (document.body.classList.contains('acasa')) (function () {
+    var D = { '#despre': 'despre.html', '#casa-inteligenta': 'servicii.html#casa-inteligenta', '#casa': 'servicii.html#casa-inteligenta', '#intrebari': 'contact.html#intrebari', '#unde': 'contact.html', '#standarde': '#cum-lucram' };
+    function du() { var d = D[location.hash]; if (d) { if (d.charAt(0) === '#') { history.replaceState(null, '', d); var e = $(d); if (e) e.scrollIntoView(); } else location.replace(d); } }
+    du(); addEventListener('hashchange', du);
+  })();
+
   /* ---------- Panoul „Cere ofertă” ---------- */
   var cere = $('#cere');
   if (cere && cere.showModal) (function () {
