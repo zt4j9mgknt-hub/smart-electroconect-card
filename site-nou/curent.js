@@ -257,7 +257,7 @@
   /* ---------- 2. Tabloul interactiv ---------- */
   var panou = $('.panou');
   if (panou) (function () {
-    var butoane = toate('.circuit', panou), module = toate('.modul', panou), svg = $('.panou-fire', panou), ecran = $('.ecran', panou), cai = [];
+    var butoane = toate('.circuit', panou), module = toate('.modul', panou), svg = $('.panou-fire', panou), cai = [];
     var NS = 'http://www.w3.org/2000/svg';
     butoane.forEach(function (b, k) {
       var g = document.createElementNS(NS, 'g'), l = [];
@@ -272,8 +272,7 @@
     function alege(k) {
       if (k === ales) return; var v = ales; ales = k; if (v >= 0) { butoane[v].classList.remove('ales'); module[v].classList.remove('ales'); semne(v); }
       butoane[k].classList.add('ales'); module[k].classList.add('ales'); semne(k);
-      ecran.classList.remove('nou'); void ecran.offsetWidth; ecran.classList.add('nou');
-      $('b', ecran).textContent = butoane[k].querySelector('.nume').firstChild.textContent.trim();
+      if (v >= 0) butoane[v].setAttribute('aria-pressed', 'false'); butoane[k].setAttribute('aria-pressed', 'true');
     }
     function trage() {
       var z = panou.getBoundingClientRect();
