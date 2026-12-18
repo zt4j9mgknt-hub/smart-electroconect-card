@@ -36,7 +36,7 @@
   if (zona) (function () {
     var lista = $('[data-file]'), taburi = toate('a', lista), file = toate('.fila', zona), lat = window.matchMedia('(min-width:901px)');
     var titluri = file.map(function (f) { return f.querySelector('h2').textContent; });
-    function dinAdresa() { if (location.hash === '#iluminat') history.replaceState(null, '', '#instalatie-completa'); /* legătura veche */ return file.findIndex(function (f) { return '#' + f.id === location.hash; }); }
+    function dinAdresa() { return file.findIndex(function (f) { return '#' + f.id === location.hash; }); }
     function alege(i, scrie) {
       taburi.forEach(function (t, k) {
         t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1;
@@ -93,7 +93,7 @@
   var f = $('#formular');
   if (!f) return;
   /* Venit de pe pagina unui serviciu: serviciul apare deja în mesaj */
-  var SERV = ['Instalația completă', 'Tablouri electrice', 'Casă inteligentă', 'Curenți slabi', 'Mentenanță blocuri', 'Încărcare mașină electrică', 'Defecte și reparații'];
+  var SERV = ['Instalația completă', 'Tablouri electrice', 'Casă inteligentă', 'Curenți slabi', 'Mentenanță blocuri', 'Încărcare mașină electrică', 'Sisteme de degivrare', 'Soluții de iluminat', 'Defecte și reparații'];
   var ales = null; try { ales = new URLSearchParams(location.search).get('serviciu'); } catch (e) {}
   if (SERV.indexOf(ales) < 0) ales = null;
   if (ales) { var pa = document.createElement('p'); pa.className = 'ales'; pa.innerHTML = 'Serviciul: <b></b>'; pa.lastChild.textContent = ales; f.insertBefore(pa, f.querySelector('fieldset')); }
