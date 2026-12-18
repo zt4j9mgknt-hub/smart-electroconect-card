@@ -771,3 +771,5 @@ legend,.marime label,.numere label,#formular label:not(.optiuni label),#formular
 .lucrare-mare figure.doua img[src*="lucrare-curte"]{aspect-ratio:1.6;height:auto}
 .lucrare-mare figure.doua img[src*="lucrare-alee"]{aspect-ratio:3.04;height:auto}
 @media (max-width:700px){.prag h1,.oferta h1{font-size:clamp(1.45rem,7vw,2rem);letter-spacing:.06em;overflow-wrap:break-word}}
+@media (max-width:700px){.galerie.detalii.n2{grid-template-columns:1fr}.galerie.detalii.n2 a,.galerie.detalii.n2 .inalt a{aspect-ratio:4/3}}
+@media (min-width:701px){.detalii-sec .galerie.detalii.n2{max-width:1040px}.detalii-sec .galerie.detalii.n2 a,.detalii-sec .galerie.detalii.n2 .inalt a{aspect-ratio:.9}}
