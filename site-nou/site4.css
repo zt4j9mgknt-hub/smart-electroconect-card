@@ -602,3 +602,16 @@ html:not(.js) .lux .lux-tot{opacity:1}
 @media (min-width:961px){.acasa .lucrari .galerie.detalii li:not(.inalt) a{aspect-ratio:1.9}}
 @media (max-width:700px){.acasa .lucrari .galerie.detalii .inalt a{aspect-ratio:1.45}}
 .acasa .lucrari .galerie.detalii .inalt img{object-position:50% 22%}@media (min-width:961px){.acasa .lucrari .galerie.detalii .inalt a{aspect-ratio:1.75}}
+/* 18.12 – A pornește din puțină lumină (amurg), fără secunde de întuneric; ~6 s în total */
+.lux-stins{filter:brightness(.34) saturate(.7) contrast(1.05)}
+.lux .lux-stins+.lux-l{opacity:.35}
+.lux.pornit .lux-l{opacity:1;transition:opacity 1.9s cubic-bezier(.4,0,.2,1) var(--t)}
+.lux.pornit .lux-tot{opacity:1;transition:opacity 1.8s ease-in-out 4.1s}
+.lux.lux-gata .lux-l{display:none}.lux.lux-gata .lux-tot{opacity:1;transition:none}
+/* 18.12 – lucrare cu două poze (casa + lampa de grădină), aceeași înălțime */
+.lucrare-mare figure.doua{display:grid;grid-template-columns:2.075fr 1fr;gap:8px;align-items:stretch}
+.lucrare-mare figure.doua>*{min-width:0;height:100%}.lucrare-mare figure.doua img{width:100%;height:100%;object-fit:cover;display:block}
+.lux.pornit .lux-tot{transition:opacity 4.2s cubic-bezier(.45,0,.35,1) 1.4s}
+.lux.lux-gata .lux-tot{transition:none}
+/* 18.12 – sub-strat mic (amurg) ca prima imagine să nu fie niciodată neagră cât se încarcă/desenează poza mare */
+.lux-poza{background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCABCAGADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAIBAwQFB//EADEQAAEEAQIFAQYFBQAAAAAAAAEAAgMRIQQSEzFBUWEiMnGBkaHBFEKx0fAVJFKC8f/EABYBAQEBAAAAAAAAAAAAAAAAAAABAv/EABYRAQEBAAAAAAAAAAAAAAAAAAARAf/aAAwDAQACEQMRAD8A8ZQhCAQgiiUIBCEIJLaYHWMmqUUaujQxaZ0hdGxhApl1XkqWQSvy1hrugRCd0Tm9klEdEpAhCEBWL6IFEi8BNRc0UMDnlPHG6wTVKBHEkGxm7TwQmQPNA7W9T1S04kM8jkE0T3RWMUehQDYHOgdLWGmuah0TRGHB1u6hXSUyLa17gby0iu/P6KdOYY5HcSxg0Q2+hUqqWse2HiihTq8qS6Qx7tx+a0yhphIgt8d5cAaBVVf25aKsYNlRpnDnOdQNkqN2c5WiKN8U2R6ulG/0VO3DgBm/otIOIAKDB8SUpN9APcp4TiQALJOADajYRzRldDp5H5a30ggF3ZdP+mlhO+VtBhdhvPNWRnp9ly2zvZG6Js0jWOPqaORTQticXcWd4G01WbPZTRp0+nM0xla6mA+ojt3z0UzaeOSR+yaMRAgBxNAY6+Uad+nbo3xO07nSO5PtZODIPRw3USD4x/1QDS1suwyAtdR3Dp/LWp8Onl1LmxSvfG3LnkXXyHdZjAGe1tHvKeGd8RPCkcLGQzqgs0WrZBPsl9UOcbbs/wACluoDo9kQc1znfm21yo5Ux6czZEbznNkD7p5NC8dGM/2J+yKxSMkD9shBA5lrgUmxo5vr4LYIHM9p2PAH3Q7gEeoOJ8u/ZW6MbDGxxJIdjqD+6Y6iowxrW+TsFk5/dS9sQ5ClS6rwqGaAeaujYw16fmFQ0gK1r8IN0UGmcKfG05V/4HQ7b4Yuv8iuaJCBVqzjnlf1UGp5gbhkUbK7DKzl4D/CpkfZu0hf3QaxPQNfqlfqXd8LKXeaSl6C18xPM/NVOkKQlQrBJJKhCFUCkckIQOOSbmPghCio/KfelQhQQg+yEIVCoQhVAhCEH//Z) center/100% 100% no-repeat}
