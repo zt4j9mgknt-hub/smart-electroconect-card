@@ -280,11 +280,15 @@
       svg.setAttribute('viewBox', '0 0 ' + z.width + ' ' + z.height);
       butoane.forEach(function (b, k) {
         var m = $('.borna', module[k]).getBoundingClientRect(), r = b.getBoundingClientRect();
+        if (!r.height) { cai[k].l.forEach(function (p) { p.setAttribute('d', ''); }); return; }
         var x = Math.round(m.left - z.left + m.width / 2) + .5, y = Math.round(m.top - z.top + 2), X = Math.round(r.left - z.left), Y = Math.round(r.top - z.top + r.height / 2) + .5, q = Math.min(26, y - Y, X - x);
         var d = 'M' + x + ' ' + y + 'V' + (Y + q) + 'Q' + x + ' ' + Y + ' ' + (x + q) + ' ' + Y + 'H' + X;
         cai[k].l.forEach(function (p) { p.setAttribute('d', d); });
       });
     }
+    /* pe telefon se văd consumatorii mari; restul la „Toate circuitele” */
+    var tot = $('.toate-circuitele', panou);
+    if (tot) tot.addEventListener('click', function () { var da = panou.classList.toggle('toate'); tot.setAttribute('aria-expanded', da ? 'true' : 'false'); tot.textContent = da ? 'Mai puține circuite' : 'Toate circuitele'; trage(); });
     /* circuitele se aprind singure, pe rând, când ajungeți la tablou */
     alege(0);
     if (linistit.matches || !('IntersectionObserver' in window)) butoane.forEach(function (b, k) { aprinde(k); });
@@ -427,7 +431,7 @@
 
   /* ---------- Ancore vechi de pe Acasă (secțiuni mutate pe 18.12) ---------- */
   if (document.body.classList.contains('acasa')) (function () {
-    var D = { '#despre': 'despre.html', '#casa-inteligenta': 'servicii.html#casa-inteligenta', '#casa': 'servicii.html#casa-inteligenta', '#intrebari': 'contact.html#intrebari', '#unde': 'contact.html', '#standarde': '#cum-lucram' };
+    var D = { '#despre': 'despre.html', '#casa-inteligenta': 'servicii.html#casa-inteligenta', '#casa': 'servicii.html#casa-inteligenta', '#intrebari': 'contact.html#intrebari', '#unde': 'contact.html', '#standarde': '#cum-lucram', '#tablou': 'servicii.html#tablou' };
     function du() { var d = D[location.hash]; if (d) { if (d.charAt(0) === '#') { history.replaceState(null, '', d); var e = $(d); if (e) e.scrollIntoView(); } else location.replace(d); } }
     du(); addEventListener('hashchange', du);
   })();
