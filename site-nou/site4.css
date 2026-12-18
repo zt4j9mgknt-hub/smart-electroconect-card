@@ -625,3 +625,100 @@ html:not(.js) .lux .lux-tot{opacity:1}
 @media (max-width:700px) and (max-resolution:1.5dppx){.lux-poza .lux-stins{background-image:url(img/casa-lux-m-stins.webp)}.lux-poza .lux-tot{background-image:url(img/casa-lux-m.webp)}}
 /* viteză: pozele din previzualizarea serviciilor se încarcă abia când secțiunea se apropie de ecran (900px înainte) */
 html.js .previz:not(.aproape) .cadraj i{background-image:none}
+
+/* =====================================================================
+   TEMA ÎNCHISĂ – aleasă de Sebastian, 18.12
+   Montserrat subțire (găzduit local, OFL), accent cupru, butoane cu contur, mult spațiu, fără banda care se mișcă.
+   Anton, Plex Mono și Lato nu se mai descarcă (fișierele rămân în font\).
+   ===================================================================== */
+@font-face{font-family:"Montserrat";src:url("font/montserrat-latin-ext.woff2") format("woff2");font-weight:200 400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Montserrat";src:url("font/montserrat-latin.woff2") format("woff2");font-weight:200 400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --noapte:#050B14;--adanc:#08111D;--bleumarin:#0B1626;--accent:#D19A63;--accent-viu:#D9A673;--ceata:#F1ECE4;
+  --text:#AEB8C4;--text-slab:#8590A0;--linie:rgba(214,190,160,.16);--linie-tare:rgba(214,190,160,.32);
+  --titlu:"Montserrat",system-ui,sans-serif;--cod:"Montserrat",system-ui,sans-serif;--sect:"Montserrat",system-ui,sans-serif;
+  --t1:clamp(1.75rem,2.75vw,2.85rem);--t2:clamp(1.45rem,2.3vw,2.25rem);--t3:clamp(1rem,1.3vw,1.3rem);--t-lista:clamp(1rem,1.3vw,1.25rem);--rand:1.32;--mic:.72rem;
+  --aer:clamp(96px,11vw,168px);--hb:0px;--tx-buton:#050B14
+}
+html,body{background:var(--noapte)}
+body{font:400 1rem/1.8 var(--sect);color:var(--ceata);-webkit-font-smoothing:antialiased}
+p,li,dd,dt,em,label,input,textarea,select,button{font-family:var(--sect)}
+h1,h2,h3,.lista strong,.urias,.pasi ol b{font-family:var(--titlu);font-weight:300;letter-spacing:.11em;text-transform:uppercase}
+h1{font-size:var(--t1);line-height:1.22;letter-spacing:.05em}
+h2{letter-spacing:.12em}h3{letter-spacing:.14em;line-height:1.45}
+.et,.grupa,.subsol small{font:400 var(--mic)/1.4 var(--cod);letter-spacing:.3em;text-transform:uppercase}
+.et{color:var(--accent)}.et b{color:var(--accent-viu);font-weight:400}.et i{background:currentColor;opacity:.7}
+::selection{background:var(--accent);color:#050B14}
+:focus-visible{outline:1px solid var(--accent-viu);outline-offset:4px}
+/* titlul primei imagini: al doilea rând în cupru, fără umplerea animată (repicta textul la nesfârșit) */
+h1 .contur{color:var(--accent-viu);background:none;-webkit-text-fill-color:currentColor;animation:none!important;width:auto}
+h1 .plin{color:#F4EFE7}
+/* butoane cu contur */
+.buton,.buton.contur{background:none;border:1px solid var(--accent);border-radius:0;color:var(--accent-viu);font:400 var(--mic)/1.3 var(--cod);letter-spacing:.26em;min-height:56px;padding:0 30px}
+.buton:hover,.buton.contur:hover{background:var(--accent);border-color:var(--accent);color:var(--tx-buton)}
+.start .buton{color:#F4EFE7;border-color:var(--accent-viu)}
+.bara .plin{background:var(--accent);color:var(--tx-buton)}
+.placi :checked+span,.optiuni :checked+span{background:rgba(209,154,99,.1);border-color:var(--accent);color:var(--accent-viu)}
+.placi :checked+span::before{background:var(--accent);border-color:var(--accent)}
+.marire button:hover,.numar button:hover,.varf:hover{background:var(--accent);color:var(--tx-buton)}
+/* fără banda care se mișcă */
+.banda,.banda-loc{display:none!important}
+.start{padding-bottom:0}
+/* secțiunea finală: închisă, cu cupru doar ca accent */
+.final{background:var(--adanc);color:var(--ceata);border-top:1px solid var(--linie)}
+.final .et{color:var(--accent)}.final .buton{background:none;border-color:var(--accent);color:var(--accent-viu)}
+.final .buton.contur{color:var(--ceata);border-color:var(--linie-tare)}.final .buton:hover{background:var(--accent);color:var(--tx-buton)}
+.final :focus-visible{outline-color:var(--accent-viu)}
+.nume small,.fila-corp h3{font-family:var(--sect)}
+.fila-corp h3{font-weight:400}
+/* Montserrat are 200–400: nimic îngroșat fals; accentul vine din majuscule, spațiere și cupru */
+html{font-synthesis:none}
+b,strong,legend,th,.fila-corp h3,.subsol b{font-weight:400}
+/* cifrele: subțiri și mari, cu fir de cupru în stânga */
+.cifre{padding:clamp(72px,8vw,120px) 0}
+.cifre dl{gap:36px clamp(18px,2vw,32px)}
+.cifre dl div{border-left:1px solid var(--linie);padding-left:clamp(16px,1.4vw,22px)}
+.cifre dd,.acasa .cifre dd{font:200 clamp(2.4rem,3.6vw,3.6rem)/1 var(--titlu);color:var(--ceata);letter-spacing:0}
+.cifre dt{margin-top:14px;font:400 .7rem/1.6 var(--cod);letter-spacing:.15em;text-transform:uppercase;color:var(--text-slab)}
+/* subtitlul de lângă lista de servicii: liniștit, nu un al doilea titlu */
+.servicii-st h3,.servicii-tablou h3{font-size:clamp(.95rem,1.05vw,1.05rem);letter-spacing:.16em;color:var(--text);margin:14px 0 24px}
+.lista strong{font-weight:300;letter-spacing:.13em}
+.lista em{font-size:.93rem}
+/* cererea de ofertă: plăci și opțiuni subțiri */
+.placi span{min-height:96px;font:400 .95rem/1.35 var(--sect);text-transform:none;letter-spacing:.02em;background:none;border-color:var(--linie-tare)}
+.placi span::before{border:1px solid var(--accent);width:8px;height:8px}
+legend,.marime label,.numere label,#formular label:not(.optiuni label),#formular legend{font:400 .72rem/1.4 var(--cod);letter-spacing:.24em;text-transform:uppercase;color:var(--ceata);margin-bottom:18px}
+.optiuni span{font-family:var(--sect)}
+.servicii .servicii-st h3{font-size:clamp(.95rem,1.05vw,1.05rem);letter-spacing:.16em;line-height:1.6;color:var(--text)}
+@media (max-width:700px){
+  .cifre dl{grid-template-columns:1fr 1fr;gap:34px 18px}
+  .cifre dd,.acasa .cifre dd{font-size:2.5rem}
+  .meniu a{font-size:.66rem;letter-spacing:.07em}
+}
+@media (max-width:700px){.meniu{gap:0;justify-content:space-between;min-width:0}.meniu a{font-size:.625rem;letter-spacing:.05em}}
+@media (max-width:700px){.cifre dl{grid-template-columns:repeat(2,minmax(0,1fr))}.cifre dt{letter-spacing:.1em;overflow-wrap:break-word}}
+@media (max-width:340px){.meniu a{font-size:.58rem;letter-spacing:.03em}}
+/* Acasă: miniatura fiecărui serviciu, stinsă; se aprinde cald la trecere / când rândul e activ (doar opacity + transform) */
+.lista a{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,1.6vw,24px)}
+.mini{position:relative;display:block;width:clamp(72px,6.4vw,104px);aspect-ratio:4/3;overflow:hidden;border:1px solid var(--linie-tare);transition:border-color .5s}
+.mini img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.2s var(--lent)}
+.mini::before,.mini::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .7s var(--lent)}
+.mini::after{background:#050B14;opacity:.62}
+.mini::before{z-index:1;background:radial-gradient(70% 70% at 50% 60%,rgba(255,196,130,.32),rgba(255,181,102,.08) 60%,transparent);opacity:0}
+.lista a:hover .mini::after,.lista a:focus-visible .mini::after,.lista .activ .mini::after{opacity:0}
+.lista a:hover .mini::before,.lista a:focus-visible .mini::before,.lista .activ .mini::before{opacity:1}
+.lista a:hover .mini img,.lista .activ .mini img{transform:none}
+.lista a:hover .mini,.lista .activ .mini{border-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.mini::after{opacity:.35}}
+/* titlurile moștenite de mărime mare: pe măsura noului font */
+.prag h1,.oferta h1{font-size:clamp(2rem,3.6vw,3.4rem);letter-spacing:.1em;line-height:1.2}
+.final h2{font-size:clamp(1.7rem,3.4vw,3.4rem);letter-spacing:.1em;line-height:1.25}
+.lucrare-mare h2{font:300 clamp(1.1rem,1.7vw,1.6rem)/1.4 var(--titlu);letter-spacing:.13em}
+.taburi .file-lista a{font:300 clamp(.9rem,1.05vw,1.05rem)/1.3 var(--titlu);letter-spacing:.14em}
+.taburi .file-lista a:hover,.taburi .file-lista [aria-selected=true]{color:var(--accent-viu)}
+.pastila{border-radius:0;border-color:var(--accent);color:var(--accent-viu);font:400 var(--mic)/1.3 var(--cod);letter-spacing:.24em}
+.pastila:hover{background:var(--accent);color:var(--tx-buton)}
+.fila h2 button{font:300 1.05rem/1.3 var(--titlu);letter-spacing:.14em}
+.taburi .fila h2{font-size:clamp(1.45rem,2.3vw,2.25rem);letter-spacing:.12em}
+.poza.vie{border:1px solid var(--linie)}
+@media (max-width:700px){.lista strong{font-size:1rem;letter-spacing:.1em}.lista em{font-size:.88rem}}
