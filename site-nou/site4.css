@@ -883,3 +883,17 @@ section.deschis :is(dl>div,li,article){border-color:var(--linie-tare)}
 /* spoturile de pe tavan: după aprindere, imaginea rămâne complet aprinsă (clară, nu ștearsă) */
 .f-casa-interior-spoturi-perete.pe-rand.aprinse .baza,.galerie .f-casa-interior-spoturi-perete.aprinse .baza{opacity:1;transition:opacity 1.2s 2.4s}
 @media (max-width:700px){.p-iluminat .prag .f-casa-interior-spoturi-perete .cadraj{transform:translateX(-62%)}}
+/* 19.12 – „Seara, casa prinde viață”: sufrageria pornește în penumbră; se aprinde candelabrul, apoi spoturile. Doar opacitate, straturi pregătite. Fără JS sau cu mișcare redusă: aprins. */
+.seara{padding:clamp(80px,10vw,150px) 0;border-top:1px solid var(--linie)}
+.seara-corp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,104px);align-items:center}
+.seara-scena{position:relative;justify-self:center;width:min(100%,calc(84vh*.6036));aspect-ratio:664/1100;overflow:hidden;background:#06080c;box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+.seara-scena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html.js .seara-scena img+img{opacity:0}
+.seara-scena.aprinse img:nth-child(2){opacity:1;transition:opacity 2.6s cubic-bezier(.45,0,.25,1) .4s}
+.seara-scena.aprinse img:nth-child(3){opacity:1;transition:opacity 1.3s ease-in-out 3.1s}
+.seara-scena.aprinse img:nth-child(4){opacity:1;transition:opacity 1.3s ease-in-out 4.2s}
+.seara-text p{max-width:34em}.seara-text .pastila{margin-top:12px}
+@media (prefers-reduced-motion:reduce){html.js .seara-scena img+img{opacity:1;transition:none}}
+@media (max-width:860px){.seara-corp{grid-template-columns:1fr}.seara-scena{width:100%;max-width:520px}.seara-text{order:-1}}
+.seara-text p+p{margin-top:14px}.seara-text .pastila{margin-top:30px}
+@media (min-width:861px){.p-iluminat .prag .f-casa-interior-spot-seara .cadraj{width:min(64%,1000px);left:auto;right:0;top:0;transform:none;-webkit-mask:linear-gradient(90deg,transparent,#000 28%),linear-gradient(#000 70%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 28%),linear-gradient(#000 70%,transparent);mask-composite:intersect}}
