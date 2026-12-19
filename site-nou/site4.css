@@ -876,6 +876,10 @@ section.deschis :is(dl>div,li,article){border-color:var(--linie-tare)}
 }
 /* Soluții de iluminat: 14 lucrări, rânduri pline (laptop 3 coloane cu prima pe 2 rânduri; telefon 2 coloane, fără rând cu o singură poză) */
 @media (max-width:700px){.p-iluminat .lucrari-tip .galerie.detalii .inalt{grid-row:auto}.p-iluminat .lucrari-tip .galerie.detalii .inalt a{flex:none;aspect-ratio:1.5}}
-.galerie.detalii img[src*="casa-interior-spot-aplicat"]{object-position:50% 72%}
+.galerie.detalii img[src*="casa-interior-spot-planta"]{object-position:50% 2%}
 /* Acasă, Soluții de iluminat: spoturile de pe tavan încadrate de jos, ca să se vadă și spoturile din fund */
-.il-poza .f-casa-interior-spoturi-tavan .cadraj{transform:translate(-50%,-60.5%)}
+.il-poza .f-casa-interior-spoturi-perete .cadraj{transform:translate(-50%,-40%)}
+.p-iluminat .prag .f-casa-interior-spoturi-perete .cadraj{top:0;transform:translateX(-50%)}
+/* spoturile de pe tavan: după aprindere, imaginea rămâne complet aprinsă (clară, nu ștearsă) */
+.f-casa-interior-spoturi-perete.pe-rand.aprinse .baza,.galerie .f-casa-interior-spoturi-perete.aprinse .baza{opacity:1;transition:opacity 1.2s 2.4s}
+@media (max-width:700px){.p-iluminat .prag .f-casa-interior-spoturi-perete .cadraj{transform:translateX(-62%)}}
