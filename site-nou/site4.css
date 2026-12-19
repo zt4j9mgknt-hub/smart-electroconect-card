@@ -785,3 +785,92 @@ section.deschis :is(dl>div,li,article){border-color:var(--linie-tare)}
 .lucrare-mare figure.multe img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:3/4}
 .lucrare-mare figure.multe img:first-child{grid-row:1/3;aspect-ratio:auto}
 @media (max-width:700px){.lucrare-mare figure.multe{grid-template-columns:1fr 1fr;grid-template-rows:auto}.lucrare-mare figure.multe img:first-child{grid-column:1/3;grid-row:auto;aspect-ratio:4/5}}
+/* ==== 19.12 – analiza UX: contact rapid, contrast, cererea în 3 pași, date firmă, 6 lucrări ==== */
+/* culori secundare mai deschise (contrast peste 7:1 pe fundalul închis) */
+:root{--text:#BCC5CF;--text-slab:#9DA8B6}
+/* antet pe laptop: telefonul și programul lângă „Cere ofertă” */
+.antet-tel{display:none}
+@media (min-width:1181px){
+  .antet-tel{display:flex;align-items:center;gap:10px;color:var(--ceata);text-decoration:none;white-space:nowrap}
+  .antet-tel svg{width:18px;height:18px;fill:none;stroke:var(--accent);stroke-width:1.4;flex:none}
+  .antet-tel b{display:block;font:400 .95rem/1.2 var(--titlu);letter-spacing:.08em}
+  .antet-tel small{display:block;font:400 .66rem/1.3 var(--cod);letter-spacing:.06em;color:var(--text-slab);margin-top:3px}
+  .antet-tel:hover b{color:var(--accent-viu)}
+}
+@media (min-width:1181px) and (max-width:1360px){.antet-tel small{display:none}}
+/* telefon: bara de jos cu Sună, WhatsApp și Cere ofertă */
+@media (max-width:700px){
+  .bara{grid-template-columns:1fr 1fr 1.35fr}
+  .bara a{gap:8px;font-size:.75rem;letter-spacing:.1em;min-height:56px}
+  .bara a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+  .bara .bara-tel,.bara .bara-wa{color:var(--accent-viu);border-right:1px solid var(--linie)}
+  .bara .bara-tel:active,.bara .bara-wa:active{background:rgba(209,154,99,.1)}
+  body{padding-bottom:0}
+}
+/* text mai lizibil pe telefon: corp de text de 16 px, etichete mai mari, cu mai puțin spațiu între litere */
+@media (max-width:700px){
+  .et,.grupa,.subsol small{font-size:.75rem;letter-spacing:.18em}
+  .lista em{font-size:1rem;line-height:1.5;color:var(--text)}
+  .galerie.detalii p{font-size:.8125rem;letter-spacing:.04em;line-height:1.45}
+  .pastila,.buton,.buton.contur{letter-spacing:.16em}
+  .meniu a{letter-spacing:.04em}
+}
+/* pașii „De la telefon la predare”: cifre și descrieri mai clare */
+.pasi small{font:300 1.05rem/1 var(--titlu);letter-spacing:.08em;color:var(--accent-viu);margin-bottom:10px}
+.pasi ol p,body.acasa .pasi ol p{color:#C9D1DA;font-size:1rem;line-height:1.6}
+.pasi .intro{color:var(--text)}
+/* cifrele: etichete mai mari pe telefon */
+@media (max-width:700px){
+  .cifre dl,body.acasa .cifre dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
+  .cifre dt{text-transform:none;letter-spacing:.02em;font-size:.9375rem;hyphens:none;overflow-wrap:normal}
+  .cifre dt{font-size:.8125rem;letter-spacing:.06em;line-height:1.45;color:var(--text)}
+}
+/* subsol: date firmă și urgențe */
+.date-firma-subsol small{display:block;margin-bottom:10px}
+.date-firma-subsol b{font-weight:400;letter-spacing:.06em}
+.subsol .urgente{display:block;margin-top:6px;color:var(--text);font-size:.9375rem;line-height:1.5;max-width:22em}
+.contact li small.urgente{grid-column:2;display:block;margin:-10px 0 12px;color:var(--text);font-size:.9375rem;line-height:1.45}
+/* Acasă: 6 lucrări (laptop: una mare + 5; telefon: una lată, 4 câte două, una lată) */
+@media (min-width:701px){
+  .acasa .lucrari .galerie.detalii.n6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .acasa .lucrari .galerie.detalii.n6 .inalt{grid-column:span 2;grid-row:span 2}
+  .acasa .lucrari .galerie.detalii.n6 .inalt a{flex:1;aspect-ratio:auto;min-height:0}
+  .acasa .lucrari .galerie.detalii.n6 li:not(.inalt) a{aspect-ratio:1.5}
+}
+@media (max-width:700px){
+  .acasa .lucrari .galerie.detalii.n6 li:last-child{grid-column:1/-1}
+  .acasa .lucrari .galerie.detalii.n6 li:last-child a{aspect-ratio:1.8}
+  .acasa .lucrari .galerie.detalii.n6 .inalt img{object-position:50% 50%}
+}
+.acasa .lucrari .galerie.detalii.n6 .inalt img{object-position:50% 50%}
+/* Lucrări: prima lucrare cu 6 poze mici */
+.lucrare-mare figure.multe.m6{grid-template-rows:repeat(3,1fr)}.lucrare-mare figure.multe.m6 img:first-child{grid-row:1/4}
+@media (max-width:700px){.lucrare-mare figure.multe.m6{grid-template-rows:auto}.lucrare-mare figure.multe.m6 img:first-child{grid-row:auto}}
+/* cererea de ofertă în 3 pași */
+.cfg-progres{display:flex;margin:0 0 30px;border-bottom:1px solid var(--linie)}
+.cfg-progres li{flex:1;display:flex;align-items:center;gap:10px;padding:0 0 14px;position:relative;color:var(--text-slab);font:400 .75rem/1.3 var(--cod);letter-spacing:.14em;text-transform:uppercase;min-width:0}
+.cfg-progres b{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid var(--linie-tare);font:300 .9rem/1 var(--titlu);letter-spacing:0;transition:background .25s,border-color .25s,color .25s}
+.cfg-progres li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;transition:background .3s}
+.cfg-progres li.acum{color:var(--ceata)}.cfg-progres li.acum b{border-color:var(--accent);color:var(--accent-viu)}.cfg-progres li.acum::after{background:var(--accent)}
+.cfg-progres li.gata b{background:var(--accent);border-color:var(--accent);color:var(--tx-buton)}.cfg-progres li.gata::after{background:var(--linie-tare)}
+.pas-titlu{font-size:var(--t3);margin:0 0 24px;outline:none;scroll-margin-top:120px}.pas-titlu small{display:block;font:400 .72rem/1.4 var(--cod);letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
+.pas-nav{display:flex;align-items:center;gap:16px;margin-top:30px}.pas-nav .buton{margin-left:auto}
+.pas[data-p="3"] .pas-nav{margin-top:18px}
+.pas-inapoi{background:none;border:0;color:var(--text);font:400 .78rem/1 var(--cod);letter-spacing:.16em;text-transform:uppercase;padding:16px 0;cursor:pointer}.pas-inapoi:hover{color:var(--accent-viu)}
+.urgent{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:16px 18px;background:none;border:1px dashed rgba(217,166,115,.5);color:var(--ceata);font:400 1rem/1.3 var(--sect);text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.urgent i{flex:none;width:9px;height:9px;border-radius:50%;background:#E0703F;box-shadow:0 0 0 5px rgba(224,112,63,.16)}
+.urgent:hover{border-color:var(--accent)}.urgent[aria-pressed="true"]{border-style:solid;border-color:var(--accent);background:rgba(209,154,99,.1);color:var(--accent-viu)}
+.pas .camp{margin-bottom:22px}.pas .camp label{font:400 .72rem/1.4 var(--cod);letter-spacing:.2em;text-transform:uppercase;color:var(--ceata);margin-bottom:12px}.pas .camp label small{letter-spacing:.1em;color:var(--text-slab);text-transform:none;font-size:.8rem}
+.pas .camp input{min-height:56px;font-size:1rem}
+.pas [data-pentru] fieldset{margin-bottom:26px}.pas .marime{margin:0 0 26px}
+.pas .bifa{margin-bottom:6px}
+.trimite{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.trimite .buton{flex:1 1 220px;padding:0 14px}
+.alegeri .nota{margin-top:16px;font-size:.9375rem;color:var(--text)}
+.cfg-bloc .fisa{position:relative;top:0;margin-top:28px}
+.cfg-bloc{min-width:0}.cfg-titlu{font-size:var(--t2);margin:0 0 26px}
+.ancora{display:block;position:relative;top:-110px;height:0;visibility:hidden}
+@media (max-width:700px){
+  #cfg:not([data-pas="3"])~.fisa{display:none}
+  .cfg-progres li{flex-direction:column;align-items:flex-start;gap:8px;font-size:.6875rem;letter-spacing:.1em}
+  .pas-nav .buton{flex:1}
+}
