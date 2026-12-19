@@ -874,3 +874,6 @@ section.deschis :is(dl>div,li,article){border-color:var(--linie-tare)}
   .cfg-progres li{flex-direction:column;align-items:flex-start;gap:8px;font-size:.6875rem;letter-spacing:.1em}
   .pas-nav .buton{flex:1}
 }
+/* Soluții de iluminat: 14 lucrări, rânduri pline (laptop 3 coloane cu prima pe 2 rânduri; telefon 2 coloane, fără rând cu o singură poză) */
+@media (max-width:700px){.p-iluminat .lucrari-tip .galerie.detalii .inalt{grid-row:auto}.p-iluminat .lucrari-tip .galerie.detalii .inalt a{flex:none;aspect-ratio:1.5}}
+.galerie.detalii img[src*="casa-interior-spot-aplicat"]{object-position:50% 72%}
