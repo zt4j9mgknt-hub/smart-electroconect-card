@@ -780,3 +780,8 @@ section.deschis .et{color:var(--accent)}
 section.deschis h2,section.deschis h3,section.deschis dd{color:var(--ceata)}
 section.deschis dt,section.deschis small{color:var(--accent)}
 section.deschis :is(dl>div,li,article){border-color:var(--linie-tare)}
+/* lucrare cu mai multe poze: una mare + patru mici */
+.lucrare-mare figure.multe{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;width:100%}
+.lucrare-mare figure.multe img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:3/4}
+.lucrare-mare figure.multe img:first-child{grid-row:1/3;aspect-ratio:auto}
+@media (max-width:700px){.lucrare-mare figure.multe{grid-template-columns:1fr 1fr;grid-template-rows:auto}.lucrare-mare figure.multe img:first-child{grid-column:1/3;grid-row:auto;aspect-ratio:4/5}}
