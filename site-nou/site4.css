@@ -897,3 +897,7 @@ html.js .seara-scena img+img{opacity:0}
 @media (max-width:860px){.seara-corp{grid-template-columns:1fr}.seara-scena{width:100%;max-width:520px}.seara-text{order:-1}}
 .seara-text p+p{margin-top:14px}.seara-text .pastila{margin-top:30px}
 @media (min-width:861px){.p-iluminat .prag .f-casa-interior-spot-seara .cadraj{width:min(64%,1000px);left:auto;right:0;top:0;transform:none;-webkit-mask:linear-gradient(90deg,transparent,#000 28%),linear-gradient(#000 70%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 28%),linear-gradient(#000 70%,transparent);mask-composite:intersect}}
+/* 19.12 – crama în „Seara, casa prinde viață” */
+.seara-crama{margin:clamp(28px,3vw,44px) 0 0}
+.seara-crama img{display:block;width:100%;height:auto;box-shadow:0 30px 70px -36px rgba(0,0,0,.9)}
+.seara-crama figcaption{margin-top:12px;font:500 var(--mic)/1.5 var(--cod);letter-spacing:.08em;text-transform:uppercase;color:var(--text-slab)}
