@@ -377,7 +377,9 @@
       });
       vechi = acum;
       var nume = { 'Vă interesează': 'Ne interesează', 'Doriți': 'Doresc' };
-      var t = [urgent ? 'Bună ziua! Am un defect la instalația electrică și am nevoie de ajutor urgent.' : 'Bună ziua! Doresc o ofertă pentru o lucrare electrică.'].concat(r.length ? [''] : [], r.filter(function (x) { return x[0] !== 'Urgent'; }).map(function (x) { return (nume[x[0]] || x[0]) + ': ' + x[1]; })).join('\n');
+      /* defect (urgent sau bifat „Repararea unui defect”): îndemnul cu poza tabloului, și în mesaj (20.12) */
+      var defect = urgent || toate('input[value="Repararea unui defect"]:checked', cfg).length > 0, ind = $('[data-defect]', cfg); if (ind) ind.hidden = !defect;
+      var t = [urgent ? 'Bună ziua! Am un defect la instalația electrică și am nevoie de ajutor urgent.' : 'Bună ziua! Doresc o ofertă pentru o lucrare electrică.'].concat(r.length ? [''] : [], r.filter(function (x) { return x[0] !== 'Urgent'; }).map(function (x) { return (nume[x[0]] || x[0]) + ': ' + x[1]; }), defect ? ['', 'Vă trimit și o fotografie cu tabloul general și cu siguranțele sărite.'] : []).join('\n');
       $('#cfg-wa').href = 'https://wa.me/40757921612?text=' + encodeURIComponent(t);
       $('#cfg-mail').href = 'mailto:office@smartelectroconect.ro?subject=' + encodeURIComponent(urgent ? 'Defect – urgent' : 'Cerere de ofertă') + '&body=' + encodeURIComponent(t.replace(/\n/g, '\r\n'));
     }

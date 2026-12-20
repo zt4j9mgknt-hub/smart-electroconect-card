@@ -923,3 +923,60 @@ html.js .crama-scena img+img{opacity:0}
 .acasa .lucrari .galerie.detalii.n4 .inalt{grid-column:auto;grid-row:auto}
 .acasa .lucrari .galerie.detalii.n4 li a,.acasa .lucrari .galerie.detalii.n4 .inalt a{flex:none;aspect-ratio:4/5}
 @media (min-width:961px){.acasa .lucrari .galerie.detalii.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.acasa .lucrari .galerie.detalii.n4 li a,.acasa .lucrari .galerie.detalii.n4 .inalt a{aspect-ratio:3/4}}
+
+/* ===== 20.12: banda de încredere, numerotarea serviciilor, „Pentru cine lucrăm” ===== */
+.incredere{border-bottom:1px solid var(--linie);padding:clamp(26px,3vw,44px) 0}
+.incredere ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.incredere li{display:flex;flex-direction:column;gap:8px;padding:4px clamp(16px,2vw,32px);border-left:1px solid var(--linie)}
+.incredere li:first-child{border-left:0;padding-left:0}
+.incredere b{font:300 clamp(1.05rem,1.35vw,1.35rem)/1.25 "Montserrat",sans-serif;letter-spacing:.04em;color:var(--accent)}
+.incredere span{font:400 .75rem/1.5 "Montserrat",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--text-slab)}
+@media (max-width:860px){.incredere ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0}
+ .incredere li:nth-child(odd){border-left:0;padding-left:0}.incredere li{padding-right:12px}
+ .incredere span{font-size:.6875rem;letter-spacing:.12em}}
+
+.nr{display:block;font:400 .6875rem/1.4 "Montserrat",sans-serif;letter-spacing:.22em;text-transform:lowercase;color:var(--accent);margin-bottom:6px}
+.servicii .lista .nr{font-size:.65rem}
+.file-lista a .nr{display:inline-block;margin:0 14px 0 0;letter-spacing:.18em;opacity:.9}
+.fila>.nr{margin-bottom:10px}
+
+.pentru{padding:var(--aer) 0;border-top:1px solid var(--linie)}
+.pentru-lista{list-style:none;margin:clamp(30px,3.4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linie)}
+.pentru-lista li{display:flex;flex-direction:column;padding:clamp(26px,2.6vw,40px) clamp(16px,1.8vw,30px) 8px;border-left:1px solid var(--linie)}
+.pentru-lista li:first-child{border-left:0;padding-left:0}
+.pentru-nr{margin:0 0 18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;color:var(--text-slab);font:400 .75rem/1.4 "Montserrat",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.pentru-nr b{font-weight:400;color:var(--ceata)}
+.pentru-nr .mare{flex-basis:100%;display:flex;flex-direction:column;gap:6px}
+.pentru-nr .mare b{font:200 clamp(2.8rem,4.2vw,4.4rem)/1 "Montserrat",sans-serif;letter-spacing:0;color:var(--accent)}
+.pentru-lista h3{margin:0 0 20px;font:300 clamp(1.1rem,1.4vw,1.35rem)/1.3 "Montserrat",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ceata)}
+.pentru-lista li>p:not(.pentru-nr){margin:0;color:var(--text);line-height:1.6;font-size:.9375rem}
+.pentru-lista .mai-mult{margin-top:18px}
+@media (max-width:960px){.pentru-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.pentru-lista li:nth-child(3){border-left:0;padding-left:0}.pentru-lista li:nth-child(n+3){border-top:1px solid var(--linie)}}
+@media (max-width:600px){.pentru-lista{grid-template-columns:1fr}.pentru-lista li{border-left:0;padding-left:0;padding-right:0}.pentru-lista li+li{border-top:1px solid var(--linie)}}
+
+/* 20.12: grupele din meniul Servicii, îndemnul cu poza tabloului, „Ce influențează prețul”, legătura spre întrebări */
+.meniu .sub .sub-grupa{margin:0;padding:16px 22px 6px;font:400 .625rem/1.3 "Montserrat",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);pointer-events:none}
+.meniu .sub .sub-grupa:not(:first-child){margin-top:6px;border-top:1px solid var(--linie)}
+.indemn-foto{margin:18px 0 6px;padding:14px 0 14px 18px;border-left:2px solid var(--accent);color:var(--ceata);line-height:1.55;max-width:40em}
+.indemn-sec{padding:0 0 clamp(40px,5vw,80px)}.indemn-sec .indemn-foto{margin-top:0;font-size:1.0625rem}.indemn-sec .actiuni{margin-top:22px}
+.pret{padding:var(--aer) 0 0}
+.pret-lista{list-style:none;margin:clamp(28px,3vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--linie)}
+.pret-lista li{padding:26px clamp(14px,1.4vw,24px) 6px;border-left:1px solid var(--linie);counter-increment:pret}
+.pret-lista li:first-child{border-left:0;padding-left:0}
+.pret-lista li::before{content:counter(pret,decimal-leading-zero);display:block;margin-bottom:12px;font:400 .6875rem/1 "Montserrat",sans-serif;letter-spacing:.22em;color:var(--accent)}
+.pret-lista h3{margin:0 0 10px;font:300 1.0625rem/1.3 "Montserrat",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ceata)}
+.pret-lista p{margin:0;color:var(--text);font-size:.9375rem;line-height:1.6}
+@media (max-width:1100px){.pret-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.pret-lista li:nth-child(odd){border-left:0;padding-left:0}.pret-lista li:nth-child(n+3){border-top:1px solid var(--linie)}}
+@media (max-width:600px){.pret-lista{grid-template-columns:1fr}.pret-lista li{border-left:0;padding-left:0}.pret-lista li+li{border-top:1px solid var(--linie)}}
+.spre-faq{margin:28px 0 0}
+
+/* 20.12: studii de caz la Lucrări (CIORNĂ) */
+.studii{padding:var(--aer) 0;border-top:1px solid var(--linie)}
+.studii-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,3vw,48px);border-top:1px solid var(--linie)}
+.studii-lista article{padding:28px clamp(16px,1.8vw,30px) 8px;border-left:1px solid var(--linie)}
+.studii-lista article:first-child{border-left:0;padding-left:0}
+.studii-lista h3{margin:0 0 22px;font:300 clamp(1.05rem,1.35vw,1.3rem)/1.35 "Montserrat",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ceata)}
+.studii-lista dl{margin:0;display:grid;gap:18px}
+.studii-lista dt{font:400 .6875rem/1.3 "Montserrat",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.studii-lista dd{margin:0;color:var(--text);line-height:1.6;font-size:.9375rem}
+@media (max-width:960px){.studii-lista{grid-template-columns:1fr}.studii-lista article{border-left:0;padding-left:0;padding-right:0}.studii-lista article+article{border-top:1px solid var(--linie)}}
