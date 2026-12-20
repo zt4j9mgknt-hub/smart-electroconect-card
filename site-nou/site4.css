@@ -906,3 +906,14 @@ html.js .seara-scena img+img{opacity:0}
 .lucrare-mare figure.multe.m5 img:last-child{grid-column:2/4;aspect-ratio:auto}
 @media (max-width:700px){.lucrare-mare figure.multe.m5{grid-template-rows:auto}.lucrare-mare figure.multe.m5 img:first-child{grid-row:auto}.lucrare-mare figure.multe.m5 img:last-child{grid-column:1/3;aspect-ratio:4/3}}
 .lucrare-mare figure.multe.m5 img{max-height:none}
+/* Seara: întâi livingul, apoi crama (și pe telefon); crama se aprinde singură, în trei trepte */
+.seara-corp{grid-template-areas:"scena text" "scena crama"}
+.seara-scena{grid-area:scena}.seara-text{grid-area:text}.seara-corp>.seara-crama{grid-area:crama;margin:0;align-self:start}
+@media (max-width:860px){.seara-corp{grid-template-areas:"text" "scena" "crama"}.seara-text{order:0}.seara-corp>.seara-crama{width:100%;max-width:520px;justify-self:center}}
+.crama-scena{position:relative;aspect-ratio:1600/1012;overflow:hidden;background:#06080c;box-shadow:0 30px 70px -36px rgba(0,0,0,.9)}
+.crama-scena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;box-shadow:none}
+html.js .crama-scena img+img{opacity:0}
+.crama-scena.aprinse img:nth-child(2){opacity:1;transition:opacity 2.2s cubic-bezier(.45,0,.25,1) .5s}
+.crama-scena.aprinse img:nth-child(3){opacity:1;transition:opacity 2.6s ease-in-out 2.8s}
+@media (prefers-reduced-motion:reduce){html.js .crama-scena img+img{opacity:1;transition:none}}
+@media (min-width:861px){.seara-corp{row-gap:clamp(28px,3vw,44px)}.seara-text{align-self:end}.seara-corp>.seara-crama{align-self:start}}
