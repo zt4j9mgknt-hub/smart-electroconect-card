@@ -7,9 +7,28 @@
   var linistit = window.matchMedia('(prefers-reduced-motion: reduce)');
   function simte(ms) { var u = navigator.userActivation; try { if (navigator.vibrate && u && u.hasBeenActive && matchMedia('(pointer:coarse)').matches && !linistit.matches) navigator.vibrate(ms); } catch (e) {} }
   function culoare(n) { var c = getComputedStyle(radacina).getPropertyValue(n).trim(); return [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); }); }
+  /* Siguranță pe telefon (20.12): pe iPhone, IntersectionObserver nu anunță mereu elementele lipite (sticky) sau pe cele din interiorul lor,
+     iar la revenirea cu „înapoi” pagina vine din memorie. Pe lângă observator, verificăm și poziția reală la derulare, la redimensionare și la pageshow. */
+  var paza = [], pazaCadru = 0;
+  function verificaPaza() { pazaCadru = 0; paza.slice().forEach(function (p) { var r = p.el.getBoundingClientRect(); p.f(r, innerHeight || document.documentElement.clientHeight); }); }
+  function cerePaza() { if (!pazaCadru) pazaCadru = requestAnimationFrame(verificaPaza); }
+  ['scroll', 'resize', 'orientationchange', 'pageshow', 'load'].forEach(function (n) { window.addEventListener(n, cerePaza, { passive: true }); });
+  document.addEventListener('visibilitychange', cerePaza);
+  function pazeste(el, f) { var p = { el: el, f: f }; paza.push(p); cerePaza(); return function () { var i = paza.indexOf(p); if (i >= 0) paza.splice(i, 1); }; }
+  /* cât din element se vede, în pixeli */
+  function vazut(r, h) { return Math.max(0, Math.min(r.bottom, h) - Math.max(r.top, 0)); }
+  /* imaginile unui element (img și fundalurile .baza) încărcate și decodate; cel mult ms milisecunde, apoi merge oricum */
+  function oImagine(i) { return new Promise(function (r) { function d() { if (i.decode) i.decode().then(r, r); else r(); } if (i.complete && (i.currentSrc || i.src)) d(); else { i.addEventListener('load', d, { once: true }); i.addEventListener('error', r, { once: true }); } }); }
+  function pregatite(el, ms) {
+    var p = toate('img', el).map(function (i) { if (i.loading === 'lazy') i.loading = 'eager'; return oImagine(i); });
+    toate('.baza', el).forEach(function (b) { var m = /url\(["']?([^"')]+)/.exec(getComputedStyle(b).backgroundImage); if (m) { var i = new Image(); i.src = m[1]; p.push(oImagine(i)); } });
+    return Promise.race([Promise.all(p), new Promise(function (r) { setTimeout(r, ms || 4000); })]);
+  }
   function laVedere(el, f) {
-    if (!('IntersectionObserver' in window)) { f(true); return; }
-    new IntersectionObserver(function (es) { f(es[es.length - 1].isIntersecting); }, { rootMargin: '60px' }).observe(el);
+    var ult = null; function e(da) { if (da !== ult) { ult = da; f(da); } }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { e(es[es.length - 1].isIntersecting); }, { rootMargin: '60px' }).observe(el);
+    else e(true);
+    pazeste(el, function (r, h) { e(r.width > 0 && r.bottom > -60 && r.top < h + 60); });
   }
 
   /* ---------- Trasee: linii paralele cu coturi rotunde, la aceeași distanță între ele ---------- */
@@ -399,12 +418,32 @@
   })();
 
   /* ---------- Poze: se apropie și luminile se aprind singure, pe rând, când poza e pe jumătate pe ecran ---------- */
+  /* 20.12: lumina pornește abia când TOATE straturile pozei sunt încărcate și decodate (pe telefon, cu rețea lentă, straturile „lazy” nu erau gata
+     și tranziția trecea degeaba). Straturile se cer din timp, de la ~1500px. Dacă pagina revine cu „înapoi” și poza nu e pe ecran, se stinge
+     la loc și se aprinde iar când ajungeți la ea. */
   toate('[data-foto]').forEach(function (f) {
     if (f.closest('.cadre-start') || f.closest('.previz')) return;
-    if (linistit.matches || !('IntersectionObserver' in window)) { f.classList.add('aprinse'); return; }
+    if (linistit.matches || !('IntersectionObserver' in window) || !window.Promise) { f.classList.add('aprinse'); return; }
     if (f.dataset.led) bandaLed(f);
     f.classList.add('asteapta');
-    new IntersectionObserver(function (es, o) { var e = es[es.length - 1]; if (e.isIntersecting) f.classList.remove('asteapta'); if (e.intersectionRatio > .45 || e.intersectionRect.height > innerHeight * .5) { f.classList.add('aprinse'); o.disconnect(); if (f.porneste) f.porneste(); } }, { threshold: [.15, .3, .46, .6, .8] }).observe(f);
+    var gata = null, aprinsa = false, cere = false;
+    function pregateste() { if (!gata) gata = pregatite(f, 4500); return gata; }
+    function aprinde() { if (aprinsa || cere) return; cere = true; pregateste().then(function () { cere = false; if (aprinsa) return; aprinsa = true; requestAnimationFrame(function () { f.classList.remove('asteapta'); f.classList.add('aprinse'); if (f.porneste) f.porneste(); }); }); }
+    function test(r, h) {
+      var v = vazut(r, h);
+      if (r.width > 0 && r.top < h + 1500 && r.bottom > -1500) pregateste();
+      if (v > 0) f.classList.remove('asteapta');
+      if (r.width > 0 && (v > r.height * .45 || v > h * .5)) aprinde();
+    }
+    new IntersectionObserver(function (es) { var e = es[es.length - 1]; test(e.boundingClientRect, innerHeight); }, { threshold: [0, .15, .3, .46, .6, .8], rootMargin: '1500px 0px 1500px 0px' }).observe(f);
+    new IntersectionObserver(function (es) { var e = es[es.length - 1]; test(e.boundingClientRect, innerHeight); }, { threshold: [0, .15, .3, .46, .6, .8] }).observe(f);
+    pazeste(f, test);
+    /* revenire cu „înapoi” (bfcache): ce nu e pe ecran se stinge, ca să se aprindă din nou la vedere */
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted || f.dataset.led) return; var r = f.getBoundingClientRect();
+      if (vazut(r, innerHeight) === 0) { aprinsa = false; f.classList.remove('aprinse'); f.classList.add('asteapta'); }
+      cerePaza();
+    });
   });
 
   /* Banda LED: lumina merge pe bandă de la un capăt la altul, apoi se aprind spoturile. Se vede poza adevărată, descoperită de-a lungul benzii; la final rămâne poza întreagă. */
@@ -522,7 +561,7 @@
   /* ---------- Lista de servicii, cu previzualizare vie ---------- */
   var previz = $('.previz');
   if (previz) (function () {
-    var trasee, rand = toate('.lista a'), c = $('canvas', previz), x = c.getContext('2d'), W = 0, H = 0, T = 0, t0 = 0, de = 0, acum = -1, vede = false, cadru = 0, desen = null, cv, vi;
+    var trasee, rand = toate('.lista a'), c = $('canvas', previz), x = c.getContext('2d'), W = 0, H = 0, T = 0, t0 = 0, de = 0, acum = -1, vede = false, cadru = 0, desen = null, cv, vi, pornita = !!linistit.matches;
     function culori() { cv = culoare('--cablu-viu').join(','); vi = culoare('--curent').join(','); }
     culori(); document.addEventListener('culori', function () { culori(); cere(); });
     function drum(p, r) { x.beginPath(); x.moveTo(p[0][0], p[0][1]); for (var i = 1; i < p.length - 1; i++) x.arcTo(p[i][0], p[i][1], p[i + 1][0], p[i + 1][1], r); x.lineTo(p[p.length - 1][0], p[p.length - 1][1]); }
@@ -546,10 +585,19 @@
       if (i === acum) return; acum = i; rand.forEach(function (a, k) { a.classList.toggle('activ', k === i); });
       var v = rand[i].dataset.previz.split(':'), f = v[0] === 'foto' ? v[1] : '';
       previz.classList.toggle('cu-foto', !!f);
-      toate('.foto', previz).forEach(function (e) { var da = e.classList.contains('p-' + f); e.classList.toggle('vazuta', da); e.classList.remove('aprinse'); if (da) { void e.offsetWidth; e.classList.add('aprinse'); } });
-      if (f === 'trasee') { if (trasee === undefined) trasee = copexuri($('.p-trasee', previz)); if (trasee) { trasee.opreste(0); trasee.curent(true, linistit.matches); } } else if (trasee) trasee.opreste(1);
+      toate('.foto', previz).forEach(function (e) { var da = e.classList.contains('p-' + f); e.classList.toggle('vazuta', da); e.classList.remove('aprinse'); });
+      if (trasee) trasee.opreste(1);
+      /* 20.12: lumina și curentul pornesc abia după ce poza e încărcată și decodată și numai cu previzualizarea pe ecran */
+      if (f && pornita) { var e = $('.p-' + f, previz); previz.classList.add('aproape'); pregatite(e, 4000).then(function () { if (acum !== i || !e.classList.contains('vazuta')) return; requestAnimationFrame(function () { if (acum !== i) return; e.classList.add('aprinse'); if (f === 'trasee') curentPrinTrasee(); }); }); }
       $('.et span', previz).textContent = $('strong', rand[i]).textContent;
       desen = f ? null : SCENE[v[0]]; de = T; cere();
+    }
+    /* copexurile din „Instalația completă”: dacă telefonul a pierdut desenul (WebGL), se face din nou, pe o pânză nouă */
+    function curentPrinTrasee() {
+      var pt = $('.p-trasee', previz);
+      if (trasee && pt.classList.contains('fara-fire')) { toate('canvas.fire-poza', pt).forEach(function (c) { c.remove(); }); pt.classList.remove('fara-fire'); trasee = undefined; }
+      if (trasee === undefined) trasee = copexuri(pt);
+      if (trasee) { trasee.opreste(0); trasee.curent(true, linistit.matches); }
     }
     rand.forEach(function (a, i) { a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') alege(i); }); a.addEventListener('focus', function () { alege(i); }); });
     /* pe atingere, rândul activ e cel din mijlocul ecranului */
@@ -561,9 +609,20 @@
     laVedere(previz, function (da) { vede = da; if (da) { t0 = performance.now(); cere(); } });
     alege(0);
     /* siguranțele se aprind pe rând abia când ajungeți la ele */
-    if (!linistit.matches && 'IntersectionObserver' in window) {
+    /* 20.12: previzualizarea e lipită (sticky) pe telefon, iar pe iPhone observatorul nu o anunța mereu: pornirea se verifică și după poziția reală.
+       „pornita”: a fost pe ecran; la revenirea cu „înapoi”, dacă nu e pe ecran, se stinge și pornește din nou când ajungeți la ea. */
+    if (!linistit.matches) {
       toate('.aprinse', previz).forEach(function (e) { e.classList.remove('aprinse'); });
-      new IntersectionObserver(function (es, o) { if (es[es.length - 1].intersectionRatio > .5) { o.disconnect(); var i = acum; acum = -1; alege(i); } }, { threshold: [.3, .55, .8] }).observe(previz);
+      function porneste() { if (pornita) return; pornita = true; vede = true; t0 = performance.now(); var i = acum < 0 ? 0 : acum; acum = -1; alege(i); }
+      function test(r, h) { var v = vazut(r, h); if (r.width > 0 && r.height > 0 && (v > r.height * .5 || v > h * .3)) porneste(); }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { test(es[es.length - 1].boundingClientRect, innerHeight); }, { threshold: [0, .3, .55, .8, 1] }).observe(previz);
+      pazeste(previz, test);
+      window.addEventListener('pageshow', function (e) {
+        if (!e.persisted) return;
+        if (vazut(previz.getBoundingClientRect(), innerHeight) === 0) { pornita = false; toate('.aprinse', previz).forEach(function (x) { x.classList.remove('aprinse'); }); if (trasee) trasee.opreste(1); }
+        else { var i = acum; acum = -1; alege(i < 0 ? 0 : i); }
+        cerePaza();
+      });
     }
   })();
 
