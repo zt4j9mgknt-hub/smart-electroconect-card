@@ -917,3 +917,9 @@ html.js .crama-scena img+img{opacity:0}
 .crama-scena.aprinse img:nth-child(3){opacity:1;transition:opacity 2.6s ease-in-out 2.8s}
 @media (prefers-reduced-motion:reduce){html.js .crama-scena img+img{opacity:1;transition:none}}
 @media (min-width:861px){.seara-corp{row-gap:clamp(28px,3vw,44px)}.seara-text{align-self:end}.seara-corp>.seara-crama{align-self:start}}
+
+/* Acasă, „Din lucrările noastre” cu 4 poze (20.12): 2 × 2 pe telefon, un rând pe ecran mare */
+.acasa .lucrari .galerie.detalii.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.acasa .lucrari .galerie.detalii.n4 .inalt{grid-column:auto;grid-row:auto}
+.acasa .lucrari .galerie.detalii.n4 li a,.acasa .lucrari .galerie.detalii.n4 .inalt a{flex:none;aspect-ratio:4/5}
+@media (min-width:961px){.acasa .lucrari .galerie.detalii.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.acasa .lucrari .galerie.detalii.n4 li a,.acasa .lucrari .galerie.detalii.n4 .inalt a{aspect-ratio:3/4}}
