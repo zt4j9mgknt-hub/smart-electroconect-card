@@ -993,3 +993,9 @@ html.js .crama-scena img+img{opacity:0}
 .p-iluminat .galerie.detalii.n1 .inalt a{flex:none;aspect-ratio:1051/1966}
 @media (min-width:701px){.p-iluminat .lucrari-tip .cadru{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6vw,110px);align-items:center}.p-iluminat .lucrari-tip .cadru>.cap{margin:0}.p-iluminat .galerie.detalii.n1{max-width:400px;width:100%;justify-self:center}}
 @media (max-width:700px){.p-iluminat .galerie.detalii.n1 li:last-child:nth-child(odd) a{aspect-ratio:1051/1966}}
+/* 21.12: galeria de pe Acasă cu trei poze, înalte, ca să se vadă întregi */
+.acasa .lucrari .galerie.detalii.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.acasa .lucrari .galerie.detalii.n3 .inalt{grid-column:auto;grid-row:auto}
+.acasa .lucrari .galerie.detalii.n3 li a,.acasa .lucrari .galerie.detalii.n3 .inalt a{flex:none;aspect-ratio:3/4}
+.acasa .lucrari .galerie.detalii.n3 .inalt img{object-position:50% 50%}
+@media (max-width:700px){.acasa .lucrari .galerie.detalii.n3{grid-template-columns:repeat(2,minmax(0,1fr))}.acasa .lucrari .galerie.detalii.n3 .inalt{grid-column:1/-1}.acasa .lucrari .galerie.detalii.n3 .inalt a{aspect-ratio:1/1}.acasa .lucrari .galerie.detalii.n3 .inalt img{object-position:50% 70%}.acasa .lucrari .galerie.detalii.n3 li:not(.inalt) a{aspect-ratio:4/5}}
