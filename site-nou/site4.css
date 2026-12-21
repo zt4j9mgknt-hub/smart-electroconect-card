@@ -980,3 +980,16 @@ html.js .crama-scena img+img{opacity:0}
 .studii-lista dt{font:400 .6875rem/1.3 "Montserrat",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 .studii-lista dd{margin:0;color:var(--text);line-height:1.6;font-size:.9375rem}
 @media (max-width:960px){.studii-lista{grid-template-columns:1fr}.studii-lista article{border-left:0;padding-left:0;padding-right:0}.studii-lista article+article{border-top:1px solid var(--linie)}}
+
+/* 20.12: Iluminat, galeria cu 3 poze - pe telefon a treia ocupă tot rândul (fără loc gol) */
+@media (max-width:700px){.p-iluminat .galerie.detalii li:last-child:nth-child(odd){grid-column:1/-1}.p-iluminat .galerie.detalii li:last-child:nth-child(odd) a{aspect-ratio:2.2}}
+
+/* 20.12: Iluminat are 11 categorii - pe ecran lat ultima ocupă tot rândul (fără loc gol) */
+@media (min-width:701px){.p-iluminat .cat-lista li:last-child:nth-child(odd){grid-column:1/-1}.p-iluminat .cat-lista li:last-child:nth-child(odd){grid-template-columns:auto minmax(0,1fr) calc(50% - clamp(14px,2vw,36px));grid-template-rows:auto 1fr}.p-iluminat .cat-lista li:last-child:nth-child(odd) .cat-poza{width:100%;aspect-ratio:16/4.6}.p-iluminat .cat-lista li:last-child:nth-child(odd) p{max-width:40ch;padding-right:24px}}
+
+/* 20.12: Iluminat, „Din lucrările noastre” cu o singură poză (spot-planta) - titlul în stânga, poza în dreapta; pe telefon una sub alta */
+.p-iluminat .galerie.detalii.n1{grid-template-columns:minmax(0,1fr)}
+.p-iluminat .galerie.detalii.n1 .inalt{grid-row:auto}
+.p-iluminat .galerie.detalii.n1 .inalt a{flex:none;aspect-ratio:1051/1966}
+@media (min-width:701px){.p-iluminat .lucrari-tip .cadru{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6vw,110px);align-items:center}.p-iluminat .lucrari-tip .cadru>.cap{margin:0}.p-iluminat .galerie.detalii.n1{max-width:400px;width:100%;justify-self:center}}
+@media (max-width:700px){.p-iluminat .galerie.detalii.n1 li:last-child:nth-child(odd) a{aspect-ratio:1051/1966}}
