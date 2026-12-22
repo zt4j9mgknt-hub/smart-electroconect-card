@@ -336,7 +336,7 @@
   /* ---------- 3. Cererea de ofertă ---------- */
   var cfg = $('#cfg');
   if (cfg) (function () {
-    var fisa = $('#fisa'), mp = $('#mp'), ales = false, vechi = {}, urgent = false, pas = 1;
+    var fisa = $('#fisa'), mp = $('#mp'), ales = false, vechi = {}, urgent = false, pas = 1, mesaj = '', s = null;
     var bUrgent = $('[data-urgent]', cfg), progres = toate('.cfg-progres li', cfg), pasi = toate('.pas', cfg);
     function unul(n) { var x = $('input[name="' + n + '"]:checked', cfg); return x ? x.value : ''; }
     function multe(n) { return toate('input[name="' + n + '"]:checked', cfg).map(function (x) { return x.value; }); }
@@ -363,8 +363,12 @@
         if (ales) r.push(['Suprafață', 'aproximativ ' + mp.value + ' mp']);
         if (unul('stadiu')) r.push(['Stadiu', unul('stadiu')]);
       }
+      /* serviciul de pe pagina căruia a venit omul rămâne în mesaj și la bloc, chiar dacă lista blocului nu îl are (22.12) */
+      if (bloc && s && SERV.indexOf(s) >= 0 && !toate('input[name="' + lista + '"]', cfg).some(function (x) { return x.value === numeIn(s, lista); })) r.push(['Serviciul', s]);
       if (oras) r.push(['Localitatea', oras]);
       var tel = $('#cfg-tel').value.trim(), suna = $('#cfg-suna').checked;
+      $('#cfg-tel-fel').textContent = suna ? '(necesar, ca să vă sunăm)' : '(opțional)'; if (!suna || telBun()) eroareTel('');
+      $('[data-suna-acum]', cfg).hidden = !urgent; cfg.classList.toggle('e-urgent', urgent);
       if (suna) r.push(['Contact', 'Vă rog să mă sunați' + (tel ? ' la ' + tel : '')]); else if (tel) r.push(['Telefon', tel]);
       $('#mp-val').textContent = ales ? 'aproximativ ' + mp.value + ' mp' : 'Nu am ales încă';
       mp.style.setProperty('--p', (mp.value - mp.min) / (mp.max - mp.min) * 100 + '%');
@@ -380,9 +384,23 @@
       /* defect (urgent sau bifat „Repararea unui defect”): îndemnul cu poza tabloului, și în mesaj (20.12) */
       var defect = urgent || toate('input[value="Repararea unui defect"]:checked', cfg).length > 0, ind = $('[data-defect]', cfg); if (ind) ind.hidden = !defect;
       var t = [urgent ? 'Bună ziua! Am un defect la instalația electrică și am nevoie de ajutor urgent.' : 'Bună ziua! Doresc o ofertă pentru o lucrare electrică.'].concat(r.length ? [''] : [], r.filter(function (x) { return x[0] !== 'Urgent'; }).map(function (x) { return (nume[x[0]] || x[0]) + ': ' + x[1]; }), defect ? ['', 'Vă trimit și o fotografie cu tabloul general și cu siguranțele sărite.'] : []).join('\n');
+      mesaj = t;
       $('#cfg-wa').href = 'https://wa.me/40757921612?text=' + encodeURIComponent(t);
       $('#cfg-mail').href = 'mailto:office@smartelectroconect.ro?subject=' + encodeURIComponent(urgent ? 'Defect – urgent' : 'Cerere de ofertă') + '&body=' + encodeURIComponent(t.replace(/\n/g, '\r\n'));
     }
+    function telBun() { return $('#cfg-tel').value.replace(/\D/g, '').length >= 9; }
+    function eroareTel(t) { $('#cfg-tel-er').textContent = t; if (t) $('#cfg-tel').setAttribute('aria-invalid', 'true'); else $('#cfg-tel').removeAttribute('aria-invalid'); }
+    ['#cfg-wa', '#cfg-mail'].forEach(function (id) {
+      $(id).addEventListener('click', function (e) {
+        if ($('#cfg-suna').checked && !telBun()) { e.preventDefault(); eroareTel('Scrieți numărul la care vă sunăm.'); $('#cfg-tel').focus(); return; }
+        if (id === '#cfg-mail') $('[data-mail-ajutor]', cfg).hidden = false;
+      });
+    });
+    /* e-mailul se deschide doar dacă există un program de e-mail; altfel, mesajul se poate copia */
+    $('[data-copiaza]', cfg).addEventListener('click', function () {
+      var b = this; function gata(da) { b.textContent = da ? 'Mesaj copiat' : 'Nu s-a putut copia. Scrieți-ne pe WhatsApp.'; setTimeout(function () { b.textContent = 'Copiați mesajul'; }, 3000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mesaj).then(function () { gata(true); }, function () { gata(false); }); else gata(false);
+    });
     /* cei trei pași: unul singur se vede; progresul arată unde sunteți */
     function mergi(n, focus) {
       pas = Math.max(1, Math.min(3, n)); cfg.dataset.pas = pas;
@@ -408,11 +426,14 @@
       b.addEventListener('click', function () { var i = b.parentNode.querySelector('input'), n = Math.max(0, (parseInt(i.value, 10) || 0) + Number(b.dataset.pas)); i.value = n || ''; simte(6); reface(); });
     });
     /* venit de pe pagina unui serviciu sau de la mentenanță: serviciul e deja bifat */
-    var HARTA = { 'Instalația completă': 'Instalație completă', 'Tablouri electrice': 'Tablou electric', 'Defecte și reparații': 'Repararea unui defect' }, s = null;
+    var HARTA = { 'Instalația completă': 'Instalație completă', 'Tablouri electrice': 'Tablou electric', 'Defecte și reparații': 'Repararea unui defect' };
+    var LA_BLOC = { 'Încărcare mașină electrică': 'Stații de încărcare', 'Curenți slabi': 'Interfonie și camere video', 'Tablouri electrice': 'Tabloul general și coloanele' };
+    var SERV = ['Instalația completă', 'Tablouri electrice', 'Defecte și reparații', 'Încărcare mașină electrică', 'Curenți slabi', 'Casă inteligentă', 'Sisteme de degivrare', 'Soluții de iluminat'];
+    function numeIn(x, lista) { return lista === 'vreau' ? (HARTA[x] || x) : (LA_BLOC[x] || HARTA[x] || x); }
     try { s = new URLSearchParams(location.search).get('serviciu'); } catch (e) {}
     function dinLink() {
       if (location.hash === '#bloc') { var x = $('input[name="loc"][value="Bloc existent sau asociație"]', cfg); if (x) x.checked = true; }
-      if (s) toate('input[name="vreau"]', cfg).forEach(function (x) { if (x.value === (HARTA[s] || s)) x.checked = true; });
+      if (s) ['vreau', 'vreau-bloc', 'vreau-bloc-nou'].forEach(function (l) { toate('input[name="' + l + '"]', cfg).forEach(function (x) { if (x.value === numeIn(s, l)) x.checked = true; }); });
       reface();
     }
     dinLink(); window.addEventListener('hashchange', dinLink);

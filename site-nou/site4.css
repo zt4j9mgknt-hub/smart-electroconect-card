@@ -999,3 +999,36 @@ html.js .crama-scena img+img{opacity:0}
 .acasa .lucrari .galerie.detalii.n3 li a,.acasa .lucrari .galerie.detalii.n3 .inalt a{flex:none;aspect-ratio:3/4}
 .acasa .lucrari .galerie.detalii.n3 .inalt img{object-position:50% 50%}
 @media (max-width:700px){.acasa .lucrari .galerie.detalii.n3{grid-template-columns:repeat(2,minmax(0,1fr))}.acasa .lucrari .galerie.detalii.n3 .inalt{grid-column:1/-1}.acasa .lucrari .galerie.detalii.n3 .inalt a{aspect-ratio:1/1}.acasa .lucrari .galerie.detalii.n3 .inalt img{object-position:50% 70%}.acasa .lucrari .galerie.detalii.n3 li:not(.inalt) a{aspect-ratio:4/5}}
+
+/* ===== 22.12: îmbunătățiri după verificarea completă ===== */
+/* un singur buton plin pe ecran: cel principal */
+.buton[hidden]{display:none}
+.antet .buton.mic,.start .buton,.prag .actiuni .buton:not(.contur),.pas-nav .buton,.trimite .buton:not(.contur),.final .buton:not(.contur){background:var(--accent);border-color:var(--accent);color:var(--tx-buton);font-weight:500}
+.antet .buton.mic:hover,.start .buton:hover,.prag .actiuni .buton:not(.contur):hover,.pas-nav .buton:hover,.trimite .buton:not(.contur):hover,.final .buton:not(.contur):hover{background:var(--accent-viu);border-color:var(--accent-viu);color:var(--tx-buton)}
+.e-urgent .trimite #cfg-wa{background:none;color:var(--accent-viu)}.pas .suna-acum{width:100%;margin:0 0 26px;background:var(--accent);color:var(--tx-buton);font-weight:500}.pas .suna-acum:hover{background:var(--accent-viu);border-color:var(--accent-viu);color:var(--tx-buton)}
+.eroare{display:block;color:#FFB59A;font-size:.95rem;line-height:1.4}.eroare:not(:empty){margin-top:10px}.camp input[aria-invalid]{border-color:#FFB59A}
+.mail-ajutor{margin-top:14px;padding:14px 0 6px 18px;border-left:2px solid var(--accent);line-height:1.5}.mail-ajutor p{margin:0 0 6px}
+/* paginile de serviciu: poza în dreapta titlului; pe telefon, deasupra lui */
+.prag.dreapta .foto .baza,.prag.dreapta .foto.aprinse .baza{opacity:1}
+@media (min-width:961px){
+  .prag.dreapta>.foto{left:auto;width:59%}
+  .prag.dreapta>.foto::after{background:linear-gradient(rgba(4,11,23,.95),rgba(4,11,23,.86) 14%,transparent 32%),linear-gradient(90deg,var(--noapte),rgba(4,11,23,.55) 20%,transparent 42%),linear-gradient(transparent 80%,var(--noapte))}
+  .prag.dreapta .cadru>*{max-width:min(41%,600px)}
+}
+@media (max-width:960px){
+  .prag.dreapta{--hp:clamp(230px,56vw,420px);min-height:0;padding-top:calc(var(--antet) + var(--hp) + 22px)}
+  .prag.dreapta>.foto{inset:var(--antet) 0 auto;height:var(--hp)}
+  .prag.dreapta>.foto::after{background:linear-gradient(transparent 62%,var(--noapte))}
+}
+.prag.dreapta .f-bloc .cadraj{top:auto;bottom:0;transform:translateX(-50%)}
+/* lista de la „Ce facem” nu mai stă lipită de text */
+.ce-corp>*+ul{margin-top:30px}
+/* numele de la capătul paginii încape întreg */
+.urias{font-size:6.6vw;letter-spacing:.06em}
+.acte dl{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:960px){.acte dl{grid-template-columns:minmax(0,1fr)}}
+/* telefon: meniul cu litere citibile */
+@media (max-width:760px){
+  .meniu>a,.meniu-grup>a{font-size:clamp(.8rem,3.65vw,.95rem)!important;text-transform:none!important;letter-spacing:.005em!important;padding-left:3px!important;padding-right:3px!important;color:#E4EAF1!important}
+  .meniu{gap:0!important;justify-content:space-between!important;-webkit-mask:none!important;mask:none!important}
+  .antet .meniu{padding-left:calc(var(--margine) - 3px);padding-right:calc(var(--margine) - 3px)}
+}

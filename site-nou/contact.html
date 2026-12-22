@@ -17,7 +17,7 @@
 <link rel="icon" href="logo/favicon.svg" type="image/svg+xml"><link rel="icon" href="logo/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
 <script>document.documentElement.className='js'</script>
 <link rel="preload" href="font/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site4.css">
+<link rel="stylesheet" href="site4.css?v=2212a">
 </head>
 <body class="v4">
 <a class="sari" href="#continut">Sari la conținut</a>
@@ -66,7 +66,7 @@
         <fieldset><legend>În ce stadiu e?</legend><div class="optiuni"><label><input type="radio" name="stadiu" value="Construcție nouă"><span>Construcție nouă</span></label><label><input type="radio" name="stadiu" value="Renovare"><span>Renovare</span></label><label><input type="radio" name="stadiu" value="E gata, modific ceva"><span>E gata, modific ceva</span></label></div></fieldset>
       </div>
       <div data-pentru="bloc" hidden>
-        <fieldset data-bloc="vechi"><legend>Ce vă interesează?</legend><div class="optiuni"><label><input type="checkbox" name="vreau-bloc" value="Verificări periodice"><span>Verificări periodice</span></label><label><input type="checkbox" name="vreau-bloc" value="Iluminatul comun"><span>Iluminatul comun</span></label><label><input type="checkbox" name="vreau-bloc" value="Tabloul general și coloanele"><span>Tabloul general și coloanele</span></label><label><input type="checkbox" name="vreau-bloc" value="Repararea unui defect"><span>Repararea unui defect</span></label><label><input type="checkbox" name="vreau-bloc" value="Altceva"><span>Altceva</span></label></div></fieldset>
+        <fieldset data-bloc="vechi"><legend>Ce vă interesează?</legend><div class="optiuni"><label><input type="checkbox" name="vreau-bloc" value="Verificări periodice"><span>Verificări periodice</span></label><label><input type="checkbox" name="vreau-bloc" value="Iluminatul comun"><span>Iluminatul comun</span></label><label><input type="checkbox" name="vreau-bloc" value="Tabloul general și coloanele"><span>Tabloul general și coloanele</span></label><label><input type="checkbox" name="vreau-bloc" value="Repararea unui defect"><span>Repararea unui defect</span></label><label><input type="checkbox" name="vreau-bloc" value="Interfonie și camere video"><span>Interfonie și camere video</span></label><label><input type="checkbox" name="vreau-bloc" value="Stații de încărcare"><span>Stații de încărcare</span></label><label><input type="checkbox" name="vreau-bloc" value="Sisteme de degivrare"><span>Sisteme de degivrare</span></label><label><input type="checkbox" name="vreau-bloc" value="Altceva"><span>Altceva</span></label></div></fieldset>
         <fieldset data-bloc="nou" hidden><legend>Ce doriți?</legend><div class="optiuni"><label><input type="checkbox" name="vreau-bloc-nou" value="Instalația apartamentelor"><span>Instalația apartamentelor</span></label><label><input type="checkbox" name="vreau-bloc-nou" value="Spațiile comune"><span>Spațiile comune</span></label><label><input type="checkbox" name="vreau-bloc-nou" value="Garajul"><span>Garajul</span></label><label><input type="checkbox" name="vreau-bloc-nou" value="Stații de încărcare"><span>Stații de încărcare</span></label><label><input type="checkbox" name="vreau-bloc-nou" value="Altceva"><span>Altceva</span></label></div></fieldset>
         <div class="numere">
           <p><label for="scari">Scări</label><span class="numar"><button type="button" data-pas="-1" aria-label="Scări: mai puține">−</button><input id="scari" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0"><button type="button" data-pas="1" aria-label="Scări: mai multe">+</button></span></p>
@@ -75,15 +75,17 @@
         <fieldset data-bloc="vechi"><legend>Cum ați dori să lucrăm?</legend><div class="optiuni"><label><input type="radio" name="mod" value="Cu abonament"><span>Cu abonament</span></label><label><input type="radio" name="mod" value="La cerere"><span>La cerere</span></label><label><input type="radio" name="mod" value="Nu știu încă"><span>Nu știu încă</span></label></div></fieldset>
       </div>
       <p class="camp" data-altceva hidden><label for="cfg-alt">Ce anume?</label><input id="cfg-alt" maxlength="120" autocomplete="off"></p><div class="pas-nav"><button class="pas-inapoi" type="button" data-merg="-1">Înapoi</button><button class="buton" type="button" data-merg="1">Mai departe</button></div></div>
-      <div class="pas" data-p="3" hidden role="group" aria-labelledby="cfg-p3"><h3 class="pas-titlu" id="cfg-p3" tabindex="-1"><small>Pasul 3 din 3</small>Unde și cum vă contactăm</h3><p class="camp"><label for="cfg-loc">Localitatea lucrării</label><input id="cfg-loc" name="localitate" autocomplete="address-level2" maxlength="60"></p>
-        <p class="camp"><label for="cfg-tel">Telefon <small>(opțional)</small></label><input id="cfg-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></p>
+      <div class="pas" data-p="3" hidden role="group" aria-labelledby="cfg-p3"><h3 class="pas-titlu" id="cfg-p3" tabindex="-1"><small>Pasul 3 din 3</small>Unde și cum vă contactăm</h3><a class="buton suna-acum" data-suna-acum hidden href="tel:+40757921612">Sunați acum: 0757 921 612</a>
+        <p class="camp"><label for="cfg-loc">Localitatea lucrării</label><input id="cfg-loc" name="localitate" autocomplete="address-level2" maxlength="60"></p>
+        <p class="camp"><label for="cfg-tel">Telefon <small id="cfg-tel-fel">(opțional)</small></label><input id="cfg-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="cfg-tel-er"><span class="eroare" id="cfg-tel-er" role="alert"></span></p>
         <div class="optiuni bifa"><label><input type="checkbox" id="cfg-suna"><span>Vă sunăm noi</span></label></div>
         <p class="indemn-foto" data-defect hidden>Pe WhatsApp, atașați o fotografie cu tabloul general și cu siguranțele sărite. Ne ajută să vedem de la început unde e problema.</p>
         <div class="actiuni trimite">
           <a class="buton" id="cfg-wa" href="https://wa.me/40757921612" target="_blank" rel="noopener">Trimite pe WhatsApp</a>
           <a class="buton contur" id="cfg-mail" href="mailto:office@smartelectroconect.ro">Trimite prin e-mail</a>
         </div>
-        <p class="nota">Mesajul se deschide gata scris pe WhatsApp sau e-mail. Îl verificați și îl trimiteți.</p><div class="pas-nav"><button class="pas-inapoi" type="button" data-merg="-1">Înapoi</button></div></div>
+        <p class="nota">Mesajul se deschide gata scris pe WhatsApp sau e-mail. Îl verificați și îl trimiteți.</p>
+        <div class="mail-ajutor" data-mail-ajutor hidden><p>Nu s-a deschis e-mailul? Copiați mesajul și trimiteți-l la <b>office@smartelectroconect.ro</b>.</p><button class="pas-inapoi" type="button" data-copiaza>Copiați mesajul</button></div><div class="pas-nav"><button class="pas-inapoi" type="button" data-merg="-1">Înapoi</button></div></div>
     </form>
     <aside class="fisa" aria-labelledby="t-fisa">
       <h3 id="t-fisa">Cererea dumneavoastră</h3>
@@ -100,7 +102,7 @@
     <details><summary>Primesc o estimare sau o ofertă fermă?<i></i></summary><p>Oferta în scris o primiți după ce vedem lucrarea și facem măsurătorile: materiale, manoperă, prețuri, plată și termen. Începem lucrarea după ce o acceptați.</p></details>
     <details><summary>Materialele le cumpărați dumneavoastră sau le cumpăr eu?<i></i></summary><p>Oricum. Facem oferta cu materiale și manoperă sau doar cu manopera.</p></details>
     <details><summary>Pot pregăti acum casa pentru lucruri pe care le montez mai târziu?<i></i></summary><p>Da. Tragem cablurile pentru stație de încărcare, jaluzele electrice, camere video sau casă inteligentă.</p></details>
-    <details><summary>Sunteți firmă autorizată?<i></i></summary><p>Da. Vă arătăm documentele la cerere.</p></details>
+    <details><summary>Sunteți firmă autorizată?<i></i></summary><p>Da. Avem atestat ANRE tip B, nr. 19913 din 04.08.2023. Vă arătăm documentele la cerere.</p></details>
     <details><summary>Ce garanție primesc?<i></i></summary><p>24 de luni, conform contractului.</p></details>
     <details><summary>Cum se face recepția?<i></i></summary><p>La predare facem probele și punem instalația în funcțiune. Garanția este de 24 de luni, conform contractului.</p></details>
     <details><summary>Interveniți și la defecte?<i></i></summary><p>Da. Pentru defecte intervenim și în afara programului. Pe WhatsApp, trimiteți-ne o fotografie cu tabloul general și cu siguranțele sărite.</p></details>
@@ -130,7 +132,7 @@
   <a class="cere-formular" href="contact.html#formular">Completează cererea pe site <svg class="sag" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg></a>
 </dialog>
 <button class="varf" type="button" aria-label="Înapoi sus"><svg class="sag" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg></button>
-<script src="script.js" defer fetchpriority="high"></script>
-<script src="curent.js?v=2012d" defer fetchpriority="high"></script>
+<script src="script.js?v=2212a" defer fetchpriority="high"></script>
+<script src="curent.js?v=2212a" defer fetchpriority="high"></script>
 </body>
 </html>
