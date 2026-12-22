@@ -1024,7 +1024,7 @@ html.js .crama-scena img+img{opacity:0}
 /* lista de la „Ce facem” nu mai stă lipită de text */
 .ce-corp>*+ul{margin-top:30px}
 /* numele de la capătul paginii încape întreg */
-.urias{font-size:6.6vw;letter-spacing:.06em}
+.urias{font-size:6.6vw;letter-spacing:.06em;margin-bottom:.12em}
 .acte dl{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:960px){.acte dl{grid-template-columns:minmax(0,1fr)}}
 /* telefon: meniul cu litere citibile */
 @media (max-width:760px){
