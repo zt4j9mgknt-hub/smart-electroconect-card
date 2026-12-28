@@ -1115,3 +1115,29 @@ html:not(.js) .sig3d .led{display:none}
 .sig3d .modul b,.sig3d .modul b em{text-transform:none}
 @media (min-width:901px){.sig3d .locas{top:32%;height:39%}.sig3d .io{top:37%;height:28%}}
 @media (max-width:520px){.sig3d li:nth-child(n+3) .simbol{display:none}}
+
+/* 28.12: apartamentul 3D */
+@property --ap3r{syntax:'<percentage>';inherits:false;initial-value:0%}
+.ap3-sec{padding:0 0 clamp(56px,6vw,104px)}
+.ap3-text{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7.6fr);gap:14px clamp(32px,4.4vw,80px);align-items:start;margin-bottom:clamp(24px,2.6vw,40px)}
+.ap3-text :is(h2,h3),.ap3-text p{margin:0}.ap3-text p{font-size:1.125rem;line-height:1.6;max-width:36em}
+.ap3-cam{position:relative;aspect-ratio:3/2;overflow:hidden;background:#05080f}
+.ap3-cam img,.ap3-cam svg{position:absolute;inset:0;width:100%;height:100%;display:block}.ap3-cam img{object-fit:cover}
+.ap3-cam .f{-webkit-mask:linear-gradient(100deg,#000 0 47%,transparent 53%) 100% 0/230% 100%;mask:linear-gradient(100deg,#000 0 47%,transparent 53%) 100% 0/230% 100%;transition:-webkit-mask-position 1.7s cubic-bezier(.5,.05,.3,1),mask-position 1.7s cubic-bezier(.5,.05,.3,1)}
+.ap3-cam:is([data-pas="1"],[data-pas="2"]) .f{-webkit-mask-position:0 0;mask-position:0 0}
+.ap3-cam .n,.ap3-cam .l{opacity:0;transition:opacity .7s}
+.ap3-cam .l{-webkit-mask-image:radial-gradient(circle at 44% 82%,#000 var(--ap3r),transparent calc(var(--ap3r) + 14%));mask-image:radial-gradient(circle at 44% 82%,#000 var(--ap3r),transparent calc(var(--ap3r) + 14%))}
+.ap3-cam[data-pas="2"] :is(.n,.l){opacity:1}.ap3-cam[data-pas="2"] .l{--ap3r:115%;transition:--ap3r 3.6s .8s ease-in-out,opacity .01s .75s}
+.ap3-cam svg{opacity:0;transition:opacity .3s}.ap3-cam[data-pas="0"] svg{opacity:1}
+.ap3-cam svg path{fill:none;stroke-linecap:round}.ap3-cam mask path{stroke:#fff;stroke-width:15}
+.ap3-cam .fir path{stroke:#f0a35a;stroke-width:3.6;opacity:.85;stroke-dasharray:100 200;stroke-dashoffset:0}
+.ap3-cam .puls path{stroke:#ffe2b8;stroke-width:5;stroke-dasharray:5 200;stroke-dashoffset:5;filter:drop-shadow(0 0 6px #ff9d3c)}
+.ap3-cam.porn .fir path{animation:ap3-fir 2.6s .55s cubic-bezier(.35,.1,.45,1) backwards}.ap3-cam.porn .fir .apoi{animation-duration:.6s;animation-delay:2.9s}
+.ap3-cam.porn .puls path{animation:ap3-puls 3.4s 3.3s cubic-bezier(.4,.1,.6,1) infinite}
+@keyframes ap3-fir{from{stroke-dashoffset:101}to{stroke-dashoffset:0}}@keyframes ap3-puls{85%,to{stroke-dashoffset:-101}}
+.ap3-pasi{display:flex}.ap3-pasi button{flex:1;min-height:56px;padding:0 6px;background:none;border:0;border-bottom:2px solid var(--linie-tare);color:var(--ceata);font:500 .9375rem/1.2 inherit;font-family:inherit;letter-spacing:.06em;cursor:pointer;transition:color .3s,border-color .3s}
+.ap3-pasi button:hover{color:#fff}.ap3-pasi button[aria-pressed="true"]{color:var(--cablu-viu);border-color:var(--cablu-viu)}
+.ap3 .ap3-nota{margin:14px 0 0;font-size:.9375rem;line-height:1.5;color:var(--ceata);max-width:none}
+.servicii .ap3{margin-top:36px}.servicii .ap3-text{grid-template-columns:minmax(0,1fr)}
+@media (max-width:960px){.ap3-text{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:961px){.ap3-sec :is(.ap3-cam,.ap3-pasi,.ap3-nota){width:min(100%,max(600px,calc((100vh - 190px)*1.5)));margin-inline:auto}.ap3-sec .ap3-nota{max-width:none}}
