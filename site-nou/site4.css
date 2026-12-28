@@ -1070,9 +1070,9 @@ html.js .crama-scena img+img{opacity:0}
 .sig3d .sus .maneta i:nth-child(1){box-shadow:0 0 30px rgba(255,170,60,.38)}
 .sig3d .led{position:absolute;left:50%;top:73.5%;width:36%;max-width:52px;height:5px;translate:-50% 0;border-radius:1px;background:#0d0d0f;transition:background .2s,box-shadow .2s}
 .sig3d .sus .led{background:#ffd27a;box-shadow:0 0 14px rgba(255,190,90,.85)}
-.sig3d .nume{position:absolute;left:1px;right:1px;bottom:0;height:21%;display:flex;align-items:center;justify-content:center;padding:0 5px;background:linear-gradient(#d3ccc7,#aaa39e);color:#17181b;font:600 clamp(.75rem,.86vw,.875rem)/1.12 var(--titlu);letter-spacing:0;text-transform:uppercase;text-wrap:balance;transition:background .25s}
-.sig3d .da .nume{background:linear-gradient(#f3ebe3,#cfc5bc)}
-.sig3d .rez .circuit{cursor:default}.sig3d .rez .nume{color:#4d4a48}.sig3d .rez .modul{background:linear-gradient(100deg,#30333a,#202328 34%,#181a1e)}
+.sig3d .nume{position:absolute;left:1px;right:1px;bottom:0;height:21%;display:flex;align-items:center;justify-content:center;padding:0 5px;background:linear-gradient(#d3ccc7,#aaa39e) #bbb4ae;color:#17181b;font:600 clamp(.75rem,.86vw,.875rem)/1.12 var(--titlu);letter-spacing:0;text-transform:uppercase;text-wrap:balance;transition:background .25s}
+.sig3d .da .nume{background:linear-gradient(#f3ebe3,#cfc5bc) #ddd4cb}
+.sig3d .rez .circuit{cursor:default}.sig3d .rez .nume{color:#3b3937}.sig3d .rez .modul{background:linear-gradient(100deg,#30333a,#202328 34%,#181a1e)}
 .sig3d button.circuit:hover .modul{background:linear-gradient(100deg,#4b5059,#31353c 34%,#22262c)}
 .sig3d button.circuit:focus-visible{outline:2px solid var(--cald2);outline-offset:3px}
 @media (max-width:1000px){.sig3d .circuite{grid-template-columns:repeat(5,minmax(0,1fr))}.sig3d .rez{grid-column:span 2}.sig3d .modul{height:210px}}
