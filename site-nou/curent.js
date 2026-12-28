@@ -299,16 +299,18 @@
       var g = document.createElementNS(NS, 'g'), l = [];
       ['baza', 'aura', 'plin', 'puls'].forEach(function (c) { var p = document.createElementNS(NS, 'path'); p.setAttribute('class', c); p.setAttribute('pathLength', '1'); g.appendChild(p); l.push(p); });
       svg.appendChild(g); cai.push({ g: g, l: l });
-      [b, module[k]].forEach(function (x) { x.addEventListener('click', function () { simte(8); alege(k); }); x.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') alege(k); }); });
-      b.addEventListener('focus', function () { alege(k); });
+      [b, module[k]].forEach(function (x) { x.addEventListener('click', function () { simte(8); apasa(k); }); });
     });
     var ales = -1;
     function semne(k) { var da = butoane[k].classList.contains('da'); cai[k].g.setAttribute('class', (da ? 'da' : '') + (k === ales ? ' ales' : '')); }
-    function aprinde(k) { butoane[k].classList.add('da'); module[k].classList.add('sus'); semne(k); }
+    function aprinde(k) { butoane[k].classList.add('da'); module[k].classList.add('sus'); butoane[k].setAttribute('aria-pressed', 'true'); alege(k); semne(k); }
+    function stinge(k) { butoane[k].classList.remove('da'); module[k].classList.remove('sus'); butoane[k].setAttribute('aria-pressed', 'false'); alege(-1); semne(k); }
+    /* apăsare = siguranța se ridică și traseul se aprinde; încă o apăsare = se stinge (28.12) */
+    var atins = false;
+    function apasa(k) { atins = true; if (butoane[k].classList.contains('da')) stinge(k); else aprinde(k); }
     function alege(k) {
       if (k === ales) return; var v = ales; ales = k; if (v >= 0) { butoane[v].classList.remove('ales'); module[v].classList.remove('ales'); semne(v); }
-      butoane[k].classList.add('ales'); module[k].classList.add('ales'); semne(k);
-      if (v >= 0) butoane[v].setAttribute('aria-pressed', 'false'); butoane[k].setAttribute('aria-pressed', 'true');
+      if (k >= 0) { butoane[k].classList.add('ales'); module[k].classList.add('ales'); semne(k); }
     }
     function trage() {
       var z = panou.getBoundingClientRect();
@@ -324,10 +326,9 @@
     /* pe telefon se văd consumatorii mari; restul la „Toate circuitele” */
     var tot = $('.toate-circuitele', panou);
     if (tot) tot.addEventListener('click', function () { var da = panou.classList.toggle('toate'); tot.setAttribute('aria-expanded', da ? 'true' : 'false'); tot.textContent = da ? 'Mai puține circuite' : 'Toate circuitele'; trage(); });
-    /* circuitele se aprind singure, pe rând, când ajungeți la tablou */
-    alege(0);
-    if (linistit.matches || !('IntersectionObserver' in window)) butoane.forEach(function (b, k) { aprinde(k); });
-    else new IntersectionObserver(function (es, o) { if (es[es.length - 1].intersectionRatio > .35) { o.disconnect(); butoane.forEach(function (b, k) { setTimeout(aprinde, 150 + k * 160, k); }); } }, { threshold: [.2, .36, .5] }).observe(panou);
+    /* când ajungeți la tablou se aprinde singur doar primul circuit, ca exemplu */
+    if (linistit.matches || !('IntersectionObserver' in window)) aprinde(0);
+    else new IntersectionObserver(function (es, o) { if (es[es.length - 1].intersectionRatio > .35) { o.disconnect(); setTimeout(function () { if (!atins) aprinde(0); }, 300); } }, { threshold: [.2, .36, .5] }).observe(panou);
     new ResizeObserver(trage).observe(panou);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(trage);
     laVedere(panou, function (da) { panou.classList.toggle('vede', da); });
