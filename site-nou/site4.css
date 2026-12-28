@@ -1040,19 +1040,14 @@ html.js .crama-scena img+img{opacity:0}
 /* 28.12 – tabloul interactiv: siguranțe negre cu mânere chihlimbarii (ca imaginea veche de la Defecte) */
 .servicii-tablou:has(.sig3d){grid-template-columns:minmax(0,1fr);gap:30px}.servicii-tablou:has(.sig3d)>div:first-child{max-width:640px}
 .servicii-tablou .panou.sig3d{display:block;padding:clamp(20px,3vw,44px) clamp(12px,3vw,48px) clamp(26px,3vw,44px);background:radial-gradient(80% 90% at 30% 20%,#15191f,#07090d 70%);border-color:var(--linie);perspective:1700px;perspective-origin:62% 30%;overflow:hidden}
-.sig3d :is(.circuite,li,.circuit,.modul,.locas,.maneta){transform-style:preserve-3d}
-.sig3d .circuite{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:26px 0;margin:0;padding:0;list-style:none;transform:translateX(1.5%) scale(.95) rotateY(12deg) rotateX(3deg)}
+.sig3d :is(.plan,.circuite,li,.circuit,.modul,.locas,.maneta){transform-style:preserve-3d}
 .sig3d li{margin:0;padding:0;border:0}
-.sig3d .circuit{display:block;position:relative;width:100%;min-height:0;padding:44px 0 0;background:none;border:0;color:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sig3d .circuit{display:block;position:relative;width:100%;min-height:0;padding:0;background:none;border:0;color:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sig3d .circuit::before{content:none}
-.sig3d .fir{position:absolute;left:30%;top:0;width:5px;height:46px;margin-left:-2px;border-radius:3px;background:linear-gradient(90deg,#0c1d3d,#24508f 45%,#0c1d3d)}
-.sig3d .fir::after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,#8a5a2c,#ffcf8f 45%,#8a5a2c);box-shadow:0 0 14px rgba(255,181,102,.75);opacity:0;transition:opacity .35s}
-.sig3d .da .fir::after{opacity:1}
 .sig3d .cleme{display:block;position:relative;height:clamp(34px,3.4vw,46px);background:linear-gradient(#3b3f46,#24272d 70%,#1a1c21);box-shadow:inset 0 0 0 1px #0a0b0e,inset 0 1px 0 1px rgba(255,255,255,.12)}
 .sig3d .cleme:not(.jos)::before{content:"";position:absolute;left:0;right:0;top:-9px;height:9px;background:linear-gradient(#a39a92,#5e5852 45%,#2e2b29)}
-.sig3d .cleme::after{content:"";position:absolute;inset:0;--s:clamp(9px,.95vw,12.5px);background:linear-gradient(45deg,#0000 44%,#0b0c0e 45% 55%,#0000 56%) 24% 50%/calc(var(--s)*1.5) calc(var(--s)*1.5) no-repeat,linear-gradient(-45deg,#0000 44%,#0b0c0e 45% 55%,#0000 56%) 24% 50%/calc(var(--s)*1.5) calc(var(--s)*1.5) no-repeat,linear-gradient(45deg,#0000 44%,#0b0c0e 45% 55%,#0000 56%) 76% 50%/calc(var(--s)*1.5) calc(var(--s)*1.5) no-repeat,linear-gradient(-45deg,#0000 44%,#0b0c0e 45% 55%,#0000 56%) 76% 50%/calc(var(--s)*1.5) calc(var(--s)*1.5) no-repeat,radial-gradient(circle closest-side,#d5d9dd,#a3aab1 45%,#50565d 76%,#08090b 80% 95%,#0000) 22% 50%/calc(var(--s)*2.5) calc(var(--s)*2.5) no-repeat,radial-gradient(circle closest-side,#d5d9dd,#a3aab1 45%,#50565d 76%,#08090b 80% 95%,#0000) 78% 50%/calc(var(--s)*2.5) calc(var(--s)*2.5) no-repeat;opacity:.85}
 .sig3d .jos{filter:brightness(.55)}
-.sig3d .modul{display:block;position:relative;height:clamp(196px,17.5vw,250px);padding:0;border-radius:3px 3px 2px 2px;background:linear-gradient(100deg,#40444c,#2a2d33 34%,#1d2025);box-shadow:inset 0 0 0 1px #0b0c0f,inset 1.5px 1.5px 0 1px rgba(255,255,255,.1);transform:translateZ(16px);transition:box-shadow .25s}
+.sig3d .modul{display:block;position:relative;height:clamp(170px,14.5vw,205px);padding:0;border-radius:3px 3px 2px 2px;background:linear-gradient(100deg,#40444c,#2a2d33 34%,#1d2025);box-shadow:inset 0 0 0 1px #0b0c0f,inset 1.5px 1.5px 0 1px rgba(255,255,255,.1);transform:translateZ(16px);transition:box-shadow .25s}
 .sig3d .modul.ales,.sig3d .ales .modul{box-shadow:inset 0 0 0 1px #0b0c0f,inset 1.5px 1.5px 0 1px rgba(255,214,160,.35)}
 .sig3d .simbol{position:absolute;left:9%;top:10px;width:clamp(19px,2vw,28px);height:auto;fill:none;stroke:#a99f95;stroke-width:1.6;stroke-linecap:round}
 .sig3d .modul b{position:absolute;right:10%;top:13px;font:600 clamp(.8rem,1.05vw,1rem)/1 var(--cod);color:#b9aea3}
@@ -1069,15 +1064,49 @@ html.js .crama-scena img+img{opacity:0}
 .sig3d .sus .maneta{transform:translateY(4%);--f:#f7b43e;--l:#b56a17;--t:#ffe08a;--j:#8f4d0e}
 .sig3d .sus .maneta i:nth-child(1){box-shadow:0 0 30px rgba(255,170,60,.38)}
 .sig3d .led{position:absolute;left:50%;top:73.5%;width:36%;max-width:52px;height:5px;translate:-50% 0;border-radius:1px;background:#0d0d0f;transition:background .2s,box-shadow .2s}
-.sig3d .sus .led{background:#ffd27a;box-shadow:0 0 14px rgba(255,190,90,.85)}
+.sig3d .da .sus .led{background:#ffd27a;box-shadow:0 0 14px rgba(255,190,90,.85)}
 .sig3d .nume{position:absolute;left:1px;right:1px;bottom:0;height:21%;display:flex;align-items:center;justify-content:center;padding:0 5px;background:linear-gradient(#d3ccc7,#aaa39e) #bbb4ae;color:#17181b;font:600 clamp(.75rem,.86vw,.875rem)/1.12 var(--titlu);letter-spacing:0;text-transform:uppercase;text-wrap:balance;transition:background .25s}
 .sig3d .da .nume{background:linear-gradient(#f3ebe3,#cfc5bc) #ddd4cb}
-.sig3d .rez .circuit{cursor:default}.sig3d .rez .nume{color:#3b3937}.sig3d .rez .modul{background:linear-gradient(100deg,#30333a,#202328 34%,#181a1e)}
 .sig3d button.circuit:hover .modul{background:linear-gradient(100deg,#4b5059,#31353c 34%,#22262c)}
 .sig3d button.circuit:focus-visible{outline:2px solid var(--cald2);outline-offset:3px}
-@media (max-width:1000px){.sig3d .circuite{grid-template-columns:repeat(5,minmax(0,1fr))}.sig3d .rez{grid-column:span 2}.sig3d .modul{height:210px}}
-@media (max-width:700px){.servicii-tablou .panou.sig3d{padding:16px 10px 20px;perspective:none}.sig3d li{perspective:900px;perspective-origin:50% -20%}.sig3d .circuite{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 0;transform:none}.sig3d .modul{height:194px;transform:none}.sig3d .circuit{padding-top:34px}.sig3d .fir{height:36px}.sig3d .maneta{--d:18px}.sig3d .nume{font-size:.75rem;height:23%;padding:0 3px}.sig3d .toate-circuitele{margin:20px auto 0}}
-@media (prefers-reduced-motion:reduce){.sig3d *{transition:none!important}}
 .sig3d .nume{-webkit-text-stroke:.35px currentColor}.sig3d .modul b{display:block}
 html:not(.js) .sig3d .led{display:none}
 .ce-corp p:not(:first-child) strong{color:var(--cald2);font-weight:500}
+/* schema: fire, consumatori, curent */
+.sig3d .plan{position:relative;padding:0 34px 0 0;transform:translateX(1%) scale(.96) rotateY(9deg) rotateX(3deg)}
+.sig3d .circuite{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none}
+.sig3d li{grid-column:span 5;position:relative}.sig3d li:nth-child(-n+5){grid-column:span 8;padding-top:78px;margin-bottom:92px}
+.sig3d li:nth-child(n+6){padding-bottom:62px}
+.sig3d .fire{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible;pointer-events:none}
+.sig3d .fire path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sig3d .contur{stroke:#07090d;stroke-width:7}.sig3d .faza{stroke:#7d4a26;stroke-width:3.4}.sig3d .nul{stroke:#23559f;stroke-width:3.4}
+.sig3d .pam{stroke:#5f9a3c;stroke-width:3.4;stroke-dasharray:9 0}.sig3d .pam.semn{stroke-width:2.4}
+.sig3d .aura,.sig3d .merge{opacity:0;transition:opacity .3s}.sig3d .curge :is(.aura,.merge){opacity:1}
+.sig3d .al{stroke:#e08a3c;stroke-width:3.4}.sig3d .an{stroke:#3f86ea;stroke-width:3.4}
+.sig3d .merge{stroke-width:5;stroke-dasharray:.1 21.9}.sig3d .ml{stroke:#ffe3b0}.sig3d .mn{stroke:#d3e8ff}
+.sig3d .fulger{stroke:#fff3c4;stroke-width:6;stroke-dasharray:.12 2;stroke-dashoffset:.13;opacity:0}
+@media (prefers-reduced-motion:no-preference){.sig3d.vede .ml{animation:faza .62s linear infinite}.sig3d.vede .mn{animation:nul .62s linear infinite}.sig3d.soc .fulger{animation:fulger .75s .05s ease-in 2 both}}
+@keyframes faza{to{stroke-dashoffset:-22}}@keyframes nul{to{stroke-dashoffset:22}}@keyframes fulger{0%{stroke-dashoffset:.13;opacity:1}90%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+.sig3d .cleme>i{position:absolute;top:50%;left:27%;width:clamp(17px,1.9vw,25px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:linear-gradient(45deg,#0000 45%,#0b0c0e 46% 54%,#0000 55%),linear-gradient(-45deg,#0000 45%,#0b0c0e 46% 54%,#0000 55%),radial-gradient(circle,#d5d9dd,#a3aab1 45%,#50565d 76%,#08090b 82%)}
+.sig3d .cleme>i:last-child{left:73%}
+.sig3d .consum{position:absolute;left:50%;width:32px;height:32px;margin-left:-16px;fill:none;stroke:#8b96a4;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s,filter .3s}
+.sig3d li:nth-child(-n+5) .consum{top:0}.sig3d li:nth-child(n+6) .consum{bottom:0}
+.sig3d .viu .consum{stroke:#ffc77d;filter:drop-shadow(0 0 7px rgba(255,170,70,.8))}
+.sig3d .fereastra{position:absolute;top:36%;left:27%;width:18%;height:22%;background:linear-gradient(#3fa35a,#1f6b38);box-shadow:0 0 0 3px #0c0d0f}.sig3d .fereastra+.fereastra{left:55%}
+.sig3d .proba{position:absolute;right:14%;top:42%;width:26px;height:20px;display:grid;place-items:center;border-radius:3px;background:linear-gradient(#e9e4de,#b7b0a9);color:#17181b;font:600 .75rem/1 var(--cod);font-style:normal;box-shadow:0 1px 3px #000}
+.sig3d li:nth-child(-n+5) .locas{width:22%}.sig3d li:nth-child(-n+5) .led{width:24%}.sig3d li:nth-child(-n+5) .io{left:24%}
+.sig3d .modul b{font-size:clamp(.72rem,.92vw,.86rem)}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 14px;color:var(--text);font-size:.9375rem}.legenda span::before{content:"";display:inline-block;width:26px;height:4px;margin-right:9px;border-radius:2px;vertical-align:middle;background:#e08a3c}.legenda .l-nul::before{background:#3f86ea}.legenda .l-pam::before{background:linear-gradient(90deg,#5f9a3c 50%,#e3c93c 50%) 0/9px}
+.stare{min-height:3em;margin:14px 0 0;color:#e9dfd4;font-size:1.0625rem;line-height:1.5}
+@media (max-width:900px){.sig3d .plan{padding:0 20px 0 0;transform:none}.sig3d .circuite{grid-template-columns:repeat(12,minmax(0,1fr))}
+.sig3d li:nth-child(-n+2){grid-column:span 6;padding-top:44px;margin-bottom:46px}.sig3d li:is(:nth-child(3),:nth-child(4),:nth-child(5)){grid-column:span 4;padding:0 0 50px;margin-bottom:38px}
+.sig3d li:is(:nth-child(3),:nth-child(4)) .consum{top:auto;bottom:0}.sig3d li:nth-child(n+6){grid-column:span 3;padding-bottom:50px}.sig3d li:nth-child(n+10){margin-top:38px}
+.sig3d .modul{height:150px;transform:none}.sig3d li:nth-child(-n+2) .modul{height:132px}.sig3d li:nth-child(n+6) .locas{width:38%}.sig3d li:is(:nth-child(3),:nth-child(4),:nth-child(5)) :is(.locas,.led){width:30%}.sig3d .io{left:12%!important}.sig3d li:nth-child(-n+2) .io{left:26%!important}
+.sig3d .cleme{height:25px}.sig3d .cleme>i{width:15px}.sig3d .maneta{--d:14px}.sig3d li{perspective:900px;perspective-origin:50% -10%}.sig3d .consum{width:32px;height:32px}.sig3d .simbol{width:17px;left:7%}.sig3d .modul b{right:7%;font-size:.72rem}.sig3d .nume{height:27%;font-size:.72rem;padding:0 2px;line-height:1.08}.sig3d .proba{right:6%;top:44%;width:19px;height:17px}}
+@media (max-width:900px){.servicii-tablou .panou.sig3d{padding:16px 4px 18px 12px;perspective:none}.stare{padding-right:8px}}
+@media (max-width:520px){.sig3d li:nth-child(n+6) .simbol{display:none}.sig3d li:nth-child(n+6) .modul b{right:auto;left:0;width:100%;text-align:center}}
+@media (min-width:521px) and (max-width:900px){.sig3d .nume{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){.sig3d *{transition:none!important}}
+.panou.sig3d:not(.toate) .circuite li:nth-child(n){display:block}.sig3d .modul b{white-space:nowrap}
+@media (min-width:901px){.sig3d .stare{margin-top:30px}}
+@media (max-width:520px){.sig3d .d-dorm .modul b{font-size:.66rem;letter-spacing:-.02em}.sig3d .d-dorm .simbol{display:none}}

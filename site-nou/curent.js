@@ -290,22 +290,72 @@
     return { durate: function (d) { DU = d; }, gata: function () { pozaGata = true; }, scena: function (i, miscat) { if (miscat && acumP) { deLa = acumP; copDe = cop; camT = 0; reluat = 1; } else { deLa = null; camT = 9; copDe = i ? 0 : 1; } retrage = miscat && sc === 0 && i === 1; sc = i; scT = 0; amestec = -1; cam = i && !retrage ? 1 : 0; aseaza(); if (linistit.matches) { frontal = 6000; putere = 1; } porneste(); }, opreste: function (da) { oprit = da; if (!da) porneste(); }, curent: function (da, instant) { tinta = da ? 1 : 0; if (da) { frontal = instant ? 6000 : -80; putere = 1; } porneste(); } };
   }
 
-  /* ---------- 2. Tabloul interactiv ---------- */
+  /* ---------- 2. Tabloul interactiv: faza pleacă, nulul se întoarce (28.12) ---------- */
   var panou = $('.panou');
   if (panou) (function () {
-    var butoane = toate('button.circuit', panou), atins = false, ales = -1;
-    function pune(k, da) {
-      butoane[k].classList.toggle('da', da); $('.modul', butoane[k]).classList.toggle('sus', da); butoane[k].setAttribute('aria-pressed', da ? 'true' : 'false');
-      if (ales >= 0) butoane[ales].classList.remove('ales'); ales = da ? k : -1; if (da) butoane[k].classList.add('ales');
+    var plan = $('.plan', panou), svg = $('.fire', panou), stare = $('.stare', panou), NS = 'http://www.w3.org/2000/svg';
+    var B = {}, pe = {}, fire = {}, atins = false, ales = null;
+    toate('.circuit', panou).forEach(function (b) { B[b.dataset.id] = b; pe[b.dataset.id] = false; });
+    var OPT = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'], CONSUM = ['baie', 'dorm'].concat(OPT);
+    function curge(id) { return pe.general && pe[id] && (OPT.indexOf(id) < 0 || pe.rccb); }
+    function arata() {
+      for (var id in B) { if (id === 'spd') continue; var b = B[id], v = id === 'general' ? pe.general : id === 'rccb' ? pe.general && pe.rccb : curge(id);
+        b.classList.toggle('da', v); $('.modul', b).classList.toggle('sus', pe[id]); b.classList.toggle('ales', id === ales && pe[id]); b.setAttribute('aria-pressed', pe[id] ? 'true' : 'false');
+        if (fire[id]) fire[id].setAttribute('class', v ? 'curge' : ''); b.parentNode.classList.toggle('viu', v); }
     }
-    /* apăsare = maneta se ridică și circuitul pornește; încă o apăsare = se oprește (28.12) */
-    butoane.forEach(function (b, k) { b.addEventListener('click', function () { simte(8); atins = true; pune(k, !b.classList.contains('da')); }); });
-    /* pe telefon se văd consumatorii mari; restul la „Toate circuitele” */
-    var tot = $('.toate-circuitele', panou);
-    if (tot) tot.addEventListener('click', function () { var da = panou.classList.toggle('toate'); tot.setAttribute('aria-expanded', da ? 'true' : 'false'); tot.textContent = da ? 'Mai puține circuite' : 'Toate circuitele'; });
-    /* când ajungeți la tablou pornește singur doar primul circuit, ca exemplu */
-    if (linistit.matches || !('IntersectionObserver' in window)) pune(0, true);
-    else new IntersectionObserver(function (es, o) { if (es[es.length - 1].intersectionRatio > .35) { o.disconnect(); setTimeout(function () { if (!atins) pune(0, true); }, 300); } }, { threshold: [.2, .36, .5] }).observe(panou);
+    function spune(id) {
+      var n = $('.nume', B[id]).textContent;
+      if (id === 'general') return pe.general ? 'Generalul e pornit: tabloul are curent.' : 'Generalul e oprit: toată casa rămâne fără curent.';
+      if (id === 'rccb') return pe.rccb ? (pe.general ? 'Diferențialul e pornit: cele 8 circuite ale lui pot fi folosite.' : 'Diferențialul e pornit, dar generalul e oprit.') : 'Diferențialul e oprit: cad doar cele 8 circuite ale lui. Baia și dormitoarele au protecția lor.';
+      if (!pe[id]) return n + ': circuit oprit. Restul casei nu e afectat.';
+      if (!pe.general) return n + ': siguranța e ridicată, dar generalul e oprit.';
+      if (!curge(id)) return n + ': siguranța e ridicată, dar diferențialul e oprit.';
+      return n + ': curentul vine pe fază și se întoarce pe nul.';
+    }
+    var tSoc = 0;
+    toate('.circuit', panou).forEach(function (b) { b.addEventListener('click', function () {
+      var id = b.dataset.id; simte(8); atins = true;
+      if (id === 'spd') { clearTimeout(tSoc); panou.classList.remove('soc'); void panou.offsetWidth; panou.classList.add('soc'); tSoc = setTimeout(function () { panou.classList.remove('soc'); }, 1500); stare.textContent = pe.general ? 'Descărcătorul trimite vârful de tensiune în pământ, ca să apere aparatele din casă.' : 'Generalul e oprit: descărcătorul nu e legat la rețea.'; if (!pe.general) panou.classList.remove('soc'); return; }
+      pe[id] = !pe[id]; ales = id; arata(); stare.textContent = spune(id);
+    }); });
+    /* traseele: calculate din poziția reală a siguranțelor, separat pentru ecran lat și telefon */
+    function cale(q) { var d = 'M' + q[0][0] + ' ' + q[0][1]; for (var k = 1; k < q.length; k++) { var a = q[k - 1], b = q[k], c = q[k + 1]; if (!c) { d += 'L' + b[0] + ' ' + b[1]; break; }
+      var l1 = Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]), l2 = Math.abs(c[0] - b[0]) + Math.abs(c[1] - b[1]), r = Math.min(7, l1 / 2, l2 / 2); if (!r) continue;
+      d += 'L' + (b[0] - Math.sign(b[0] - a[0]) * r) + ' ' + (b[1] - Math.sign(b[1] - a[1]) * r) + 'Q' + b[0] + ' ' + b[1] + ' ' + (b[0] + Math.sign(c[0] - b[0]) * r) + ' ' + (b[1] + Math.sign(c[1] - b[1]) * r); } return d; }
+    function loc(e) { var x = 0, y = 0, o = e; while (o && o !== plan) { x += o.offsetLeft; y += o.offsetTop; o = o.offsetParent; } return { x: x, y: y, w: e.offsetWidth, h: e.offsetHeight }; }
+    function trage() {
+      var W = plan.offsetWidth, H = plan.offsetHeight, m = {}, id; if (!W) return;
+      for (id in B) { var l = loc(B[id]); m[id] = { L: Math.round(l.x + l.w * .27) + .5, N: Math.round(l.x + l.w * .73) + .5, s: l.y, j: l.y + l.h, c: l.x + l.w / 2 }; var ic = $('.consum', B[id].parentNode); if (ic) { l = { x: 0, y: 0 }; var li = loc(B[id].parentNode); l.y = m[id].s > li.y + 20 ? li.y + 16 : m[id].j + (li.y + li.h - m[id].j) - 16; m[id].i = l.y; } }
+      var g = m.general, ingust = m.rccb.s > g.s + 40, trep = ingust ? 9 : 12, y1L = g.j + trep, y1N = g.j + trep * 2, S = {};
+      function P(id, sus) { var d = m[id]; /* intrarea: prin bara generalului */ return { L: [[g.L, 0], [g.L, y1L], [d.L, y1L], [d.L, sus ? d.j : d.s]], N: [[g.N, 0], [g.N, y1N], [d.N, y1N], [d.N, sus ? d.j : d.s]] }; }
+      function capat(q, d) { var r = 21; q.L.pop(); q.N.pop(); q.L.push([d.L, d.i], [Math.max(d.L + 2, d.c - r), d.i]); q.N.push([d.N, d.i], [Math.min(d.N - 2, d.c + r), d.i]); return q; }
+      S.baie = capat(P('baie', !ingust), m.baie); S.dorm = capat(P('dorm', !ingust), m.dorm);
+      var R = P('rccb', !ingust), d = m.rccb; R.L.pop(); R.N.pop();
+      OPT.forEach(function (id, k) {
+        var o = m[id], q = { L: R.L.slice(), N: R.N.slice() };
+        if (!ingust) { q.L.push([d.L, d.s - 26], [W - 6, d.s - 26], [W - 6, o.s - 12], [o.L, o.s - 12]); q.N.push([d.N, d.s - 14], [W - 18, d.s - 14], [W - 18, o.s - 24], [o.N, o.s - 24]); }
+        else if (k < 4) { q.L.push([d.L, o.s - 9], [o.L, o.s - 9]); q.N.push([d.N, o.s - 18], [o.N, o.s - 18]); }
+        else { var z = m.c1; q.L.push([d.L, z.s - 9], [W - 10, z.s - 9], [W - 10, o.s - 18], [o.L, o.s - 18]); q.N.push([d.N, z.s - 18], [W - 3, z.s - 18], [W - 3, o.s - 9], [o.N, o.s - 9]); }
+        q.L.push([0, 0]); q.N.push([0, 0]); S[id] = capat(q, o);
+      });
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); while (svg.firstChild) svg.removeChild(svg.firstChild); fire = {};
+      function el(par, c, q) { var e = document.createElementNS(NS, 'path'); e.setAttribute('class', c); e.setAttribute('d', typeof q === 'string' ? q : cale(q)); par.appendChild(e); return e; }
+      var sp = P('spd', true), jos = document.createElementNS(NS, 'g'); svg.appendChild(jos);
+      /* întâi toate firele (nulul, apoi faza), apoi curentul deasupra */
+      el(jos, 'pam', [[m.spd.c, m.spd.s + 6], [m.spd.c, m.spd.s - 26]]); el(jos, 'pam semn', 'M' + (m.spd.c - 12) + ' ' + (m.spd.s - 27) + 'h24M' + (m.spd.c - 8) + ' ' + (m.spd.s - 32) + 'h16M' + (m.spd.c - 4) + ' ' + (m.spd.s - 37) + 'h8');
+      el(jos, 'contur', sp.N); el(jos, 'nul', sp.N); CONSUM.forEach(function (id) { el(jos, 'contur', S[id].N); el(jos, 'nul', S[id].N); });
+      el(jos, 'contur', sp.L); el(jos, 'faza', sp.L); CONSUM.forEach(function (id) { el(jos, 'contur', S[id].L); }); CONSUM.forEach(function (id) { el(jos, 'faza', S[id].L); });
+      CONSUM.forEach(function (id) { var G = document.createElementNS(NS, 'g'); svg.appendChild(G); el(G, 'aura al', S[id].L); el(G, 'aura an', S[id].N); el(G, 'merge ml', S[id].L); el(G, 'merge mn', S[id].N); fire[id] = G; });
+      sp.L.pop(); sp.L.push([m.spd.L, m.spd.s + 40], [m.spd.c, m.spd.s + 40], [m.spd.c, m.spd.s - 27]); el(svg, 'fulger', sp.L).setAttribute('pathLength', '1');
+      arata();
+    }
+    trage(); new ResizeObserver(trage).observe(plan); if (document.fonts && document.fonts.ready) document.fonts.ready.then(trage);
+    /* la sosire: generalul, diferențialul, apoi câteva circuite, unul după altul */
+    function porneste() { var L = ['general', 'rccb', 'baie', 'c1', 'c4', 'c7']; if (linistit.matches) { L.forEach(function (k) { pe[k] = true; }); arata(); return; }
+      L.forEach(function (k, n) { setTimeout(function () { if (atins) return; pe[k] = true; arata(); }, 250 + n * 260); }); }
+    if (linistit.matches || !('IntersectionObserver' in window)) porneste();
+    else new IntersectionObserver(function (es, o) { if (es[es.length - 1].isIntersecting) { o.disconnect(); if (!atins) porneste(); } }, { rootMargin: '-35% 0px -35% 0px' }).observe(panou);
+    laVedere(panou, function (da) { panou.classList.toggle('vede', da); });
   })();
 
   /* ---------- 3. Cererea de ofertă ---------- */
