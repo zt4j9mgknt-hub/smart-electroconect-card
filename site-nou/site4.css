@@ -1110,3 +1110,8 @@ html:not(.js) .sig3d .led{display:none}
 .panou.sig3d:not(.toate) .circuite li:nth-child(n){display:block}.sig3d .modul b{white-space:nowrap}
 @media (min-width:901px){.sig3d .stare{margin-top:30px}}
 @media (max-width:520px){.sig3d .d-dorm .modul b{font-size:.66rem;letter-spacing:-.02em}.sig3d .d-dorm .simbol{display:none}}
+.sig3d .modul b{text-align:right}.sig3d .modul b em{display:block;margin-top:5px;font-style:normal;font-size:1.12em;font-weight:600;color:#ffca85}
+@media (max-width:900px){.sig3d .modul b{top:8px}.sig3d .modul b em{margin-top:3px}.sig3d li:nth-child(n+3) :is(.locas,.io){top:32%}.sig3d li:nth-child(n+3) .locas{height:36%}.sig3d li:nth-child(n+3) .io{height:27%;top:36%}.sig3d li:nth-child(n+3) .led{top:69.500%}}
+.sig3d .modul b,.sig3d .modul b em{text-transform:none}
+@media (min-width:901px){.sig3d .locas{top:32%;height:39%}.sig3d .io{top:37%;height:28%}}
+@media (max-width:520px){.sig3d li:nth-child(n+3) .simbol{display:none}}
