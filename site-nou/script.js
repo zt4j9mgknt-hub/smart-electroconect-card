@@ -3,15 +3,15 @@
   var $ = function (s) { return document.querySelector(s); };
   var toate = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* Apartamentul 3D: rulează o dată când ajunge la vedere, apoi rămâne la Lumina; un clic oprește rularea și reia etapa aleasă */
+  /* Apartamentul 3D: rulează o dată când ajunge la vedere, apoi rămâne la Instalația gata; un clic oprește rularea și reia etapa aleasă */
   toate('.ap3').forEach(function (ap) {
-    var c = ap.querySelector('.ap3-cam'), b = toate('button', ap), t, D = [6200, 4200], lin = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var c = ap.querySelector('.ap3-cam'), b = toate('button', ap), t, D = 6200, lin = matchMedia('(prefers-reduced-motion:reduce)').matches;
     function pas(n, singur) {
       clearTimeout(t);
       c.classList.remove('porn'); void c.offsetWidth; if (n === 0) c.classList.add('porn');
       c.setAttribute('data-pas', n);
       b.forEach(function (x, i) { x.setAttribute('aria-pressed', String(i === n)); });
-      if (singur && n < 2) t = setTimeout(function () { pas(n + 1, true); }, D[n]);
+      if (singur && n === 0) t = setTimeout(function () { pas(1, true); }, D);
     }
     b.forEach(function (x, i) { x.addEventListener('click', function () { if (vaz) vaz.disconnect(); pas(i); }); });
     var vaz = !lin && 'IntersectionObserver' in window && new IntersectionObserver(function (e) {

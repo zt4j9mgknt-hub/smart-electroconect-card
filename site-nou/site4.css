@@ -1124,10 +1124,10 @@ html:not(.js) .sig3d .led{display:none}
 .ap3-cam{position:relative;aspect-ratio:3/2;overflow:hidden;background:#05080f}
 .ap3-cam img,.ap3-cam svg{position:absolute;inset:0;width:100%;height:100%;display:block}.ap3-cam img{object-fit:cover}
 .ap3-cam .f{-webkit-mask:linear-gradient(100deg,#000 0 47%,transparent 53%) 100% 0/230% 100%;mask:linear-gradient(100deg,#000 0 47%,transparent 53%) 100% 0/230% 100%;transition:-webkit-mask-position 1.7s cubic-bezier(.5,.05,.3,1),mask-position 1.7s cubic-bezier(.5,.05,.3,1)}
-.ap3-cam:is([data-pas="1"],[data-pas="2"]) .f{-webkit-mask-position:0 0;mask-position:0 0}
-.ap3-cam .n,.ap3-cam .l{opacity:0;transition:opacity .7s}
+.ap3-cam[data-pas="1"] .f{-webkit-mask-position:0 0;mask-position:0 0}
+.ap3-cam .l{opacity:0;transition:opacity .4s}
 .ap3-cam .l{-webkit-mask-image:radial-gradient(circle at 44% 82%,#000 var(--ap3r),transparent calc(var(--ap3r) + 14%));mask-image:radial-gradient(circle at 44% 82%,#000 var(--ap3r),transparent calc(var(--ap3r) + 14%))}
-.ap3-cam[data-pas="2"] :is(.n,.l){opacity:1}.ap3-cam[data-pas="2"] .l{--ap3r:115%;transition:--ap3r 3.6s .8s ease-in-out,opacity .01s .75s}
+.ap3-cam[data-pas="1"] .l{opacity:1;--ap3r:115%;transition:--ap3r 3.6s 1.7s ease-in-out,opacity .01s 1.65s}
 .ap3-cam svg{opacity:0;transition:opacity .3s}.ap3-cam[data-pas="0"] svg{opacity:1}
 .ap3-cam svg path{fill:none;stroke-linecap:round}.ap3-cam mask path{stroke:#fff;stroke-width:15}
 .ap3-cam .fir path{stroke:#f0a35a;stroke-width:3.6;opacity:.85;stroke-dasharray:100 200;stroke-dashoffset:0}
