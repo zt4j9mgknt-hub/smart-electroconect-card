@@ -310,7 +310,7 @@
       if (!pe[id]) return n + ': circuit oprit. Restul casei nu e afectat.';
       if (!pe.general) return n + ': siguranța e ridicată, dar generalul e oprit.';
       if (!curge(id)) return n + ': siguranța e ridicată, dar diferențialul e oprit.';
-      return n + ': curentul vine pe fază și se întoarce pe nul.';
+      return '';
     }
     var tSoc = 0;
     toate('.circuit', panou).forEach(function (b) { b.addEventListener('click', function () {
