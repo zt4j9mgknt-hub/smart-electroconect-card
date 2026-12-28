@@ -293,7 +293,7 @@
   /* ---------- 2. Tabloul interactiv: faza pleacă, nulul se întoarce (28.12) ---------- */
   var panou = $('.panou');
   if (panou) (function () {
-    var plan = $('.plan', panou), svg = $('.fire', panou), stare = $('.stare', panou), NS = 'http://www.w3.org/2000/svg';
+    var plan = $('.plan', panou), svg = $('.fire', panou), NS = 'http://www.w3.org/2000/svg';
     var B = {}, pe = {}, fire = {}, atins = false, ales = null;
     toate('.circuit', panou).forEach(function (b) { B[b.dataset.id] = b; pe[b.dataset.id] = false; });
     var OPT = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'], CONSUM = ['baie', 'dorm'].concat(OPT);
@@ -303,20 +303,11 @@
         b.classList.toggle('da', v); $('.modul', b).classList.toggle('sus', pe[id]); b.classList.toggle('ales', id === ales && pe[id]); b.setAttribute('aria-pressed', pe[id] ? 'true' : 'false');
         if (fire[id]) fire[id].setAttribute('class', v ? 'curge' : ''); b.parentNode.classList.toggle('viu', v); }
     }
-    function spune(id) {
-      var n = $('.nume', B[id]).textContent;
-      if (id === 'general') return pe.general ? 'Generalul e pornit: tabloul are curent.' : 'Generalul e oprit: toată casa rămâne fără curent.';
-      if (id === 'rccb') return pe.rccb ? (pe.general ? 'Diferențialul e pornit: cele 8 circuite ale lui pot fi folosite.' : 'Diferențialul e pornit, dar generalul e oprit.') : 'Diferențialul e oprit: cad doar cele 8 circuite ale lui. Baia și dormitoarele au protecția lor.';
-      if (!pe[id]) return n + ': circuit oprit. Restul casei nu e afectat.';
-      if (!pe.general) return n + ': siguranța e ridicată, dar generalul e oprit.';
-      if (!curge(id)) return n + ': siguranța e ridicată, dar diferențialul e oprit.';
-      return '';
-    }
     var tSoc = 0;
     toate('.circuit', panou).forEach(function (b) { b.addEventListener('click', function () {
       var id = b.dataset.id; simte(8); atins = true;
-      if (id === 'spd') { clearTimeout(tSoc); panou.classList.remove('soc'); void panou.offsetWidth; panou.classList.add('soc'); tSoc = setTimeout(function () { panou.classList.remove('soc'); }, 1500); stare.textContent = pe.general ? 'Descărcătorul trimite vârful de tensiune în pământ, ca să apere aparatele din casă.' : 'Generalul e oprit: descărcătorul nu e legat la rețea.'; if (!pe.general) panou.classList.remove('soc'); return; }
-      pe[id] = !pe[id]; ales = id; arata(); stare.textContent = spune(id);
+      if (id === 'spd') { clearTimeout(tSoc); panou.classList.remove('soc'); void panou.offsetWidth; panou.classList.add('soc'); tSoc = setTimeout(function () { panou.classList.remove('soc'); }, 1500); if (!pe.general) panou.classList.remove('soc'); return; }
+      pe[id] = !pe[id]; ales = id; arata();
     }); });
     /* traseele: calculate din poziția reală a siguranțelor, separat pentru ecran lat și telefon */
     function cale(q) { var d = 'M' + q[0][0] + ' ' + q[0][1]; for (var k = 1; k < q.length; k++) { var a = q[k - 1], b = q[k], c = q[k + 1]; if (!c) { d += 'L' + b[0] + ' ' + b[1]; break; }
