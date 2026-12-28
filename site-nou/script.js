@@ -5,13 +5,14 @@
 
   /* Apartamentul 3D: pornește o dată când ajunge la vedere. Traseele: o încăpere aleasă își arată doar circuitele ei. Instalația gata: fiecare încăpere se aprinde și se stinge */
   toate('.ap3').forEach(function (ap) {
-    var c = ap.querySelector('.ap3-cam'), b = toate('.ap3-pasi button', ap), inc = toate('.ap3-inc', ap), info = ap.querySelector('.ap3-info'), liste = toate('.ap3-circ', ap), eti = ap.querySelector('.ap3-eti'), t, tc, ales = -1, stinse = {}, lin = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var c = ap.querySelector('.ap3-cam'), b = toate('.ap3-pasi button', ap), inc = toate('.ap3-inc', ap), info = ap.querySelector('.ap3-info'), liste = toate('.ap3-circ', ap), eti = ap.querySelector('.ap3-eti'), masca = ap.querySelector('mask[id="ap3-m"] path'), totM = masca.getAttribute('d'), t, tc, ales = -1, stinse = {}, lin = matchMedia('(prefers-reduced-motion:reduce)').matches;
     /* un singur circuit odată: doar tubul lui, din tablou până la capăt, cu numele lângă */
     function circuit(k, singur) {
       clearTimeout(tc);
       var l = toate('button', liste[ales]), x = l[k];
       c.classList.remove('porn'); void c.offsetWidth; c.classList.add('porn');
       toate('.puls path,.capat circle', c).forEach(function (p) { p.classList.toggle('da', p.getAttribute('data-c') === x.getAttribute('data-c')); });
+      masca.setAttribute('d', toate('.puls path.da', c).map(function (p) { return p.getAttribute('data-m'); }).join(''));
       l.forEach(function (y) { y.setAttribute('aria-pressed', String(y === x)); });
       eti.textContent = x.textContent; eti.hidden = false;
       eti.style.left = Math.min(84, Math.max(16, +x.getAttribute('data-x'))) + '%'; eti.style.top = x.getAttribute('data-y') + '%';
@@ -19,12 +20,14 @@
       if (singur && l.length > 1) tc = setTimeout(function () { circuit((k + 1) % l.length, true); }, 3200);
     }
     function arata() {
-      clearTimeout(tc); eti.hidden = true;
+      clearTimeout(tc); eti.hidden = true; masca.setAttribute('d', totM);
       var tr = c.getAttribute('data-pas') === '0', nr = Object.keys(stinse).length;
       c.classList.toggle('alese', tr && ales > -1);
       c.classList.toggle('cu-stinse', !tr && nr > 0);
       liste.forEach(function (x, i) { x.hidden = !(tr && i === ales); });
-      if (tr && ales > -1) circuit(0, true);
+      if (tr && ales === 2) toate('.puls path,.capat circle', c).forEach(function (p) { p.classList.add('da'); }); /* holul: din tablou pleacă toate */
+      else if (tr && ales > -1) circuit(0, true);
+      if (tr && ales === 2) toate('button', liste[2]).forEach(function (y) { y.setAttribute('aria-pressed', 'false'); });
       toate('.aprins image', c).forEach(function (x) { x.classList.toggle('nu', !!stinse[x.getAttribute('data-i')]); });
       inc.forEach(function (x, i) { x.setAttribute('aria-pressed', String(tr ? i === ales : !stinse[i])); });
       info.textContent = tr ? (ales > -1 ? inc[ales].getAttribute('data-info') : 'Apăsați pe o încăpere ca să vedeți ce circuite ajung acolo.') : 'Apăsați pe o încăpere ca să stingeți sau să aprindeți lumina.';
