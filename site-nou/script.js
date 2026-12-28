@@ -93,7 +93,7 @@
   var f = $('#formular');
   if (!f || f.tagName !== 'FORM') return;
   /* Venit de pe pagina unui serviciu: serviciul apare deja în mesaj */
-  var SERV = ['Instalația completă', 'Tablouri electrice', 'Casă inteligentă', 'Curenți slabi', 'Mentenanță blocuri', 'Încărcare mașină electrică', 'Sisteme de degivrare', 'Soluții de iluminat', 'Defecte și reparații'];
+  var SERV = ['Instalație electrică completă', 'Tablouri electrice', 'Casă inteligentă', 'Curenți slabi', 'Mentenanță blocuri', 'Încărcare mașină electrică', 'Sisteme de degivrare', 'Soluții de iluminat', 'Defecte și reparații'];
   var ales = null; try { ales = new URLSearchParams(location.search).get('serviciu'); } catch (e) {}
   if (SERV.indexOf(ales) < 0) ales = null;
   if (ales) { var pa = document.createElement('p'); pa.className = 'ales'; pa.innerHTML = 'Serviciul: <b></b>'; pa.lastChild.textContent = ales; f.insertBefore(pa, f.querySelector('fieldset')); }
