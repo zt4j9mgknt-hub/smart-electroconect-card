@@ -13,7 +13,7 @@
       toate('.puls path,.capat circle', c).forEach(function (x) { x.classList.toggle('da', +x.getAttribute('data-i') === ales); });
       toate('.aprins image', c).forEach(function (x) { x.classList.toggle('nu', !!stinse[x.getAttribute('data-i')]); });
       inc.forEach(function (x, i) { x.setAttribute('aria-pressed', String(tr ? i === ales : !stinse[i])); });
-      info.textContent = tr ? (ales > -1 ? 'În ' + inc[ales].textContent.toLowerCase() + ' ' + inc[ales].getAttribute('data-info') : 'Apăsați pe o încăpere ca să vedeți ce circuite ajung acolo.') : 'Apăsați pe o încăpere ca să stingeți sau să aprindeți lumina.';
+      info.textContent = tr ? (ales > -1 ? inc[ales].getAttribute('data-info') : 'Apăsați pe o încăpere ca să vedeți ce circuite ajung acolo.') : 'Apăsați pe o încăpere ca să stingeți sau să aprindeți lumina.';
     }
     function pas(n, singur) {
       clearTimeout(t);
