@@ -1097,16 +1097,18 @@ html:not(.js) .sig3d .led{display:none}
 .sig3d li:nth-child(-n+5) .locas{width:22%}.sig3d li:nth-child(-n+5) .led{width:24%}.sig3d li:nth-child(-n+5) .io{left:24%}
 .sig3d .modul b{font-size:clamp(.72rem,.92vw,.86rem)}
 .legenda{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 14px;color:var(--text);font-size:.9375rem}.legenda span::before{content:"";display:inline-block;width:26px;height:4px;margin-right:9px;border-radius:2px;vertical-align:middle;background:#e08a3c}.legenda .l-nul::before{background:#3f86ea}.legenda .l-pam::before{background:linear-gradient(90deg,#5f9a3c 50%,#e3c93c 50%) 0/9px}
+.stare{min-height:3em;margin:14px 0 0;color:#e9dfd4;font-size:1.0625rem;line-height:1.5}
 @media (max-width:900px){.sig3d .plan{padding:0 20px 0 0;transform:none}.sig3d .circuite{grid-template-columns:repeat(12,minmax(0,1fr))}
 .sig3d li:nth-child(-n+2){grid-column:span 6;padding-top:44px;margin-bottom:46px}.sig3d li:is(:nth-child(3),:nth-child(4),:nth-child(5)){grid-column:span 4;padding:0 0 50px;margin-bottom:38px}
 .sig3d li:is(:nth-child(3),:nth-child(4)) .consum{top:auto;bottom:0}.sig3d li:nth-child(n+6){grid-column:span 3;padding-bottom:50px}.sig3d li:nth-child(n+10){margin-top:38px}
 .sig3d .modul{height:150px;transform:none}.sig3d li:nth-child(-n+2) .modul{height:132px}.sig3d li:nth-child(n+6) .locas{width:38%}.sig3d li:is(:nth-child(3),:nth-child(4),:nth-child(5)) :is(.locas,.led){width:30%}.sig3d .io{left:12%!important}.sig3d li:nth-child(-n+2) .io{left:26%!important}
 .sig3d .cleme{height:25px}.sig3d .cleme>i{width:15px}.sig3d .maneta{--d:14px}.sig3d li{perspective:900px;perspective-origin:50% -10%}.sig3d .consum{width:32px;height:32px}.sig3d .simbol{width:17px;left:7%}.sig3d .modul b{right:7%;font-size:.72rem}.sig3d .nume{height:27%;font-size:.72rem;padding:0 2px;line-height:1.08}.sig3d .proba{right:6%;top:44%;width:19px;height:17px}}
-@media (max-width:900px){.servicii-tablou .panou.sig3d{padding:16px 4px 18px 12px;perspective:none}}
+@media (max-width:900px){.servicii-tablou .panou.sig3d{padding:16px 4px 18px 12px;perspective:none}.stare{padding-right:8px}}
 @media (max-width:520px){.sig3d li:nth-child(n+6) .simbol{display:none}.sig3d li:nth-child(n+6) .modul b{right:auto;left:0;width:100%;text-align:center}}
 @media (min-width:521px) and (max-width:900px){.sig3d .nume{font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){.sig3d *{transition:none!important}}
 .panou.sig3d:not(.toate) .circuite li:nth-child(n){display:block}.sig3d .modul b{white-space:nowrap}
+@media (min-width:901px){.sig3d .stare{margin-top:30px}}
 @media (max-width:520px){.sig3d .d-dorm .modul b{font-size:.66rem;letter-spacing:-.02em}.sig3d .d-dorm .simbol{display:none}}
 .sig3d .modul b{text-align:right}.sig3d .modul b em{display:block;margin-top:5px;font-style:normal;font-size:1.12em;font-weight:600;color:#ffca85}
 @media (max-width:900px){.sig3d .modul b{top:8px}.sig3d .modul b em{margin-top:3px}.sig3d li:nth-child(n+3) :is(.locas,.io){top:32%}.sig3d li:nth-child(n+3) .locas{height:36%}.sig3d li:nth-child(n+3) .io{height:27%;top:36%}.sig3d li:nth-child(n+3) .led{top:69.500%}}
