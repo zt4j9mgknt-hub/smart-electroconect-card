@@ -351,7 +351,7 @@
     }
     trage(); new ResizeObserver(trage).observe(plan); if (document.fonts && document.fonts.ready) document.fonts.ready.then(trage);
     /* la sosire: generalul, diferențialul, apoi câteva circuite, unul după altul */
-    function porneste() { var L = ['general', 'rccb', 'baie', 'c1', 'c4', 'c7']; if (linistit.matches) { L.forEach(function (k) { pe[k] = true; }); arata(); return; }
+    function porneste() { var L = ['general', 'rccb', 'baie', 'c5', 'c6', 'c8']; if (linistit.matches) { L.forEach(function (k) { pe[k] = true; }); arata(); return; }
       L.forEach(function (k, n) { setTimeout(function () { if (atins) return; pe[k] = true; arata(); }, 250 + n * 260); }); }
     if (linistit.matches || !('IntersectionObserver' in window)) porneste();
     else new IntersectionObserver(function (es, o) { if (es[es.length - 1].isIntersecting) { o.disconnect(); if (!atins) porneste(); } }, { rootMargin: '-35% 0px -35% 0px' }).observe(panou);
