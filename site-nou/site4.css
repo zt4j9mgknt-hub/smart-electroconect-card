@@ -1160,3 +1160,5 @@ html:not(.js) .sig3d .led{display:none}
 /* numele încăperilor, mai mici */
 .ap3-inc{font-size:.75rem;font-weight:500;line-height:1.3;min-height:26px;padding:3px 10px;letter-spacing:.03em}.ap3-inc::after{inset:-9px -5px}.ap3-circ button{font-size:.875rem;font-weight:500}
 @media (max-width:600px){.ap3-inc{font-size:.5938rem;min-height:18px;padding:1px 6px;letter-spacing:.01em}.ap3-inc::after{inset:-11px -5px}.ap3-eti{font-size:.6875rem;padding:2px 7px}}
+.ap3-cam[data-pas="0"]{cursor:pointer}
+.ap3-text p+p{margin-top:.8em}.ap3 .ap3-info{min-height:calc(3em + 20px)!important;padding:10px 0}@media (min-width:961px){.ap3 .ap3-info{min-height:calc(1.5em + 24px)!important}}

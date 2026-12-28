@@ -30,7 +30,7 @@
       if (tr && ales === 2) toate('button', liste[2]).forEach(function (y) { y.setAttribute('aria-pressed', 'false'); });
       toate('.aprins image', c).forEach(function (x) { x.classList.toggle('nu', !!stinse[x.getAttribute('data-i')]); });
       inc.forEach(function (x, i) { x.setAttribute('aria-pressed', String(tr ? i === ales : !stinse[i])); });
-      info.textContent = tr ? (ales > -1 ? inc[ales].getAttribute('data-info') : 'Apăsați pe o încăpere ca să vedeți ce circuite ajung acolo.') : 'Apăsați pe o încăpere ca să stingeți sau să aprindeți lumina.';
+      info.textContent = tr ? 'Apăsați pe un tub sau pe o încăpere și vedeți ce alimentează.' : 'Apăsați pe o încăpere ca să stingeți sau să aprindeți lumina.';
     }
     function pas(n, singur) {
       clearTimeout(t);
@@ -51,7 +51,26 @@
     b.forEach(function (x, i) { x.addEventListener('click', function () { if (vaz) vaz.disconnect(); pas(i); }); });
     inc.forEach(function (x, i) { x.addEventListener('click', function () { alege(i); }); });
     liste.forEach(function (l) { toate('button', l).forEach(function (x, k) { x.addEventListener('click', function () { circuit(k); }); }); });
-    toate('.zone polygon', c).forEach(function (x, i) { x.addEventListener('click', function () { alege(i); }); });
+    /* tubul de sub deget: cel mai apropiat traseu care se vede, la cel mult 11 px */
+    var trasee = toate('.puls path', c).map(function (p) {
+      return { c: p.getAttribute('data-c'), s: p.getAttribute('data-m').split('M').filter(Boolean).map(function (d) { return d.split('L').map(function (q) { return q.trim().split(' ').map(Number); }); }) };
+    });
+    function tub(e) {
+      var r = c.getBoundingClientRect(), u = 1620 / r.width, x = (e.clientX - r.left) * u, y = (e.clientY - r.top) * u, bun = null, dm = 11 * u;
+      trasee.forEach(function (t) { t.s.forEach(function (l) { for (var i = 1; i < l.length; i++) {
+        var a = l[i - 1], v = [l[i][0] - a[0], l[i][1] - a[1]], n = v[0] * v[0] + v[1] * v[1], k = n ? Math.max(0, Math.min(1, ((x - a[0]) * v[0] + (y - a[1]) * v[1]) / n)) : 0, d = Math.hypot(x - a[0] - k * v[0], y - a[1] - k * v[1]);
+        if (d < dm) { dm = d; bun = t.c; }
+      } }); });
+      return bun;
+    }
+    c.addEventListener('click', function (e) {
+      if (e.target.closest('button')) return;
+      var k = c.getAttribute('data-pas') === '0' && tub(e), z = e.target.closest('.zone polygon');
+      if (!k) { if (z) alege(+z.getAttribute('data-i')); return; }
+      if (vaz) vaz.disconnect();
+      clearTimeout(t);
+      liste.forEach(function (l, i) { toate('button', l).forEach(function (x, j) { if (x.getAttribute('data-c') === k) { ales = i; arata(); circuit(j); } }); });
+    });
     var vaz = !lin && 'IntersectionObserver' in window && new IntersectionObserver(function (e) {
       if (e[0].isIntersecting) { vaz.disconnect(); pas(0, true); }
     }, { threshold: .4 });
