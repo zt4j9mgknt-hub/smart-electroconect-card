@@ -1162,3 +1162,12 @@ html:not(.js) .sig3d .led{display:none}
 @media (max-width:600px){.ap3-inc{font-size:.5938rem;min-height:18px;padding:1px 6px;letter-spacing:.01em}.ap3-inc::after{inset:-11px -5px}.ap3-eti{font-size:.6875rem;padding:2px 7px}}
 .ap3-cam[data-pas="0"]{cursor:pointer}
 .ap3-text p+p{margin-top:.8em}.ap3 .ap3-info{min-height:calc(3em + 20px)!important;padding:10px 0}@media (min-width:961px){.ap3 .ap3-info{min-height:calc(1.5em + 24px)!important}}
+
+/* 28.12: Acasă, 6 lucrări – trei înalte, trei late */
+.acasa .lucrari .galerie.detalii.n33{grid-template-columns:repeat(3,minmax(0,1fr))}
+.acasa .lucrari .galerie.detalii.n33 .inalt{grid-column:auto;grid-row:auto}
+.acasa .lucrari .galerie.detalii.n33 li a,.acasa .lucrari .galerie.detalii.n33 .inalt a{flex:none;aspect-ratio:3/4}
+.acasa .lucrari .galerie.detalii.n33 li:nth-child(n+4) a{aspect-ratio:3/2}
+.acasa .lucrari .galerie.detalii.n33 .inalt img{object-position:50% 50%}
+.acasa .lucrari .galerie.detalii.n33 img[src*="lucrare-bloc"]{object-position:50% 100%}
+@media (max-width:700px){.acasa .lucrari .galerie.detalii.n33{grid-template-columns:repeat(2,minmax(0,1fr))}.acasa .lucrari .galerie.detalii.n33 :is(.inalt,li:nth-child(4)){grid-column:1/-1}.acasa .lucrari .galerie.detalii.n33 .inalt a{aspect-ratio:1/1}.acasa .lucrari .galerie.detalii.n33 li:nth-child(4){grid-column:1/-1}}
