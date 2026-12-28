@@ -1138,15 +1138,20 @@ html:not(.js) .sig3d .led{display:none}
 .ap3 .ap3-nota{margin:14px 0 0;font-size:.9375rem;line-height:1.5;color:var(--ceata);max-width:none}
 .servicii .ap3{margin-top:36px}.servicii .ap3-text{grid-template-columns:minmax(0,1fr)}
 @media (max-width:960px){.ap3-text{grid-template-columns:minmax(0,1fr)}}
-@media (min-width:961px){.ap3-sec :is(.ap3-cam,.ap3-pasi,.ap3-nota){width:min(100%,max(600px,calc((100vh - 245px)*1.5)));margin-inline:auto}.ap3-sec .ap3-nota{max-width:none}}
+@media (min-width:961px){.ap3-sec :is(.ap3-cam,.ap3-pasi,.ap3-nota){width:min(100%,max(600px,calc((100vh - 310px)*1.5)));margin-inline:auto}.ap3-sec .ap3-nota{max-width:none}}
 /* încăperile se apasă */
 .ap3-cam .zone polygon{fill:#fff;fill-opacity:0;cursor:pointer;transition:fill-opacity .2s}@media (hover:hover){.ap3-cam .zone polygon:hover{fill-opacity:.07}}
 .ap3-cam .aprins image{transition:opacity .55s}.ap3-cam .aprins image.nu{opacity:0}
 .ap3-cam.cu-stinse .aprins{opacity:1;transition:none}.ap3-cam.cu-stinse .l{opacity:0!important;transition:none!important}
-.ap3-cam.alese .puls path:not(.da),.ap3-cam.alese .capat circle:not(.da){visibility:hidden}.ap3-cam.alese .puls path.da{stroke-width:6.5;stroke-dasharray:12 200}
+.ap3-cam.alese .puls path:not(.da),.ap3-cam.alese .capat circle:not(.da){visibility:hidden}.ap3-cam.alese .puls path.da{stroke-width:7;stroke-dasharray:22 200;stroke-dashoffset:22;animation-duration:2.6s;animation-delay:.1s}.ap3-cam.alese .capat circle.da{animation-duration:2.6s;animation-delay:.1s}
 @media (prefers-reduced-motion:reduce){.ap3-cam.alese .puls path.da{stroke-dashoffset:0;stroke-dasharray:none}}
 .ap3-inc{position:absolute;transform:translate(-50%,-50%);min-height:32px;padding:5px 13px;border:1px solid #ffffff5c;border-radius:99px;background:#030914c9;color:#fff;font:500 .8125rem/1.3 inherit;font-family:inherit;letter-spacing:.04em;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .ap3-inc::after{content:"";position:absolute;inset:-7px -4px}.ap3-inc:hover{border-color:var(--cablu-viu)}.ap3-inc[aria-pressed="true"]{border-color:var(--cablu-viu);color:#ffca85}
 .ap3 .ap3-info{margin:0;padding:14px 0;font-size:1.0625rem;line-height:1.5;min-height:3em;max-width:none}
-@media (min-width:961px){.ap3-sec .ap3-info{width:min(100%,max(600px,calc((100vh - 245px)*1.5)));margin-inline:auto;min-height:calc(3em + 28px);display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance}}
+@media (min-width:961px){.ap3-sec :is(.ap3-info,.ap3-lista){width:min(100%,max(600px,calc((100vh - 310px)*1.5)));margin-inline:auto;min-height:calc(3em + 28px);display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance}}
 @media (max-width:600px){.ap3 .ap3-info{min-height:calc(6em + 28px);display:flex;align-items:center}.ap3-inc{min-height:26px;padding:2px 8px;font-size:.6875rem;letter-spacing:.02em}}
+.ap3-lista{min-height:64px;padding-top:12px}.ap3-circ{display:flex;flex-wrap:wrap;gap:8px}.ap3-circ[hidden],.ap3-eti[hidden]{display:none}
+.ap3-circ button{min-height:42px;padding:0 15px;border:1px solid var(--linie-tare);background:none;color:var(--text);font:500 .9375rem/1.2 inherit;font-family:inherit;cursor:pointer;transition:color .25s,border-color .25s}.ap3-circ button:hover{border-color:var(--cablu-viu)}.ap3-circ button[aria-pressed="true"]{border-color:var(--cablu-viu);color:var(--cablu-viu)}
+.ap3-eti{position:absolute;transform:translate(-50%,-150%);padding:5px 11px;background:#D19A63;color:#0b0f18;font-weight:600;font-size:.8125rem;line-height:1.3;white-space:nowrap;pointer-events:none}
+@media (min-width:961px){.ap3-sec .ap3-circ{justify-content:center}}@media (max-width:600px){.ap3-circ button{padding:0 12px;font-size:.875rem}}
+.ap3-eti.jos{transform:translate(-50%,40%)}
