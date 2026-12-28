@@ -3,20 +3,41 @@
   var $ = function (s) { return document.querySelector(s); };
   var toate = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* Apartamentul 3D: rulează o dată când ajunge la vedere, apoi rămâne la Instalația gata; un clic oprește rularea și reia etapa aleasă */
+  /* Apartamentul 3D: pornește o dată când ajunge la vedere. Traseele: o încăpere aleasă își arată doar circuitele ei. Instalația gata: fiecare încăpere se aprinde și se stinge */
   toate('.ap3').forEach(function (ap) {
-    var c = ap.querySelector('.ap3-cam'), b = toate('button', ap), t, D = 6200, lin = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var c = ap.querySelector('.ap3-cam'), b = toate('.ap3-pasi button', ap), inc = toate('.ap3-inc', ap), info = ap.querySelector('.ap3-info'), t, ales = -1, stinse = {}, lin = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function arata() {
+      var tr = c.getAttribute('data-pas') === '0', nr = Object.keys(stinse).length;
+      c.classList.toggle('alese', tr && ales > -1);
+      c.classList.toggle('cu-stinse', !tr && nr > 0);
+      toate('.fir path,.puls path', c).forEach(function (x) { x.classList.toggle('da', +x.getAttribute('data-i') === ales); });
+      toate('.aprins image', c).forEach(function (x) { x.classList.toggle('nu', !!stinse[x.getAttribute('data-i')]); });
+      inc.forEach(function (x, i) { x.setAttribute('aria-pressed', String(tr ? i === ales : !stinse[i])); });
+      info.textContent = tr ? (ales > -1 ? 'În ' + inc[ales].textContent.toLowerCase() + ' ' + inc[ales].getAttribute('data-info') : 'Apăsați pe o încăpere ca să vedeți ce circuite ajung acolo.') : 'Apăsați pe o încăpere ca să stingeți sau să aprindeți lumina.';
+    }
     function pas(n, singur) {
       clearTimeout(t);
-      c.classList.remove('porn'); void c.offsetWidth; if (n === 0) c.classList.add('porn');
-      c.setAttribute('data-pas', n);
+      c.classList.remove('porn', 'gata'); void c.offsetWidth; if (n === 0) c.classList.add('porn');
+      c.setAttribute('data-pas', n); ales = -1; stinse = {};
       b.forEach(function (x, i) { x.setAttribute('aria-pressed', String(i === n)); });
-      if (singur && n === 0) t = setTimeout(function () { pas(1, true); }, D);
+      if (n === 1) t = setTimeout(function () { c.classList.add('gata'); }, lin ? 0 : 5400);
+      if (singur && n === 0) t = setTimeout(function () { pas(1, true); }, 6200);
+      arata();
+    }
+    function alege(i) {
+      if (vaz) vaz.disconnect();
+      clearTimeout(t);
+      if (c.getAttribute('data-pas') === '0') ales = ales === i ? -1 : i;
+      else { c.classList.add('gata'); if (stinse[i]) delete stinse[i]; else stinse[i] = 1; }
+      arata();
     }
     b.forEach(function (x, i) { x.addEventListener('click', function () { if (vaz) vaz.disconnect(); pas(i); }); });
+    inc.forEach(function (x, i) { x.addEventListener('click', function () { alege(i); }); });
+    toate('.zone polygon', c).forEach(function (x, i) { x.addEventListener('click', function () { alege(i); }); });
     var vaz = !lin && 'IntersectionObserver' in window && new IntersectionObserver(function (e) {
       if (e[0].isIntersecting) { vaz.disconnect(); pas(0, true); }
     }, { threshold: .4 });
+    arata();
     if (vaz) vaz.observe(c);
   });
 
