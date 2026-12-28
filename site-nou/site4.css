@@ -1171,3 +1171,9 @@ html:not(.js) .sig3d .led{display:none}
 .acasa .lucrari .galerie.detalii.n33 .inalt img{object-position:50% 50%}
 .acasa .lucrari .galerie.detalii.n33 img[src*="lucrare-bloc"]{object-position:50% 100%}
 @media (max-width:700px){.acasa .lucrari .galerie.detalii.n33{grid-template-columns:repeat(2,minmax(0,1fr))}.acasa .lucrari .galerie.detalii.n33 :is(.inalt,li:nth-child(4)){grid-column:1/-1}.acasa .lucrari .galerie.detalii.n33 .inalt a{aspect-ratio:1/1}.acasa .lucrari .galerie.detalii.n33 li:nth-child(4){grid-column:1/-1}}
+
+/* 28.12: la Servicii, titlul „De ce e bine să aveți un plan” e un capitol separat */
+.fila-corp .ap3{margin:clamp(48px,5vw,72px) 0 clamp(36px,4vw,52px);padding-top:clamp(36px,4vw,52px);border-top:1px solid var(--linie-tare)}
+.fila-corp .ap3-text{grid-template-columns:minmax(0,1fr);gap:20px}
+.fila-corp .ap3-text h3{font-size:clamp(1.5rem,2.2vw,2.125rem);line-height:1.25;letter-spacing:.06em;text-transform:uppercase}
+.fila-corp .ap3-text p+p{margin-top:18px}
