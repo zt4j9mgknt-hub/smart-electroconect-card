@@ -295,17 +295,19 @@
   if (panou) (function () {
     var plan = $('.plan', panou), svg = $('.fire', panou), stare = $('.stare', panou), NS = 'http://www.w3.org/2000/svg';
     var B = {}, pe = {}, fire = {}, atins = false, ales = null;
-    toate('.circuit', panou).forEach(function (b) { B[b.dataset.id] = b; pe[b.dataset.id] = false; });
+    toate('.circuit', panou).forEach(function (b) { B[b.dataset.id] = b; pe[b.dataset.id] = false; }); pe.releu = true;
+    var volti = $('[data-volti]', panou), tRel = 0, defect = 0, inCurs = false;
     var OPT = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'], CONSUM = ['baie', 'dorm'].concat(OPT);
-    function curge(id) { return pe.general && pe[id] && (OPT.indexOf(id) < 0 || pe.rccb); }
+    function curge(id) { return pe.general && pe.releu && pe[id] && (OPT.indexOf(id) < 0 || pe.rccb); }
     function arata() {
-      for (var id in B) { if (id === 'spd') continue; var b = B[id], v = id === 'general' ? pe.general : id === 'rccb' ? pe.general && pe.rccb : curge(id);
+      for (var id in B) { if (id === 'spd') continue; if (id === 'releu') { B.releu.classList.toggle('da', pe.general && pe.releu); B.releu.classList.toggle('cazut', !pe.releu); if (!inCurs) volti.textContent = pe.general ? '230' : '– –'; continue; } var b = B[id], v = id === 'general' ? pe.general : id === 'rccb' ? pe.general && pe.releu && pe.rccb : curge(id);
         b.classList.toggle('da', v); $('.modul', b).classList.toggle('sus', pe[id]); b.classList.toggle('ales', id === ales && pe[id]); b.setAttribute('aria-pressed', pe[id] ? 'true' : 'false');
         if (fire[id]) fire[id].setAttribute('class', v ? 'curge' : ''); b.parentNode.classList.toggle('viu', v); }
     }
     function spune(id) {
       var n = $('.nume', B[id]).textContent;
       if (id === 'general') return pe.general ? 'Generalul e pornit: tabloul are curent.' : 'Generalul e oprit: toată casa rămâne fără curent.';
+      if (pe.general && !pe.releu) return n + (pe[id] ? ': pornit, dar releul ține curentul oprit până când tensiunea revine la normal.' : ': oprit. Releul ține toată casa fără curent până când tensiunea revine la normal.');
       if (id === 'rccb') return pe.rccb ? (pe.general ? 'Diferențialul e pornit: cele 8 circuite ale lui pot fi folosite.' : 'Diferențialul e pornit, dar generalul e oprit.') : (pe.general ? 'Diferențialul e oprit: cad doar cele 8 circuite ale lui. Baia și dormitoarele au protecția lor.' : 'Diferențialul e oprit. Generalul e și el oprit, deci toată casa e fără curent.');
       if (!pe[id]) return n + (pe.general ? ': circuit oprit. Restul casei nu e afectat.' : ': circuit oprit. Generalul e și el oprit, deci toată casa e fără curent.');
       if (!pe.general) return n + ': siguranța e ridicată, dar generalul e oprit.';
@@ -313,11 +315,22 @@
       return '';
     }
     var tSoc = 0;
+    /* releul de tensiune: tensiunea urcă sau scade, releul oprește casa, apoi o repornește singur */
+    function gataReleu() { clearTimeout(tRel); inCurs = false; pe.releu = true; arata(); }
+    function releul() {
+      if (!pe.general) { stare.textContent = 'Generalul e oprit: releul nu are ce să supravegheze.'; return; } if (inCurs) return;
+      var mare = defect++ % 2 === 0, u = 230, la = mare ? 290 : 160; inCurs = true; stare.textContent = mare ? 'Tensiunea din rețea crește…' : 'Tensiunea din rețea scade…';
+      (function pas() { if (u !== la) { u += mare ? 10 : -10; volti.textContent = u; tRel = setTimeout(pas, 90); return; }
+        pe.releu = false; arata(); stare.textContent = (mare ? 'Tensiune prea mare: ' : 'Tensiune prea mică: ') + 'releul a oprit curentul în toată casa, ca să protejeze aparatele.';
+        tRel = setTimeout(function () { gataReleu(); stare.textContent = 'Tensiunea a revenit la normal: releul a repornit singur casa.'; }, 4500); })();
+    }
     toate('.circuit', panou).forEach(function (b) { b.addEventListener('click', function (e) {
       var id = b.dataset.id; simte(8); atins = true;
       if (id === 'spd') { clearTimeout(tSoc); panou.classList.remove('soc'); void panou.offsetWidth; panou.classList.add('soc'); tSoc = setTimeout(function () { panou.classList.remove('soc'); }, 1500); stare.textContent = pe.general ? 'Descărcătorul trimite vârful de tensiune în pământ, ca să apere aparatele din casă.' : 'Generalul e oprit: descărcătorul nu e legat la rețea.'; if (!pe.general) panou.classList.remove('soc'); return; }
+      if (id === 'releu') { releul(); return; }
+      if (id === 'general' && inCurs) gataReleu();
       /* butonul de test (T), la RCCB, RCBO și AFDD: doar declanșează, și numai când protecția are curent */
-      if (e.target.closest && e.target.closest('.proba')) { var cine = { rccb: 'diferențialul', baie: 'protecția de la baie', dorm: 'protecția de la dormitoare' }[id]; if (pe.general && pe[id]) { pe[id] = false; ales = id; arata(); stare.textContent = 'Ați apăsat butonul de test: ' + cine + ' a oprit curentul, exact cum trebuie.'; } else stare.textContent = 'Butonul de test funcționează doar când ' + cine + ' e pornit' + (id === 'rccb' ? '' : 'ă') + ' și are curent.'; return; }
+      if (e.target.closest && e.target.closest('.proba')) { var cine = { rccb: 'diferențialul', baie: 'protecția de la baie', dorm: 'protecția de la dormitoare' }[id]; if (pe.general && pe.releu && pe[id]) { pe[id] = false; ales = id; arata(); stare.textContent = 'Ați apăsat butonul de test: ' + cine + ' a oprit curentul, exact cum trebuie.'; } else stare.textContent = 'Butonul de test funcționează doar când ' + cine + ' e pornit' + (id === 'rccb' ? '' : 'ă') + ' și are curent.'; return; }
       pe[id] = !pe[id]; ales = id; arata(); stare.textContent = spune(id);
     }); });
     /* traseele: calculate din poziția reală a siguranțelor, separat pentru ecran lat și telefon */
@@ -327,15 +340,20 @@
     function loc(e) { var x = 0, y = 0, o = e; while (o && o !== plan) { x += o.offsetLeft; y += o.offsetTop; o = o.offsetParent; } return { x: x, y: y, w: e.offsetWidth, h: e.offsetHeight }; }
     function trage() {
       var W = plan.offsetWidth, H = plan.offsetHeight, m = {}, id; if (!W) return;
-      for (id in B) { var l = loc(B[id]); m[id] = { L: Math.round(l.x + l.w * .27) + .5, N: Math.round(l.x + l.w * .73) + .5, s: l.y, j: l.y + l.h, c: l.x + l.w / 2 }; var ic = $('.consum', B[id].parentNode); if (ic) { l = { x: 0, y: 0 }; var li = loc(B[id].parentNode); l.y = m[id].s > li.y + 20 ? li.y + 16 : m[id].j + (li.y + li.h - m[id].j) - 16; m[id].i = l.y; } }
+      for (id in B) { var l = loc(B[id]); m[id] = { L: Math.round(l.x + l.w * .27) + .5, N: Math.round(l.x + l.w * .73) + .5, s: l.y, j: l.y + l.h, c: l.x + l.w / 2 }; if ($('.consum', B[id].parentNode)) { var li = loc(B[id].parentNode); m[id].i = li.y + li.h - 16; } }
       var g = m.general, ingust = m.rccb.s > g.s + 40, trep = ingust ? 9 : 12, y1L = g.j + trep, y1N = g.j + trep * 2, S = {};
       function P(id, sus) { var d = m[id]; /* intrarea: prin bara generalului */ return { L: [[g.L, 0], [g.L, y1L], [d.L, y1L], [d.L, sus ? d.j : d.s]], N: [[g.N, 0], [g.N, y1N], [d.N, y1N], [d.N, sus ? d.j : d.s]] }; }
+      /* după releu: iese pe sus, spre baie, dormitoare și diferențial (pe telefon, prin dreapta, la rândul de jos) */
+      var r = m.releu, tr = ingust ? 9 : 12;
+      function D(id) { var d = m[id], q = { L: [[g.L, 0], [g.L, y1L], [r.L, y1L], [r.L, r.s - 14]], N: [[g.N, 0], [g.N, y1N], [r.N, y1N], [r.N, r.s - 14 - tr]] };
+        if (ingust) { q.L.push([W - 10, r.s - 14], [W - 10, d.s - 9]); q.N.push([W - 3, r.s - 14 - tr], [W - 3, d.s - 18]); }
+        q.L.push([d.L, ingust ? d.s - 9 : r.s - 14], [d.L, d.s]); q.N.push([d.N, ingust ? d.s - 18 : r.s - 14 - tr], [d.N, d.s]); return q; }
       function capat(q, d) { var r = 21; q.L.pop(); q.N.pop(); q.L.push([d.L, d.i], [Math.max(d.L + 2, d.c - r), d.i]); q.N.push([d.N, d.i], [Math.min(d.N - 2, d.c + r), d.i]); return q; }
-      S.baie = capat(P('baie', !ingust), m.baie); S.dorm = capat(P('dorm', !ingust), m.dorm);
-      var R = P('rccb', !ingust), d = m.rccb; R.L.pop(); R.N.pop();
+      S.baie = capat(D('baie'), m.baie); S.dorm = capat(D('dorm'), m.dorm);
+      var R = D('rccb'), d = m.rccb; R.L.pop(); R.N.pop();
       OPT.forEach(function (id, k) {
         var o = m[id], q = { L: R.L.slice(), N: R.N.slice() };
-        if (!ingust) { q.L.push([d.L, d.s - 26], [W - 6, d.s - 26], [W - 6, o.s - 12], [o.L, o.s - 12]); q.N.push([d.N, d.s - 14], [W - 18, d.s - 14], [W - 18, o.s - 24], [o.N, o.s - 24]); }
+        if (!ingust) { q.L.push([d.L, o.s - 12], [o.L, o.s - 12]); q.N.push([d.N, o.s - 24], [o.N, o.s - 24]); }
         else if (k < 4) { q.L.push([d.L, o.s - 9], [o.L, o.s - 9]); q.N.push([d.N, o.s - 18], [o.N, o.s - 18]); }
         else { var z = m.c1; q.L.push([d.L, z.s - 9], [W - 10, z.s - 9], [W - 10, o.s - 18], [o.L, o.s - 18]); q.N.push([d.N, z.s - 18], [W - 3, z.s - 18], [W - 3, o.s - 9], [o.N, o.s - 9]); }
         q.L.push([0, 0]); q.N.push([0, 0]); S[id] = capat(q, o);
@@ -345,7 +363,7 @@
       var sp = P('spd', true), jos = document.createElementNS(NS, 'g'); svg.appendChild(jos);
       /* întâi toate firele (nulul, apoi faza), apoi curentul deasupra */
       el(jos, 'pam', [[m.spd.c, m.spd.s + 6], [m.spd.c, m.spd.s - 26]]); el(jos, 'pam semn', 'M' + (m.spd.c - 12) + ' ' + (m.spd.s - 27) + 'h24M' + (m.spd.c - 8) + ' ' + (m.spd.s - 32) + 'h16M' + (m.spd.c - 4) + ' ' + (m.spd.s - 37) + 'h8');
-      el(jos, 'contur', sp.N); el(jos, 'nul', sp.N); CONSUM.forEach(function (id) { el(jos, 'contur', S[id].N); el(jos, 'nul', S[id].N); });
+      el(jos, 'contur', sp.N); el(jos, 'nul', sp.N); var rl = P('releu', true); el(jos, 'contur', rl.N); el(jos, 'nul', rl.N); CONSUM.forEach(function (id) { el(jos, 'contur', S[id].N); el(jos, 'nul', S[id].N); });
       el(jos, 'contur', sp.L); el(jos, 'faza', sp.L); CONSUM.forEach(function (id) { el(jos, 'contur', S[id].L); }); CONSUM.forEach(function (id) { el(jos, 'faza', S[id].L); });
       CONSUM.forEach(function (id) { var G = document.createElementNS(NS, 'g'); svg.appendChild(G); el(G, 'aura al', S[id].L); el(G, 'aura an', S[id].N); el(G, 'merge ml', S[id].L); el(G, 'merge mn', S[id].N); fire[id] = G; });
       sp.L.pop(); sp.L.push([m.spd.L, m.spd.s + 40], [m.spd.c, m.spd.s + 40], [m.spd.c, m.spd.s - 27]); el(svg, 'fulger', sp.L).setAttribute('pathLength', '1');
