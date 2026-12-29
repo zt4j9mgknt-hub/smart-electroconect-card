@@ -106,58 +106,6 @@
     toate('[data-fara-bara]').forEach(function (e) { ochi.observe(e); });
   }
 
-  /* Servicii: taburi pe ecran lat; pe telefon, listă de legături direct spre pagina fiecărui serviciu. Fără script, totul rămâne vizibil. */
-  var zona = $('.file');
-  if (zona) (function () {
-    var lista = $('[data-file]'), taburi = toate('a', lista), file = toate('.fila', zona), lat = window.matchMedia('(min-width:901px)');
-    var titluri = file.map(function (f) { return f.querySelector('h2').textContent; });
-    function dinAdresa() { return file.findIndex(function (f) { return '#' + f.id === location.hash; }); }
-    function alege(i, scrie) {
-      taburi.forEach(function (t, k) {
-        t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1;
-        file[k].classList.toggle('activa', k === i);
-      });
-      if (scrie) { zona.classList.add('schimbat'); history.replaceState(null, '', '#' + file[i].id); }
-    }
-    function mod() {
-      var i = Math.max(0, dinAdresa());
-      zona.classList.toggle('taburi', lat.matches); zona.classList.toggle('lista-deschisa', !lat.matches);
-      if (lat.matches) {
-        lista.setAttribute('role', 'tablist'); lista.setAttribute('aria-orientation', 'vertical'); lista.setAttribute('aria-label', 'Servicii');
-        file.forEach(function (f, k) {
-          f.querySelector('h2').textContent = titluri[k]; f.querySelector('.fila-corp').hidden = false;
-          f.setAttribute('role', 'tabpanel'); f.setAttribute('aria-labelledby', taburi[k].id); f.tabIndex = 0;
-          taburi[k].setAttribute('role', 'tab'); taburi[k].setAttribute('aria-controls', f.id);
-        });
-        alege(i, false);
-      } else {
-        file.forEach(function (f, k) {
-          f.removeAttribute('role'); f.removeAttribute('aria-labelledby'); f.removeAttribute('tabindex'); f.classList.remove('activa');
-          var h = f.querySelector('h2'), b = document.createElement('a');
-          b.href = f.querySelector('.mai-mult').getAttribute('href'); b.textContent = titluri[k];
-          h.textContent = ''; h.appendChild(b);
-          f.querySelector('.fila-corp').hidden = true;
-        });
-      }
-    }
-    taburi.forEach(function (t, k) {
-      t.addEventListener('click', function (e) { e.preventDefault(); alege(k, true); });
-      t.addEventListener('keydown', function (e) {
-        var n = { ArrowDown: k + 1, ArrowRight: k + 1, ArrowUp: k - 1, ArrowLeft: k - 1, Home: 0, End: taburi.length - 1 }[e.key];
-        if (e.key === ' ') { e.preventDefault(); alege(k, true); return; }
-        if (n === undefined) return;
-        e.preventDefault(); n = (n + taburi.length) % taburi.length; alege(n, true); taburi[n].focus();
-      });
-    });
-    function arata() {
-      var i = dinAdresa();
-      if (i >= 0) requestAnimationFrame(function () { (lat.matches ? zona : file[i]).scrollIntoView({ behavior: 'instant', block: 'start' }); });
-    }
-    mod(); arata();
-    lat.addEventListener('change', mod);
-    window.addEventListener('hashchange', function () { mod(); arata(); });
-  })();
-
   /* Formularul: pregătește textul, nu trimite nimic nicăieri */
   var f = $('#formular');
   if (!f || f.tagName !== 'FORM') return;
