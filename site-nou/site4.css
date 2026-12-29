@@ -1279,3 +1279,5 @@ html:not(.js) .sig3d .led{display:none}
 .p-casa .casa-pasi li{position:relative;padding-left:52px;counter-increment:pas}
 .p-casa .casa-pasi li::before{content:counter(pas);position:absolute;left:0;top:clamp(20px,1.9vw,30px);font:300 1.75rem/1.1 var(--titlu);color:var(--accent-viu)}
 @media (max-width:760px){.p-casa .casa-tot{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:961px){.p-casa .prag .f-smart-tableta .cadraj{width:122cqw;-webkit-mask:linear-gradient(transparent,#000 16%,#000 80%,transparent);mask:linear-gradient(transparent,#000 16%,#000 80%,transparent)}}
+@media (min-width:961px){.p-casa .prag .f-smart-tableta{-webkit-mask:linear-gradient(90deg,transparent 2px,#000 9%);mask:linear-gradient(90deg,transparent 2px,#000 9%)}}
