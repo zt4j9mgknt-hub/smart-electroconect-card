@@ -316,8 +316,8 @@
     toate('.circuit', panou).forEach(function (b) { b.addEventListener('click', function (e) {
       var id = b.dataset.id; simte(8); atins = true;
       if (id === 'spd') { clearTimeout(tSoc); panou.classList.remove('soc'); void panou.offsetWidth; panou.classList.add('soc'); tSoc = setTimeout(function () { panou.classList.remove('soc'); }, 1500); stare.textContent = pe.general ? 'Descărcătorul trimite vârful de tensiune în pământ, ca să apere aparatele din casă.' : 'Generalul e oprit: descărcătorul nu e legat la rețea.'; if (!pe.general) panou.classList.remove('soc'); return; }
-      /* butonul de test (T): doar declanșează, și numai când diferențialul are curent */
-      if (id === 'rccb' && e.target.closest && e.target.closest('.proba')) { if (pe.general && pe.rccb) { pe.rccb = false; ales = id; arata(); stare.textContent = 'Ați apăsat butonul de test: diferențialul a oprit curentul, exact cum trebuie.'; } else stare.textContent = 'Butonul de test funcționează doar când diferențialul e pornit și are curent.'; return; }
+      /* butonul de test (T), la RCCB, RCBO și AFDD: doar declanșează, și numai când protecția are curent */
+      if (e.target.closest && e.target.closest('.proba')) { var cine = { rccb: 'diferențialul', baie: 'protecția de la baie', dorm: 'protecția de la dormitoare' }[id]; if (pe.general && pe[id]) { pe[id] = false; ales = id; arata(); stare.textContent = 'Ați apăsat butonul de test: ' + cine + ' a oprit curentul, exact cum trebuie.'; } else stare.textContent = 'Butonul de test funcționează doar când ' + cine + ' e pornit' + (id === 'rccb' ? '' : 'ă') + ' și are curent.'; return; }
       pe[id] = !pe[id]; ales = id; arata(); stare.textContent = spune(id);
     }); });
     /* traseele: calculate din poziția reală a siguranțelor, separat pentru ecran lat și telefon */
