@@ -306,16 +306,18 @@
     function spune(id) {
       var n = $('.nume', B[id]).textContent;
       if (id === 'general') return pe.general ? 'Generalul e pornit: tabloul are curent.' : 'Generalul e oprit: toată casa rămâne fără curent.';
-      if (id === 'rccb') return pe.rccb ? (pe.general ? 'Diferențialul e pornit: cele 8 circuite ale lui pot fi folosite.' : 'Diferențialul e pornit, dar generalul e oprit.') : 'Diferențialul e oprit: cad doar cele 8 circuite ale lui. Baia și dormitoarele au protecția lor.';
-      if (!pe[id]) return n + ': circuit oprit. Restul casei nu e afectat.';
+      if (id === 'rccb') return pe.rccb ? (pe.general ? 'Diferențialul e pornit: cele 8 circuite ale lui pot fi folosite.' : 'Diferențialul e pornit, dar generalul e oprit.') : (pe.general ? 'Diferențialul e oprit: cad doar cele 8 circuite ale lui. Baia și dormitoarele au protecția lor.' : 'Diferențialul e oprit. Generalul e și el oprit, deci toată casa e fără curent.');
+      if (!pe[id]) return n + (pe.general ? ': circuit oprit. Restul casei nu e afectat.' : ': circuit oprit. Generalul e și el oprit, deci toată casa e fără curent.');
       if (!pe.general) return n + ': siguranța e ridicată, dar generalul e oprit.';
       if (!curge(id)) return n + ': siguranța e ridicată, dar diferențialul e oprit.';
       return '';
     }
     var tSoc = 0;
-    toate('.circuit', panou).forEach(function (b) { b.addEventListener('click', function () {
+    toate('.circuit', panou).forEach(function (b) { b.addEventListener('click', function (e) {
       var id = b.dataset.id; simte(8); atins = true;
       if (id === 'spd') { clearTimeout(tSoc); panou.classList.remove('soc'); void panou.offsetWidth; panou.classList.add('soc'); tSoc = setTimeout(function () { panou.classList.remove('soc'); }, 1500); stare.textContent = pe.general ? 'Descărcătorul trimite vârful de tensiune în pământ, ca să apere aparatele din casă.' : 'Generalul e oprit: descărcătorul nu e legat la rețea.'; if (!pe.general) panou.classList.remove('soc'); return; }
+      /* butonul de test (T): doar declanșează, și numai când diferențialul are curent */
+      if (id === 'rccb' && e.target.closest && e.target.closest('.proba')) { if (pe.general && pe.rccb) { pe.rccb = false; ales = id; arata(); stare.textContent = 'Ați apăsat butonul de test: diferențialul a oprit curentul, exact cum trebuie.'; } else stare.textContent = 'Butonul de test funcționează doar când diferențialul e pornit și are curent.'; return; }
       pe[id] = !pe[id]; ales = id; arata(); stare.textContent = spune(id);
     }); });
     /* traseele: calculate din poziția reală a siguranțelor, separat pentru ecran lat și telefon */

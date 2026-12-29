@@ -1224,3 +1224,24 @@ html:not(.js) .sig3d .led{display:none}
 .serv-lista a:is(:hover,:focus-visible,:active){color:var(--accent-viu)}
 @media (max-width:900px){.serv-lista{grid-template-columns:minmax(0,1fr)}.serv-lista li:last-child{border-bottom:1px solid var(--linie-tare)}.serv-lista a{min-height:78px;gap:8px;justify-content:center;padding:16px 40px 16px 0}.serv-t{font-size:1.05rem;letter-spacing:.14em}.serv-lista a::after{top:calc(50% - 5px)}}
 .p-iluminat .il-lumini .il-poza img[src*="bucatarie-blat"]{object-position:57.5% 50%;filter:brightness(.86)}
+
+/* 29.12: control pe cele 4 pagini (titluri, texte mici, miniaturi, spații) */
+.p-serviciu :is(.ce-facem,.lucrari-tip) h2,.p-iluminat :is(.il-sec,.categorii,.il-lucrari,.ce-facem) h2,.ap3-sec h2{font-size:clamp(1.45rem,2.3vw,2.25rem)}
+.buton,.buton.contur,.pastila{font-size:.8125rem;letter-spacing:.14em}
+.nr,.servicii .lista .nr,.incredere span,.antet-tel small{font-size:.75rem}
+.mini::after{opacity:.3}
+.cat-poza img{filter:none}
+@media (min-width:961px){.cat-poza{width:150px}}@media (max-width:700px){.cat-poza{width:104px}}
+.acasa .lucrari{padding-top:0}
+@media (max-width:960px){.pentru-lista li{padding-bottom:28px}}
+@media (min-width:961px){.pentru-lista h3{min-height:2.6em}}
+.p-serviciu .servicii-tablou h3{font-size:clamp(1.2rem,1.7vw,1.6rem);color:var(--ceata)}
+.ce-doi{border-top:1px solid var(--linie)}.p-serviciu .ce-doi .cadru{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,64px) clamp(32px,4.4vw,80px)}.p-serviciu .ce-tab .cadru{grid-template-columns:minmax(0,5fr) minmax(0,7.6fr)}.ce-doi .ce-corp>.sub-ce:first-child{margin-top:0}
+@media (max-width:960px){.p-serviciu .ce-doi .cadru{grid-template-columns:minmax(0,1fr)}}
+.p-serviciu .servicii-tablou{border-top:0}
+.cat-lista li.cu-poza{grid-template-rows:auto 1fr;align-items:start}
+.p-iluminat .il-intro:has(+.il-intro){margin-bottom:14px}
+@media (min-width:701px){.p-iluminat .lucrari-tip .cadru{align-items:start}}
+@media (max-width:700px){.p-iluminat .il-sec,.p-iluminat .lucrari-tip{padding:56px 0}.categorii{padding:56px 0 48px}}
+@media (max-width:600px){.ap3-inc{font-size:.6875rem}}
+.sig3d .proba::after{content:"";position:absolute;inset:-9px}
