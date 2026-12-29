@@ -409,7 +409,7 @@
       vechi = acum;
       var nume = { 'Vă interesează': 'Ne interesează', 'Doriți': 'Doresc' };
       /* defect (urgent sau bifat „Repararea unui defect”): îndemnul cu poza tabloului, și în mesaj (20.12) */
-      var defect = urgent || multe(lista).indexOf('Repararea unui defect') >= 0 || (nou && s === 'Defecte și reparații'), ind = $('[data-defect]', cfg); if (ind) ind.hidden = !defect;
+      var defect = urgent || multe(lista).indexOf('Repararea unui defect') >= 0 || (nou && s === 'Defecte și reparații'), ind = $('[data-defect]', cfg); if (ind) ind.hidden = !defect; var plan = $('[data-fara-defect]', cfg); if (plan) plan.hidden = defect;
       var t = [urgent ? 'Bună ziua! Am un defect la instalația electrică și am nevoie de ajutor urgent.' : 'Bună ziua! Doresc o ofertă pentru o lucrare electrică.'].concat(r.length ? [''] : [], r.filter(function (x) { return x[0] !== 'Urgent'; }).map(function (x) { return (nume[x[0]] || x[0]) + ': ' + x[1]; }), defect ? ['', 'Vă trimit și o fotografie cu tabloul general și cu siguranțele sărite.'] : []).join('\n');
       mesaj = t;
       $('#cfg-wa').href = 'https://wa.me/40757921612?text=' + encodeURIComponent(t);
