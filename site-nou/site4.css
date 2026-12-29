@@ -1212,3 +1212,9 @@ html:not(.js) .sig3d .led{display:none}
 .p-iluminat .il-lumini .il-poza{aspect-ratio:4/7}
 .p-iluminat .il-lumini .il-poza img[src*="spot-planta"]{object-position:50% 15%}
 @media (max-width:700px){.p-iluminat .il-lumini .il-poza{aspect-ratio:4/3}.p-iluminat .il-lumini .il-poza:has(img[src*="spot-planta"]){aspect-ratio:4/7}}
+
+/* 29.12: Servicii pe telefon, listă de legături directe */
+.lista-deschisa .fila{padding-top:16px}.lista-deschisa .fila>.nr{margin-bottom:0}
+.lista-deschisa .fila h2 a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:6px 0 14px;color:inherit;text-decoration:none;text-transform:uppercase;font:300 1.05rem/1.3 var(--titlu);letter-spacing:.14em}
+.lista-deschisa .fila h2 a::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid var(--accent);border-width:0 1.6px 1.6px 0;transform:rotate(-45deg)}
+.lista-deschisa .fila h2 a:is(:hover,:active){color:var(--accent-viu)}

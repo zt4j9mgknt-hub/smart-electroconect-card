@@ -106,7 +106,7 @@
     toate('[data-fara-bara]').forEach(function (e) { ochi.observe(e); });
   }
 
-  /* Servicii: taburi pe ecran lat, listă care se deschide pe telefon. Fără script, totul rămâne vizibil. */
+  /* Servicii: taburi pe ecran lat; pe telefon, listă de legături direct spre pagina fiecărui serviciu. Fără script, totul rămâne vizibil. */
   var zona = $('.file');
   if (zona) (function () {
     var lista = $('[data-file]'), taburi = toate('a', lista), file = toate('.fila', zona), lat = window.matchMedia('(min-width:901px)');
@@ -118,10 +118,6 @@
         file[k].classList.toggle('activa', k === i);
       });
       if (scrie) { zona.classList.add('schimbat'); history.replaceState(null, '', '#' + file[i].id); }
-    }
-    function deschide(k, da) {
-      file[k].querySelector('button').setAttribute('aria-expanded', String(da));
-      file[k].querySelector('.fila-corp').hidden = !da;
     }
     function mod() {
       var i = Math.max(0, dinAdresa());
@@ -137,12 +133,10 @@
       } else {
         file.forEach(function (f, k) {
           f.removeAttribute('role'); f.removeAttribute('aria-labelledby'); f.removeAttribute('tabindex'); f.classList.remove('activa');
-          var h = f.querySelector('h2'), b = document.createElement('button');
-          b.type = 'button'; b.textContent = titluri[k];
-          f.querySelector('.fila-corp').id = f.id + '-corp'; b.setAttribute('aria-controls', f.id + '-corp');
+          var h = f.querySelector('h2'), b = document.createElement('a');
+          b.href = f.querySelector('.mai-mult').getAttribute('href'); b.textContent = titluri[k];
           h.textContent = ''; h.appendChild(b);
-          b.addEventListener('click', function () { deschide(k, b.getAttribute('aria-expanded') !== 'true'); });
-          deschide(k, k === i);
+          f.querySelector('.fila-corp').hidden = true;
         });
       }
     }
