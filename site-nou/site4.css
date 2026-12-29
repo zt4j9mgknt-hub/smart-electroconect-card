@@ -1203,3 +1203,12 @@ html:not(.js) .sig3d .led{display:none}
 @media (min-width:701px) and (max-width:960px){.p-iluminat .cat-lista li:last-child:nth-child(odd){grid-template-areas:"nr t f" "nr p f"}}
 .p-iluminat .lucrari-tip .galerie.detalii.il-g3 li:nth-child(n+2){grid-column:auto}.p-iluminat .lucrari-tip .galerie.detalii.il-g3 li:nth-child(n+2) a{aspect-ratio:4/3}
 .pentru-nr b{display:inline-block;font-variant-numeric:tabular-nums}
+
+/* 29.12: patru feluri de lumină */
+.p-iluminat .il-lumini .il-trei{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.p-iluminat .il-lumini .il-trei{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.p-iluminat .il-lumini .il-trei{grid-template-columns:minmax(0,1fr)}}
+/* cadre înalte: la lumina de accent se văd și spotul, și ghiveciul */
+.p-iluminat .il-lumini .il-poza{aspect-ratio:4/7}
+.p-iluminat .il-lumini .il-poza img[src*="spot-planta"]{object-position:50% 15%}
+@media (max-width:700px){.p-iluminat .il-lumini .il-poza{aspect-ratio:4/3}.p-iluminat .il-lumini .il-poza:has(img[src*="spot-planta"]){aspect-ratio:4/7}}
