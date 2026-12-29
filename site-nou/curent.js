@@ -773,4 +773,21 @@
     var ur = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('la'); ur.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     toate('main .cap>*,.repere li,.galerie li,.final .cadru>*').forEach(function (e, i) { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('urca'); ur.observe(e); } });
   }
+
+  /* ---------- Cifrele de pe Acasă (29.12): numără o singură dată, de la 0, când ajung pe ecran. Fără mișcare sau fără JS rămân cifrele finale. ---------- */
+  if (!linistit.matches) toate('.pentru-nr').forEach(function (g) {
+    var b = toate('b', g).map(function (e) { return { e: e, n: parseInt(e.textContent, 10) }; }), stare = 0, gata;
+    function scrie(k) { b.forEach(function (x) { x.e.textContent = Math.round(x.n * k); }); }
+    function porneste() {
+      var t0 = 0, D = 1800;
+      requestAnimationFrame(function pas(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / D); scrie(1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(pas); });
+    }
+    function vezi(r, h) {
+      if (stare === 2 || !r.width) return;
+      if (r.bottom < 0) { if (stare) { scrie(1); stare = 2; gata(); } return; }
+      if (!stare && r.top < h + 80) { stare = 1; b.forEach(function (x) { x.e.style.minWidth = x.e.getBoundingClientRect().width + 'px'; }); scrie(0); }
+      if (stare === 1 && r.bottom < h) { stare = 2; gata(); porneste(); }
+    }
+    gata = pazeste(g, vezi);
+  });
 })();

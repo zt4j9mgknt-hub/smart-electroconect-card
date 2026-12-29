@@ -1194,10 +1194,12 @@ html:not(.js) .sig3d .led{display:none}
 .p-iluminat .il-nota{max-width:52em;margin:clamp(28px,3vw,44px) 0 0;padding:4px 0 4px 22px;border-left:2px solid var(--accent);font-size:1.0625rem;line-height:1.6;color:var(--ceata)}
 .p-iluminat :is(.ce-corp,.il-casete) a{color:var(--accent-viu);text-underline-offset:4px}
 .p-iluminat .ce-corp ul.il-lista{grid-template-columns:minmax(0,1fr)}
-@media (min-width:961px){.p-iluminat .il-lucrari .cadru{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}.p-iluminat .galerie.il-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,26px);max-width:none}.p-iluminat .galerie.il-g2 li{grid-column:auto;grid-row:auto}.p-iluminat .galerie.il-g2 li a{display:block;flex:none;height:auto;min-height:0;aspect-ratio:.58}.p-iluminat .galerie.il-g2 li:first-child img{object-position:50% 30%}.p-iluminat .galerie.il-g2 li:last-child img{object-position:72% 50%}
+@media (min-width:961px){.p-iluminat .il-lucrari .cadru{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}.p-iluminat .galerie.il-g3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,26px);max-width:none}.p-iluminat .galerie.il-g3 li{grid-column:auto;grid-row:auto}.p-iluminat .galerie.il-g3 li a{display:block;flex:none;height:auto;min-height:0;aspect-ratio:4/3}.p-iluminat .galerie.il-g3 li:first-child{grid-column:1/-1}.p-iluminat .galerie.il-g3 li:first-child a{aspect-ratio:3/2}.p-iluminat .galerie.il-g3 li:nth-child(2) img{object-position:50% 80%}
 @media (min-width:701px) and (max-width:960px){.p-iluminat .il-lucrari .cadru{display:block}.p-iluminat .il-lucrari .cadru>.cap{margin-bottom:28px}}
 .p-iluminat .final .cadru>p{max-width:40em}
 @media (max-width:700px){.p-iluminat .il-trei,.p-iluminat .il-casete{grid-template-columns:minmax(0,1fr)}.p-iluminat .il-lumini .il-trei{gap:36px}}
 .p-iluminat .il-nota b{font-weight:600;color:var(--accent-viu)}
 @media (max-width:960px){.p-iluminat .cat-lista li.cu-poza{grid-template-areas:"nr t f" "nr p p";row-gap:12px}.p-iluminat .cat-poza{margin-top:0}}
 @media (min-width:701px) and (max-width:960px){.p-iluminat .cat-lista li:last-child:nth-child(odd){grid-template-areas:"nr t f" "nr p f"}}
+.p-iluminat .lucrari-tip .galerie.detalii.il-g3 li:nth-child(n+2){grid-column:auto}.p-iluminat .lucrari-tip .galerie.detalii.il-g3 li:nth-child(n+2) a{aspect-ratio:4/3}
+.pentru-nr b{display:inline-block;font-variant-numeric:tabular-nums}
