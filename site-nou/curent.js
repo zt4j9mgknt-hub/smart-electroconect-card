@@ -811,3 +811,9 @@
     gata = pazeste(g, vezi);
   });
 })();
+
+/* 29.12: Casă inteligentă, pe telefon funcțiile sunt o listă de titluri; textul se deschide la apăsare. Fără JavaScript rămâne tot textul. */
+(()=>{const u=document.querySelector('.casa-functii');if(!u||!window.matchMedia)return;const mq=matchMedia('(max-width:760px)');
+const pune=()=>{const da=mq.matches;if(da===u.classList.contains('strange'))return;u.classList.toggle('strange',da);
+[...u.children].forEach(li=>{const h=li.querySelector('h3');if(da){const b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded','false');b.textContent=h.textContent;h.textContent='';h.append(b);b.addEventListener('click',()=>b.setAttribute('aria-expanded',String(li.classList.toggle('f-deschisa'))))}else{h.textContent=h.textContent;li.classList.remove('f-deschisa')}})};
+pune();mq.addEventListener?mq.addEventListener('change',pune):mq.addListener(pune)})();
