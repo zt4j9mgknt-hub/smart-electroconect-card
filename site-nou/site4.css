@@ -1291,3 +1291,32 @@ html:not(.js) .sig3d .led{display:none}
 .p-casa .casa-functii.strange button[aria-expanded="true"]::after{transform:rotate(225deg);margin-bottom:-4px}
 .p-casa .casa-functii.strange li:not(.f-deschisa) p{display:none}
 .p-casa .casa-functii.strange li.f-deschisa p:last-child{padding-bottom:20px}}
+
+/* 29.12: stațiile de încărcare */
+.statii h2 span{color:var(--accent-viu)}
+.statii ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(20px,2.2vw,36px)}
+.statii .st-ac{grid-template-columns:repeat(2,minmax(0,1fr))}
+.statii .st-ac>li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border:1px solid var(--linie-tare);border-top:2px solid var(--accent)}
+.statii .st-poza{display:flex;align-items:center;justify-content:center;padding:22px;background:#fff}
+.statii .st-poza img,.statii .st-poza svg{display:block;width:auto;max-width:100%;height:auto;max-height:420px}
+.statii .st-text{display:flex;flex-direction:column;padding:clamp(22px,2vw,34px)}
+.statii .st-kw{margin:0 0 8px;font:300 clamp(1.75rem,2.4vw,2.25rem)/1.1 var(--titlu);color:var(--accent-viu)}
+.statii h3{margin:0 0 12px;font-size:1.25rem;line-height:1.35;letter-spacing:.04em;color:var(--ceata)}
+.statii li p:not(.st-kw){margin:0;font-size:1.0625rem;line-height:1.6;color:var(--text)}
+.statii li .st-date:not(.st-kw){margin-top:14px;font-size:1rem;color:var(--ceata)}
+.statii .st-text .actiuni{margin-top:auto;padding-top:24px}
+.statii .actiuni .buton{white-space:normal;text-align:center}
+.statii .st-ac .buton{width:100%;padding:0 16px}
+.statii .il-nota h3{margin:0 0 6px}.statii .il-nota p{margin:0}
+.statii .st-dc{margin-top:clamp(48px,5vw,80px);padding-top:clamp(36px,4vw,60px);border-top:1px solid var(--linie-tare)}
+.statii .st-dc ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.statii .st-dc li .st-poza{margin-bottom:18px;border-top:2px solid var(--accent)}
+.statii .st-dc .st-poza svg{height:200px}
+.statii .st-mic{margin:16px 0 0;font-size:1rem;color:var(--text)}
+.statii .st-dc .actiuni{margin-top:28px}
+@media (max-width:1180px){.statii .st-ac>li{grid-template-columns:minmax(0,1fr)}.statii .st-ac img{max-height:240px}}
+@media (max-width:700px){.statii .st-ac,.statii .st-dc ul{grid-template-columns:minmax(0,1fr)}.statii .buton{width:100%}.statii .st-dc .st-poza svg{height:170px}}
+.statii .st-spec{margin:20px 0 0}
+.statii .st-spec div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;padding:9px 0;border-top:1px solid var(--linie);font-size:1rem;line-height:1.45}
+.statii .st-spec dt{color:var(--text)}.statii .st-spec dd{margin:0;color:var(--ceata)}
+.statii .st-dc>.st-spec{max-width:46em}
