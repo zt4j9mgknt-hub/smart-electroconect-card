@@ -817,3 +817,11 @@
 const pune=()=>{const da=mq.matches;if(da===u.classList.contains('strange'))return;u.classList.toggle('strange',da);
 [...u.children].forEach(li=>{const h=li.querySelector('h3');if(da){const b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded','false');b.textContent=h.textContent;h.textContent='';h.append(b);b.addEventListener('click',()=>b.setAttribute('aria-expanded',String(li.classList.toggle('f-deschisa'))))}else{h.textContent=h.textContent;li.classList.remove('f-deschisa')}})};
 pune();mq.addEventListener?mq.addEventListener('change',pune):mq.addListener(pune)})();
+
+/* Curenți slabi: cablurile din casă; trec singure de la un sistem la altul până apasă vizitatorul */
+(()=>{const C=document.querySelector('.cabluri');if(!C)return;const li=[...C.querySelectorAll('li')],g=[...C.querySelectorAll('svg>g')];let i=0,t=0,ales=false,vad=false;
+const pune=n=>{i=n;li.forEach((e,k)=>{e.classList.toggle('on',k===n);e.firstElementChild.setAttribute('aria-pressed',k===n)});g.forEach((e,k)=>e.classList.toggle('on',k===n))};
+const mers=()=>{clearInterval(t);if(vad&&!ales&&!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(()=>pune((i+1)%li.length),4800)};
+li.forEach((e,k)=>e.firstElementChild.addEventListener('click',()=>{ales=true;clearInterval(t);pune(k)}));g[0].classList.remove('on');
+const a=document.querySelector('header');const sus=()=>a&&C.style.setProperty('--cb-sus',Math.max(0,a.getBoundingClientRect().height)+'px');sus();addEventListener('resize',sus);
+new IntersectionObserver(([e])=>{vad=e.isIntersecting;if(vad)pune(i);mers()},{threshold:.35}).observe(C.querySelector('.cb-scena'))})();
