@@ -10,9 +10,10 @@ const pr=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADE
 const NQ=8;
 const G=pr(`#version 300 es
 in vec2 a;uniform vec4 r,v;out vec2 t,s;void main(){t=a;s=r.xy+a*r.zw;vec2 c=(s-v.xy)/v.zw;gl_Position=vec4(c.x*2.-1.,1.-c.y*2.,0,1);}`,`#version 300 es
-precision highp float;in vec2 t,s;uniform sampler2D i;uniform float w,sc,alt,pat;uniform vec2 dim;uniform vec4 qa[${NQ}],qb[${NQ}];uniform float qw[${NQ}];out vec4 o;
+precision highp float;in vec2 t,s;uniform sampler2D i;uniform float w,sc,alt,pat;uniform vec2 dim;uniform vec4 qa[${NQ}],qb[${NQ}];uniform float qw[${NQ}];uniform vec2 dep,hv[8];uniform int hn;out vec4 o;
 float ed(vec2 a,vec2 b,vec2 p){vec2 d=b-a;return (d.x*(p.y-a.y)-d.y*(p.x-a.x))/max(length(d),1e-4);}
-void main(){vec3 c=pow(texture(i,t).rgb,vec3(2.2))*sc;
+void main(){vec2 tt=t;if(pat>=0.&&hn>2){float d=1e4;for(int k=0;k<hn;k++)d=min(d,ed(hv[k],hv[(k+1)%hn],s));tt=t-dep*smoothstep(-7.,3.,d)/dim;}
+vec3 c=pow(texture(i,tt).rgb,vec3(2.2))*sc;
 if(pat>=0.){vec2 e=min(t,1.-t)*dim;o=vec4(c,clamp(min(e.x,e.y)/12.,0.,1.)*pat);return;}
 float m=0.;for(int k=0;k<${NQ};k++){if(qw[k]<=0.)continue;float d=min(min(ed(qa[k].xy,qa[k].zw,s),ed(qa[k].zw,qb[k].xy,s)),min(ed(qb[k].xy,qb[k].zw,s),ed(qb[k].zw,qa[k].xy,s)));m=max(m,qw[k]*clamp(d+.5,0.,1.));}
 o=vec4(c*w*(alt>.5?m:1.-m),0);}`);
@@ -37,7 +38,7 @@ const vedere={x:0,y:0,w:1600,h:1200};
 function marime(){const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);const w=Math.max(2,Math.min(1600,Math.round(b.width*d))),h=Math.max(2,Math.round(w*b.height/Math.max(1,b.width)));const as=w/h;if(as>=4/3){vedere.w=1600;vedere.h=1600/as;vedere.x=0;vedere.y=Math.max(0,Math.min(1200-vedere.h,(1200-vedere.h)*.42))}else{vedere.h=1200;vedere.w=1200*as;vedere.y=0;vedere.x=(1600-vedere.w)*.5}
  q('svg').setAttribute('viewBox',`${vedere.x} ${vedere.y} ${vedere.w} ${vedere.h}`);
  if(w===CW&&h===CH)return;CW=cv.width=w;CH=cv.height=h;if(ft){gl.deleteTexture(ft);gl.deleteFramebuffer(fb)}ft=tex();gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null);fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,ft,0);murdar=true}
-let D,ST={},CA={},murdar=true;const cadT=[tex(),tex()],cadK=['',''];
+let D,ST={},CA={},murdar=true;
 const GR0=['luna','alee','strada','led'];
 // zone care se schimbă: 4 jaluzele, mașina + cablul, poarta, ușa garajului
 const JF=[[.9,2.1,1.2,2.3],[8.35,10.15,.12,2.4],[11,12.2,.9,2.35],[15,16,1.35,2.3]];
@@ -52,17 +53,25 @@ const c={jal:0,parc:0,poarta:0,garaj:0,zi:0,mas:-1,masa:0,flux:0};['hol','liv','
 const quad=(t,r)=>{gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform4f(G.u.r,...r);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
 function strat(k,w){if(w<.002)return;const zi=k==='zi',a=ST[zi?'zA-luna':'sA-'+k],b=ST[zi?'zB-luna':'sB-'+k];gl.uniform1f(G.u.w,w);
  if(a){gl.uniform1f(G.u.alt,0);gl.uniform1f(G.u.sc,a.r[4]);quad(a.t,a.r.slice(0,4))}if(b){gl.uniform1f(G.u.alt,1);gl.uniform1f(G.u.sc,b.r[4]);quad(b.t,b.r.slice(0,4))}}
-function cadru(k,al,u){const e=CA[k];if(!e||!e.im.complete||!e.im.naturalWidth)return;gl.bindTexture(gl.TEXTURE_2D,cadT[u]);if(cadK[u]!==k){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,e.im);cadK[u]=k}gl.uniform1f(G.u.pat,al);gl.uniform1f(G.u.sc,e.r[4]);gl.uniform2f(G.u.dim,e.r[2],e.r[3]);quad(cadT[u],e.r.slice(0,4))}
-const NM=90,NP=20;
+function cadru(k,al,dx=0,dy=0,H){const e=CA[k];if(!e||!e.t)return;gl.uniform1i(G.u.hn,H?H.length:0);if(H)gl.uniform2fv(G.u.hv,H.flat());gl.uniform2f(G.u.dep,dx,dy);gl.uniform1f(G.u.pat,al);gl.uniform1f(G.u.sc,e.r[4]);gl.uniform2f(G.u.dim,e.r[2],e.r[3]);quad(e.t,e.r.slice(0,4))}
+// traseul mașinii (același ca la randare): poziție și direcție după metri
+let NM=90,PD=2,X0=15.6,LT=25.4;
+const tras=d=>{const Q=4.8,L1=X0-2.05,L2=Q*Math.PI/2;if(d<L1)return[X0-d,-13.1,-Math.PI/2];if(d<L1+L2){const t=(d-L1)/Q;return[2.05-Q*Math.sin(t),-8.3-Q*Math.cos(t),-Math.PI/2-t]}return[-2.75,Math.min(-4,-8.3+d-L1-L2),-Math.PI]};
+const drum=y=>-.44+.34*Math.min(1,Math.max(0,(y+11.6)/1.6));
+const cen=d=>{const[x,y]=tras(d);return P(x,y,drum(y)+.7)};
+function contur(d){const[x,y,a]=tras(d),fx=Math.sin(a),fy=-Math.cos(a),z=drum(y),p=[];for(const l of[-2.5,2.5])for(const v of[-1.02,1.02])for(const h of[0,1.45])p.push(P(x+fx*l-fy*v*(h?.8:1),y+fy*l+fx*v*(h?.8:1),z+h));p.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),hl=q=>{const r=[];for(const e of q){while(r.length>1&&cr(r[r.length-2],r[r.length-1],e)<=0)r.pop();r.push(e)}r.pop();return r};return hl(p).concat(hl([...p].reverse())).slice(0,8)}
+const NP=20;
 function desen(){zone(c);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,CW,CH);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(G.p);gl.enable(gl.BLEND);gl.uniform4f(G.u.v,vedere.x,vedere.y,vedere.w,vedere.h);gl.uniform4fv(G.u.qa,qa);gl.uniform4fv(G.u.qb,qb);gl.uniform1fv(G.u.qw,qw);
  gl.blendFunc(gl.ONE,gl.ONE);gl.uniform1f(G.u.pat,-1);strat('luna',1-c.zi);strat('alee',c.alee);strat('strada',c.strada);strat('led',c.led);strat('zi',c.zi);
  gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);
- if(c.poarta>.001&&c.poarta<.999){const f=c.poarta*NP,i=Math.floor(f),n=x=>'p'+String(x).padStart(2,'0');cadru(n(i),1,0);if(f-i>.02)cadru(n(i+1),f-i,1)}
- if(c.mas>=0&&c.masa>.002){const f=Math.min(1,c.mas)*NM,i=Math.floor(f),n=x=>'m'+String(x).padStart(2,'0');cadru(n(i),c.masa,0);if(f-i>.02&&i<NM)cadru(n(i+1),(f-i)*c.masa,1)}
+ if(c.poarta>.001&&c.poarta<.999){const f=c.poarta*NP,i=Math.floor(f),n=x=>'p'+String(x).padStart(2,'0');cadru(n(i),1);if(f-i>.02)cadru(n(i+1),f-i)}
+ if(c.mas>=0&&c.masa>.002){const f=Math.min(1,c.mas)*NM,i=Math.min(NM-1,Math.floor(f)),q=f-i,n=x=>'m'+String(x).padStart(PD,'0'),A=cen(LT*i/NM),B=cen(LT*(i+1)/NM),dx=B[0]-A[0],dy=B[1]-A[1],H=contur(LT*f/NM);cadru(n(i),c.masa,q*dx,q*dy,H);if(q>.004)cadru(n(i+1),q*c.masa,(q-1)*dx,(q-1)*dy,H)}
  gl.blendFunc(gl.ONE,gl.ONE);gl.uniform1f(G.u.pat,-1);for(const k of['hol','liv','amb','buc','dorm','baie','copil','birou','cor','tehnic','garaj','pisc','ter','tv'])strat(k,c[k==='garaj'?'garajl':k]);
  gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,CW,CH);gl.useProgram(F.p);gl.bindTexture(gl.TEXTURE_2D,ft);gl.uniform1f(F.u.ev,.85-.65*c.zi);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 // animare
-let A={},tm=[],gen=0;const ease=(t,l)=>l?t:t<.5?2*t*t:1-(2-2*t)**2/2;
+let A={},tm=[],gen=0;let WP=.36;const her=(t,a,b,m,n)=>{const q=t*t,k=q*t;return(2*k-3*q+1)*a+(k-2*q+t)*m+(3*q-2*k)*b+(k-q)*n};
+// sosirea: vine cu viteză, încetinește la poartă fără să se oprească, apoi se așază ușor
+const ease=(t,l)=>l===3?(t<.42?her(t/.42,0,WP,1.5*WP,.15):her((t-.42)/.58,WP,1,.207,0)):l?t:t<.5?2*t*t:1-(2-2*t)**2/2;
 function tinta(p,d=900,l){for(const k in p){if(!(k in c))continue;if(lin||d<=0){delete A[k];c[k]=p[k]}else A[k]={a:c[k],b:p[k],t:performance.now(),d,l}}murdar=true}
 function bucla(n){for(const k in A){const e=A[k],f=Math.max(0,Math.min(1,(n-e.t)/e.d));c[k]=e.a+(e.b-e.a)*ease(f,e.l);if(f>=1)delete A[k];murdar=true}if(murdar&&D){murdar=false;desen()}requestAnimationFrame(bucla)}
 // text sub casă
@@ -77,11 +86,11 @@ const B={...N,zi:0,jal:0,parc:0,poarta:0,garaj:0,mas:-1,masa:0,alee:1,strada:1,l
 // [ms, ținte, durată, texte, flux]
 const S=[
 ['Bun venit acasă','Ajungeți pe drum, iar poarta se deschide. Intrați în curte și casa e deja pregătită.',B,{ora:'18:40',lum:'stinse',jal:'ridicate',temp:'19 °C',e4:'Mașina',v4:'pe drum'},[
- [0,{mas:0,masa:1},0],[250,{mas:.36},2600],[500,{poarta:1},2500,{v4:'poarta se deschide'}],[2850,{mas:1},4600],[3600,{ter:.6}],[4700,{hol:1},900,{lum:'intrare și hol'}],[5600,{poarta:0},2600,{v4:'poarta se închide'}],[5700,{liv:.9,amb:1},1300],[6300,{buc:1,cor:.6},1200,{lum:'hol, living, bucătărie',temp:[19,22,2600,' °C']}],[6700,{jal:.55},2200,{jal:'pe jumătate'}],[7700,{masa:0,parc:1},900],[8700,{},0,{v4:[41,46,5000,'%, se încarcă']}]]],
+ [0,{mas:0,masa:1},0],[250,{mas:1},7300],[400,{poarta:1},2500,{v4:'poarta se deschide'}],[3600,{ter:.6}],[4700,{hol:1},900,{lum:'intrare și hol'}],[6500,{poarta:0},2600,{v4:'poarta se închide'}],[5700,{liv:.9,amb:1},1300],[6300,{buc:1,cor:.6},1200,{lum:'hol, living, bucătărie',temp:[19,22,2600,' °C']}],[6700,{jal:.55},2200,{jal:'pe jumătate'}],[7600,{masa:0,parc:1},900],[9300,{},0,{v4:[41,46,5000,'%, se încarcă']}]]],
 ['Bună dimineața','Jaluzelele se ridică încet, iar baia e deja caldă când intrați.',{...B,parc:1,jal:1,alee:0,strada:1},{ora:'06:45',lum:'stinse',jal:'coborâte',temp:'19 °C',e4:'Baia',v4:'se încălzește'},[
  [600,{dorm:.35},2500,{lum:'dormitor, slab'}],[1600,{baie:1},1400,{lum:'dormitor și baie',temp:[19,22,3000,' °C']}],[2300,{zi:1,strada:0},5200,{ora:'07:15'}],[2800,{jal:0},4200,{jal:'se ridică'}],[4600,{buc:.7},1500,{v4:'24 °C'}],[7100,{dorm:0,baie:0,buc:0},1600,{jal:'ridicate',lum:'stinse, e lumină afară'}]]],
 ['Plec de acasă','O singură apăsare: casa se stinge, poarta se închide în urma dumneavoastră și pornește alarma.',{...B,parc:1,hol:1,liv:.9,amb:1,buc:1,dorm:.8,cor:.7,ter:.5},{ora:'06:50',lum:'aprinse',jal:'ridicate',temp:'22 °C',e4:'Alarma',v4:'oprită'},[
- [700,{dorm:0,cor:0},900,{lum:'se sting pe rând'}],[1300,{buc:0},900],[1900,{liv:0,amb:0},1000],[1900,{jal:1},2800,{jal:'coboară'}],[2700,{hol:0,ter:0},900,{temp:[22,18,3000,' °C']}],[2500,{poarta:1},2300],[3300,{mas:1,masa:1},0],[3400,{parc:0},400],[4300,{mas:0},5200,{lum:'stinse în casă',jal:'coborâte'}],[8300,{poarta:0},2400],[9300,{masa:0},700],[10700,{alee:0},1200,{v4:'pornită'}]]],
+ [700,{dorm:0,cor:0},900,{lum:'se sting pe rând'}],[1300,{buc:0},900],[1900,{liv:0,amb:0},1000],[1900,{jal:1},2800,{jal:'coboară'}],[2700,{hol:0,ter:0},900,{temp:[22,18,3000,' °C']}],[2500,{poarta:1},2300],[3300,{mas:1,masa:1},0],[3400,{parc:0},400],[4300,{mas:0},6200,{lum:'stinse în casă',jal:'coborâte'}],[8300,{poarta:0},2400],[10500,{masa:0},300],[11000,{alee:0},1200,{v4:'pornită'}]]],
 ['Cinema','Jaluzelele coboară, lumina scade, iar filmul poate începe.',{...B,parc:1,liv:.9,amb:1,buc:.9,hol:.6,cor:.5,ter:.5},{ora:'21:00',lum:'aprinse',jal:'ridicate',temp:'22 °C',e4:'Ecranul',v4:'oprit'},[
  [600,{jal:1},2800,{jal:'coboară'}],[1300,{buc:0,cor:0},1700,{lum:'scad treptat'}],[2100,{liv:0,hol:0,ter:0},2400],[3300,{tv:1},900,{v4:'pornit',jal:'coborâte'}],[4300,{amb:.45},1800,{lum:'doar banda din spatele ecranului'}]]],
 ['Seară la piscină','Apa, terasa și grădina se luminează dintr-o singură apăsare.',{...B,parc:1,liv:.7,amb:.7,buc:.7,alee:0},{ora:'21:30',lum:'în casă',jal:'ridicate',temp:'22 °C',e4:'Piscina',v4:'stinsă'},[
@@ -95,13 +104,15 @@ const S=[
 function start(i){const g=++gen;tm.forEach(clearTimeout);tm=[];for(const k in A)delete A[k];const[,x,b,t0,p]=S[i];R.querySelectorAll('.cd-but button').forEach((e,k)=>e.setAttribute('aria-pressed',k===i));q('.cd-text').textContent=x;flux();
  const ap=c.mas>=0&&c.masa>0;if(ap){c.masa=0}const init={...b};delete init.poarta;c.poarta=b.poarta||0;c.mas=b.mas;delete init.mas;tinta(init,lin?0:700);scrie(t0);
  if(lin){for(const[,o,,t,f]of p){tinta({...o,mas:-1,masa:0},0);t&&scrie(t);f&&flux(f)}return}
- for(const[ms,o,d,t,f]of p)tm.push(setTimeout(()=>{if(g!==gen)return;tinta(o,d??900,'mas'in o&&d>3000?0:0);t&&scrie(t);f!==undefined&&flux(f)},ms+750))}
+ for(const[ms,o,d,t,f]of p)tm.push(setTimeout(()=>{if(g!==gen)return;tinta(o,d??900,o.mas===1&&d?3:0);t&&scrie(t);f!==undefined&&flux(f)},ms+750))}
 q('.cd-but').innerHTML=S.map(([n])=>`<button type="button" aria-pressed="false">${n}</button>`).join('');
 q('.cd-but').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D)start([...b.parentNode.children].indexOf(b))});
 const img=u=>new Promise((k,n)=>{const i=new Image();i.decoding='async';i.onload=()=>k(i);i.onerror=n;i.src=BZ+u+'.webp'});
 async function porneste(){const J=await(await fetch(BZ+'date.json?'+(R.dataset.v||''))).json();const inc=async(l)=>Promise.all(l.map(async k=>{const i=await img(k);await i.decode?.().catch(()=>{});ST[k]={t:tex(i),r:J.str[k]}}));
  const nume=Object.keys(J.str);marime();await inc(nume.filter(k=>k.startsWith('sA')));D=J;Object.assign(c,{liv:.85,amb:.9,buc:.8,hol:.7,dorm:.5,cor:.5,ter:.9,pisc:1,alee:1,strada:1});murdar=true;R.classList.add('gata');if(!J.str['zA-luna'])[1,6].forEach(i=>q('.cd-but').children[i].hidden=true);requestAnimationFrame(bucla);
- await inc(nume.filter(k=>!k.startsWith('sA')));tinta({parc:1},600);for(const k in J.cad){CA[k]={im:null,r:J.cad[k]};const i=new Image();i.src=BZ+k+'.webp';CA[k].im=i}
+ await inc(nume.filter(k=>!k.startsWith('sA')));tinta({parc:1},600);{const m=Object.keys(J.cad).filter(k=>k[0]==='m');NM=m.length-1;PD=m[0].length-1;if(NM>100)X0=31;LT=X0-2.05+4.8*Math.PI/2+4.3;WP=1-16.3/LT;
+ // toate cadrele stau gata pe placa video, ca mișcarea să nu aștepte după nimic
+ const L=Object.keys(J.cad);let p=0;const unul=async()=>{while(p<L.length){const k=L[p++],i=await img(k);await i.decode?.().catch(()=>{});await new Promise(requestAnimationFrame);CA[k]={t:tex(i),r:J.cad[k]};murdar=true}};await Promise.all([1,2,3,4,5,6].map(unul))}
  R.classList.add('tot')}
 scrie({ora:'20:00',lum:'aprinse',jal:'ridicate',temp:'22 °C',e4:'Mașina',v4:'se încarcă'});q('.cd-text').textContent='Alegeți un scenariu și priviți casa.';
 new ResizeObserver(()=>{marime()}).observe(cv);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fara()});
