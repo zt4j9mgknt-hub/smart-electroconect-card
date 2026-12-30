@@ -10,13 +10,20 @@ const pr=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADE
 const NQ=8;
 const G=pr(`#version 300 es
 in vec2 a;uniform vec4 r,v;out vec2 t,s;void main(){t=a;s=r.xy+a*r.zw;vec2 c=(s-v.xy)/v.zw;gl_Position=vec4(c.x*2.-1.,1.-c.y*2.,0,1);}`,`#version 300 es
-precision highp float;in vec2 t,s;uniform sampler2D i;uniform float w,sc,alt,pat;uniform vec2 dim;uniform vec4 qa[${NQ}],qb[${NQ}];uniform float qw[${NQ}];uniform vec2 dep,hv[8];uniform int hn;out vec4 o;
+precision highp float;in vec2 t,s;uniform sampler2D i;uniform float w,sc,alt,pat;uniform vec2 dim;uniform sampler2D ms;uniform vec2 dep,hv[8];uniform int hn;out vec4 o;
 float ed(vec2 a,vec2 b,vec2 p){vec2 d=b-a;return (d.x*(p.y-a.y)-d.y*(p.x-a.x))/max(length(d),1e-4);}
 void main(){vec2 tt=t;if(pat>=0.&&hn>2){float d=1e4;for(int k=0;k<hn;k++)d=min(d,ed(hv[k],hv[(k+1)%hn],s));tt=t-dep*smoothstep(-7.,3.,d)/dim;}
 vec3 c=pow(texture(i,tt).rgb,vec3(2.2))*sc;
 if(pat>=0.){vec2 e=min(t,1.-t)*dim;o=vec4(c,clamp(min(e.x,e.y)/12.,0.,1.)*pat);return;}
-float m=0.;for(int k=0;k<${NQ};k++){if(qw[k]<=0.)continue;float d=min(min(ed(qa[k].xy,qa[k].zw,s),ed(qa[k].zw,qb[k].xy,s)),min(ed(qb[k].xy,qb[k].zw,s),ed(qb[k].zw,qa[k].xy,s)));m=max(m,qw[k]*clamp(d+.5,0.,1.));}
-o=vec4(c*w*(alt>.5?m:1.-m),0);}`);
+float m=texelFetch(ms,ivec2(gl_FragCoord.xy),0).r;o=vec4(c*w*(alt>.5?m:1.-m),0);}`);
+const K=pr(`#version 300 es
+in vec2 a;uniform vec4 v;out vec2 s;void main(){s=v.xy+a*v.zw;gl_Position=vec4(a.x*2.-1.,1.-a.y*2.,0,1);}`,`#version 300 es
+precision highp float;in vec2 s;uniform vec4 qa[${NQ}],qb[${NQ}];uniform float qw[${NQ}];out vec4 o;
+float ed(vec2 a,vec2 b,vec2 p){vec2 d=b-a;return (d.x*(p.y-a.y)-d.y*(p.x-a.x))/max(length(d),1e-4);}
+void main(){float m=0.;for(int k=0;k<${NQ};k++){if(qw[k]<=0.)continue;float d=min(min(ed(qa[k].xy,qa[k].zw,s),ed(qa[k].zw,qb[k].xy,s)),min(ed(qb[k].xy,qb[k].zw,s),ed(qb[k].zw,qa[k].xy,s)));m=max(m,qw[k]*clamp(d+.5,0.,1.));}o=vec4(m);}`);
+const C=pr(`#version 300 es
+in vec2 a;out vec2 t;void main(){t=a;gl_Position=vec4(a*2.-1.,0,1);}`,`#version 300 es
+precision highp float;in vec2 t;uniform sampler2D i;out vec4 o;void main(){o=vec4(texture(i,t).rgb,1);}`);
 const F=pr(`#version 300 es
 in vec2 a;out vec2 t;void main(){t=a;gl_Position=vec4(a*2.-1.,0,1);}`,`#version 300 es
 precision highp float;in vec2 t;uniform sampler2D i;uniform float ev;out vec4 o;const float X[18]=float[18](0.0000,0.0275,0.0902,0.1647,0.2353,0.2941,0.3412,0.3882,0.4353,0.4824,0.5294,0.5843,0.6392,0.7020,0.7686,0.8353,0.9137,1.0000);const float Y[18]=float[18](0.0000,0.0353,0.0902,0.1529,0.2196,0.2824,0.3412,0.4039,0.4706,0.5294,0.5922,0.6588,0.7176,0.7804,0.8392,0.9020,0.9765,1.0000);float lu(float v){for(int i=1;i<18;i++)if(v<=X[i])return mix(Y[i-1],Y[i],(v-X[i-1])/(X[i]-X[i-1]));return 1.;}
@@ -33,11 +40,11 @@ c=vec3(lu(c.r),lu(c.g),lu(c.b));float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.98
 const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 const tex=im=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);if(im)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t};
 gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
-let ft,fb,CW=0,CH=0;
+let ft,fb,CW=0,CH=0,BF={},semn={};
 const vedere={x:0,y:0,w:1600,h:1200};
-function marime(){const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);const w=Math.max(2,Math.min(1600,Math.round(b.width*d))),h=Math.max(2,Math.round(w*b.height/Math.max(1,b.width)));const as=w/h;if(as>=4/3){vedere.w=1600;vedere.h=1600/as;vedere.x=0;vedere.y=Math.max(0,Math.min(1200-vedere.h,(1200-vedere.h)*.42))}else{vedere.h=1200;vedere.w=1200*as;vedere.y=0;vedere.x=(1600-vedere.w)*.5}
+function marime(){const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);const w=Math.max(2,Math.min(b.width<700?900:1600,Math.round(b.width*d))),h=Math.max(2,Math.round(w*b.height/Math.max(1,b.width)));const as=w/h;if(as>=4/3){vedere.w=1600;vedere.h=1600/as;vedere.x=0;vedere.y=Math.max(0,Math.min(1200-vedere.h,(1200-vedere.h)*.42))}else{vedere.h=1200;vedere.w=1200*as;vedere.y=0;vedere.x=(1600-vedere.w)*.5}
  q('svg').setAttribute('viewBox',`${vedere.x} ${vedere.y} ${vedere.w} ${vedere.h}`);
- if(w===CW&&h===CH)return;CW=cv.width=w;CH=cv.height=h;if(ft){gl.deleteTexture(ft);gl.deleteFramebuffer(fb)}ft=tex();gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null);fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,ft,0);murdar=true}
+ if(w===CW&&h===CH)return;CW=cv.width=w;CH=cv.height=h;for(const k in BF){gl.deleteTexture(BF[k].t);gl.deleteFramebuffer(BF[k].f)}semn={};for(const k of['tot','fond','lum','masca']){const t=tex();if(k==='masca')gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);BF[k]={t,f}}ft=BF.tot.t;fb=BF.tot.f;murdar=true}
 let D,ST={},CA={},murdar=true;
 const GR0=['luna','alee','strada','led'];
 // zone care se schimbă: 4 jaluzele, mașina + cablul, poarta, ușa garajului
@@ -61,12 +68,21 @@ const drum=y=>-.44+.34*Math.min(1,Math.max(0,(y+11.6)/1.6));
 const cen=d=>{const[x,y]=tras(d);return P(x,y,drum(y)+.7)};
 function contur(d){const[x,y,a]=tras(d),fx=Math.sin(a),fy=-Math.cos(a),z=drum(y),p=[];for(const l of[-2.5,2.5])for(const v of[-1.02,1.02])for(const h of[0,1.45])p.push(P(x+fx*l-fy*v*(h?.8:1),y+fy*l+fx*v*(h?.8:1),z+h));p.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),hl=q=>{const r=[];for(const e of q){while(r.length>1&&cr(r[r.length-2],r[r.length-1],e)<=0)r.pop();r.push(e)}r.pop();return r};return hl(p).concat(hl([...p].reverse())).slice(0,8)}
 const NP=20;
-function desen(){zone(c);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,CW,CH);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(G.p);gl.enable(gl.BLEND);gl.uniform4f(G.u.v,vedere.x,vedere.y,vedere.w,vedere.h);gl.uniform4fv(G.u.qa,qa);gl.uniform4fv(G.u.qb,qb);gl.uniform1fv(G.u.qw,qw);
- gl.blendFunc(gl.ONE,gl.ONE);gl.uniform1f(G.u.pat,-1);strat('luna',1-c.zi);strat('alee',c.alee);strat('strada',c.strada);strat('led',c.led);strat('zi',c.zi);
- gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);
+const KF=['alee','strada','led','zi'],KL=['hol','liv','amb','buc','dorm','baie','copil','birou','cor','tehnic','garajl','pisc','ter','tv'];
+const sters=f=>{gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT)};
+const lipit=t=>{gl.useProgram(C.p);gl.bindTexture(gl.TEXTURE_2D,t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+const strG=()=>{gl.useProgram(G.p);gl.uniform4f(G.u.v,vedere.x,vedere.y,vedere.w,vedere.h);gl.uniform1i(G.u.ms,1);gl.uniform1f(G.u.pat,-1);gl.uniform1i(G.u.hn,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,BF.masca.t);gl.activeTexture(gl.TEXTURE0)};
+function desen(){gl.viewport(0,0,CW,CH);gl.disable(gl.BLEND);const nr=Object.keys(ST).length;
+ // se recalculează doar ce s-a schimbat: masca, fundalul sau luminile din casă
+ const sm=[c.jal,c.parc,c.poarta>=.999,c.garaj].join();if(sm!==semn.m){semn.m=sm;semn.f=semn.l='';zone(c);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0);gl.bindFramebuffer(gl.FRAMEBUFFER,BF.masca.f);gl.useProgram(K.p);gl.uniform4f(K.u.v,vedere.x,vedere.y,vedere.w,vedere.h);gl.uniform4fv(K.u.qa,qa);gl.uniform4fv(K.u.qb,qb);gl.uniform1fv(K.u.qw,qw);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+ const sf=nr+KF.map(k=>c[k]).join();if(sf!==semn.f){semn.f=sf;strG();sters(BF.fond.f);strat('luna',1-c.zi);KF.forEach(k=>strat(k,c[k]))}
+ const sl=nr+KL.map(k=>c[k]).join();if(sl!==semn.l){semn.l=sl;strG();sters(BF.lum.f);KL.forEach(k=>strat(k==='garajl'?'garaj':k,c[k]))}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.disable(gl.BLEND);lipit(BF.fond.t);gl.enable(gl.BLEND);
+ strG();gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);
  if(c.poarta>.001&&c.poarta<.999){const f=c.poarta*NP,i=Math.floor(f),n=x=>'p'+String(x).padStart(2,'0');cadru(n(i),1);if(f-i>.02)cadru(n(i+1),f-i)}
  if(c.mas>=0&&c.masa>.002){const f=Math.min(1,c.mas)*NM,i=Math.min(NM-1,Math.floor(f)),q=f-i,n=x=>'m'+String(x).padStart(PD,'0'),A=cen(LT*i/NM),B=cen(LT*(i+1)/NM),dx=B[0]-A[0],dy=B[1]-A[1],H=contur(LT*f/NM);cadru(n(i),c.masa,q*dx,q*dy,H);if(q>.004)cadru(n(i+1),q*c.masa,(q-1)*dx,(q-1)*dy,H)}
- gl.blendFunc(gl.ONE,gl.ONE);gl.uniform1f(G.u.pat,-1);for(const k of['hol','liv','amb','buc','dorm','baie','copil','birou','cor','tehnic','garaj','pisc','ter','tv'])strat(k,c[k==='garaj'?'garajl':k]);
+ gl.blendFunc(gl.ONE,gl.ONE);lipit(BF.lum.t);
  gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,CW,CH);gl.useProgram(F.p);gl.bindTexture(gl.TEXTURE_2D,ft);gl.uniform1f(F.u.ev,.85-.65*c.zi);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 // animare
 let A={},tm=[],gen=0;let WP=.36;const her=(t,a,b,m,n)=>{const q=t*t,k=q*t;return(2*k-3*q+1)*a+(k-2*q+t)*m+(3*q-2*k)*b+(k-q)*n};
