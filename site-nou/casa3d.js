@@ -134,4 +134,4 @@ async function porneste(){const J={"str":{"sA-amb":[806,184,576,344,1.105],"sA-b
 scrie({ora:'20:00',lum:'aprinse',jal:'ridicate',temp:'22 °C',e4:'Mașina',v4:'se încarcă'});q('.cd-text').textContent='Alegeți un scenariu și priviți casa.';
 new ResizeObserver(()=>{marime()}).observe(cv);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fara()});
 window.__cd={c,S,start,tinta,desen,CA,ST,get D(){return D},A};
-if('IntersectionObserver'in window&&!location.hash){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();porneste().catch(fara)}},{rootMargin:'600px'});o.observe(R)}else porneste().catch(e=>{console.error(e);fara()})})();
+if('IntersectionObserver'in window&&!location.hash){const o=new IntersectionObserver(e=>{if(e.some(z=>z.isIntersecting)){o.disconnect();porneste().catch(fara)}},{rootMargin:'600px'});o.observe(R)}else porneste().catch(e=>{console.error(e);fara()})})();
