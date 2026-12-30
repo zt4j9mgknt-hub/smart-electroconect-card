@@ -1394,3 +1394,5 @@ html:not(.js) .sig3d .led{display:none}
 .cb-scena svg .on .cb-ghid{stroke-dasharray:none;transition-delay:.2s}
 @media (max-width:960px){.cb-scena .cb-c{stroke-width:3.4}.cb-scena .cb-u{stroke-width:5.500}}
 @media (max-width:700px){.cb-nume{font-size:42px}}
+/* 30.12: Mentenanță: raportul, sub lista de verificări */
+.ment-raport{margin-top:clamp(28px,3vw,44px)}
