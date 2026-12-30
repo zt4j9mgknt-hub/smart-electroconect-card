@@ -60,15 +60,22 @@
 @media (max-width:700px){
   .clum{scroll-margin-top:-70px}
   .cl-tine::after{content:"";display:block;height:50svh}.cl-tine>.clum{position:sticky;top:46px;margin-top:0}.cl-tine{margin-top:26px}.cl-tine+.cl-nota{margin-top:12px!important}
-  .cl-scena{aspect-ratio:auto;height:clamp(176px,calc(100svh - 408px),66.7vw)}
+  .cl-scena{aspect-ratio:auto;height:clamp(144px,calc(100svh - 440px),66.7vw)}
   .cl-com{padding:10px 16px 12px;gap:10px}
   .cl-com p.cl-ex{font-size:.9375rem;line-height:1.4;min-height:2.8em;display:flex;align-items:center}
   .cl-but{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;flex:none}
   .cl-but button{grid-column:span 2;justify-content:center;text-align:center;min-height:50px;padding:6px 4px;font-size:.875rem;line-height:1.25}
   .cl-but button:nth-child(n+4),.cl-but button:last-child{grid-column:span 3;min-height:44px}
   .cl-but button::after{display:none}
-  .cl-reg{display:flex;align-items:center;gap:14px}.cl-reg span{flex:none;margin:0;gap:8px;min-width:118px;font-size:.875rem}.cl-reg input{flex:1;min-width:0}
+
   .clum .cl-temp button{min-height:44px;padding:6px;font-size:.875rem}
 }
 
 .p-iluminat .il-ex{margin:34px 0 14px;font-size:1.05rem;letter-spacing:.04em;color:#D19A63}.p-iluminat .il-rg{max-width:720px;margin:0 0 22px}
+.cl-rl{display:flex;align-items:center;gap:10px;margin:0;min-height:30px;font-size:.9375rem;white-space:nowrap}
+.cl-rl .cl-rn{margin:0;display:inline;font-size:inherit}.cl-rl output{color:#E8B27C}
+.cl-com .cl-tot{margin-left:auto;width:auto;min-height:28px;padding:3px 10px;font:inherit;font-size:.8125rem;color:#E8B27C;background:none;border:1px solid rgba(209,154,99,.45);cursor:pointer}
+.cl-com .cl-tot[aria-pressed="true"]{background:#D19A63;color:#0a0f18}
+.cl-reg input:disabled{opacity:.35;cursor:default}
+.cl-but button{position:relative}.cl-but button::before{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:var(--n,0%);background:#D19A63;transition:width .2s}
+.cl-but button.sel{background:rgba(209,154,99,.24);color:#F3CFA6}

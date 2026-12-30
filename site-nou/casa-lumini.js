@@ -1,7 +1,7 @@
 /* Iluminat: casa 3D cu luminile pe comenzi separate (straturi de lumină randate, adunate în browser) */
 (()=>{const R=document.getElementById('cl');if(!R)return;const cv=R.querySelector('canvas'),gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'low-power',preserveDrawingBuffer:/proba/.test(location.hash)});
 const fara=()=>R.classList.add('cl-fara');if(!gl){fara();return}
-const N=["luna","strada","led","princ","lucru","accent","seara","alee","ter","pisc"],ZI={princ:1.15,lucru:1.25,accent:4.2,seara:1.35,alee:1,ter:1.3,pisc:.8},FU={luna:.5,strada:.7};
+const N=["luna","strada","led","princ","lucru","accent","seara","alee","ter","pisc"],ZI={princ:1.15,lucru:1.25,accent:4.2,seara:1.35,alee:1,ter:1.3,pisc:.8},FU={luna:.24,strada:.7};
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};const p=gl.createProgram();
 gl.attachShader(p,sh(gl.VERTEX_SHADER,`#version 300 es
 in vec2 a;out vec2 s;void main(){s=vec2(440.,96.)+a*vec2(1110.,740.);gl_Position=vec4(a.x*2.-1.,1.-a.y*2.,0,1);}`));
@@ -34,18 +34,20 @@ gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 N.forEach((n,i)=>gl.uniform1i(gl.getUniformLocation(p,'u'+i),i));const uk=gl.getUniformLocation(p,'k[0]');
 const lin=matchMedia('(prefers-reduced-motion:reduce)').matches,but=[...R.querySelectorAll('[data-l]')],reg=R.querySelector('input'),temp=[...R.querySelectorAll('[data-t]')];
-const on={princ:0,lucru:0,accent:0,seara:0,ext:0},v={princ:0,lucru:0,accent:0,seara:0,ext:0,n:1,t:0};let niv=1,t=0,gata=false,ultim=0,merge=false;
+const on={princ:0,lucru:0,accent:0,seara:0,ext:0},v={princ:0,lucru:0,accent:0,seara:0,ext:0,t:0},niv={princ:1,lucru:1,accent:1,seara:1,ext:1},nume=R.querySelector('.cl-rn'),proc=R.querySelector('output'),tot=R.querySelector('.cl-tot');let sel=null,imp=false,t=0,gata=false,ultim=0,merge=false;
 const desen=()=>{const w=Math.min(1110,Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1)))||2,h=Math.round(w*2/3);if(cv.width!==w){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);
- const T=[1.08-.26*v.t,.97+.12*v.t,.66+1.29*v.t],U=[1,1,1],A=[2.7-1.7*v.t,1.02-.02*v.t,.5+.5*v.t],K=new Float32Array(N.length*3);N.forEach((n,i)=>{const e=n==='alee'||n==='ter'||n==='pisc'?v.ext:v[n],m=e===undefined?(FU[n]||1):e*ZI[n]*v.n,Q=e===undefined?U:n==='pisc'?A:T;for(let j=0;j<3;j++)K[i*3+j]=m*Q[j]});gl.uniform3fv(uk,K);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
-const pas=a=>{const d=Math.min(60,a-ultim);ultim=a;let m=false;const F=1-Math.exp(-d/210);const L={...on,n:niv**2,t};for(const k in L){const x=L[k]-v[k];if(Math.abs(x)>.002){v[k]=lin?L[k]:v[k]+x*F;m=true}else v[k]=L[k]}if(gata)desen();if(m)requestAnimationFrame(pas);else merge=false};
+ const T=[1.08-.26*v.t,.97+.12*v.t,.66+1.29*v.t],U=[1,1,1],A=[2.7-1.7*v.t,1.02-.02*v.t,.5+.5*v.t],K=new Float32Array(N.length*3);N.forEach((n,i)=>{const e=n==='alee'||n==='ter'||n==='pisc'?v.ext:v[n],m=e===undefined?(FU[n]||1):e*ZI[n],Q=e===undefined?U:n==='pisc'?A:T;for(let j=0;j<3;j++)K[i*3+j]=m*Q[j]});gl.uniform3fv(uk,K);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+const pas=a=>{const d=Math.min(60,a-ultim);ultim=a;let m=false;const F=1-Math.exp(-d/210);const L={t};for(const k in on)L[k]=on[k]?Math.pow(niv[k],.8):0;for(const k in L){const x=L[k]-v[k];if(Math.abs(x)>.0004){v[k]=lin?L[k]:v[k]+x*F;m=true}else v[k]=L[k]}if(gata)desen();if(m)requestAnimationFrame(pas);else merge=false};
 const misca=()=>{if(!merge){merge=true;ultim=performance.now();requestAnimationFrame(pas)}};
-const pune=(k,x)=>{on[k]=x?1:0;const b=but.find(e=>e.dataset.l===k);b.setAttribute('aria-pressed',!!x);misca()};
+const pune=(k,x)=>{on[k]=x?1:0;const b=but.find(e=>e.dataset.l===k);b.setAttribute('aria-pressed',!!x);arata();misca()};
+const arata=()=>{const toate=but.every(b=>on[b.dataset.l]);if(!toate)imp=false;if(sel&&!on[sel])sel=null;tot.hidden=!toate;tot.setAttribute('aria-pressed',imp);but.forEach(b=>{const k=b.dataset.l;b.classList.toggle('sel',imp||k===sel);b.style.setProperty('--n',on[k]?Math.round(niv[k]*100)+'%':'0%')});const k=sel||(imp?'princ':null),p=k?Math.round(niv[k]*100):100;nume.textContent=imp?'Toate':k?but.find(b=>b.dataset.l===k).textContent:'Intensitate';proc.textContent=k?p+'%':'';reg.disabled=!k;reg.value=Math.round(1000*Math.pow((p-1)/99,1/2.2));reg.setAttribute('aria-valuetext',p+'%');reg.setAttribute('aria-label','Intensitate: '+nume.textContent)};
 let ceas=[];const stop=()=>{ceas.forEach(clearTimeout);ceas=[]};
-but.forEach(b=>b.addEventListener('click',()=>{stop();pune(b.dataset.l,!on[b.dataset.l])}));
-reg.addEventListener('input',()=>{stop();niv=reg.value/100;R.querySelector('output').textContent=reg.value+'%';misca()});
+but.forEach(b=>b.addEventListener('click',()=>{stop();const k=b.dataset.l;if(imp){imp=false;sel=k;arata();return}if(on[k]&&sel!==k){sel=k;arata();return}const x=!on[k];sel=x?k:Object.keys(on).filter(z=>z!==k&&on[z]).pop()||null;pune(k,x)}));
+tot.addEventListener('click',()=>{stop();imp=!imp;if(!sel)sel='princ';arata()});
+reg.addEventListener('input',()=>{stop();const pr=Math.max(1,Math.round(1+99*Math.pow(reg.value/1000,2.2)));for(const k in niv)if(imp||k===sel)niv[k]=pr/100;const poz=reg.value;arata();reg.value=poz;misca()});
 temp.forEach(b=>b.addEventListener('click',()=>{stop();t=+b.dataset.t;temp.forEach(e=>e.setAttribute('aria-pressed',e===b));misca()}));
 const img=u=>new Promise((k,n)=>{const i=new Image();i.onload=()=>k(i);i.onerror=n;i.src='casa3d/lumini/'+u+'.webp'});
 const porneste=async()=>{const L=await Promise.all(N.map(img));gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);L.forEach((im,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b)});gata=true;R.classList.add('gata');desen()};
-const intro=()=>{['ext','princ','lucru','accent','seara'].forEach((k,i)=>ceas.push(setTimeout(()=>pune(k,1),500+i*750)));ceas.push(setTimeout(()=>{pune('princ',0);pune('lucru',0)},5600))};
-new ResizeObserver(()=>gata&&desen()).observe(cv);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gata=false;fara()});window.__cl={pune,stop};
+const intro=()=>{['ext','princ','lucru','accent','seara'].forEach((k,i)=>ceas.push(setTimeout(()=>pune(k,1),500+i*750)));ceas.push(setTimeout(()=>{pune('princ',0);pune('lucru',0);sel='seara';arata()},5600))};
+new ResizeObserver(()=>gata&&desen()).observe(cv);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gata=false;fara()});arata();window.__cl={pune,stop,niv};
 const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();porneste().then(()=>{const u=new IntersectionObserver(x=>{if(x[0].isIntersecting){u.disconnect();intro()}},{threshold:.4});u.observe(cv)}).catch(fara)}},{rootMargin:'600px'});o.observe(R)})();
