@@ -1320,3 +1320,32 @@ html:not(.js) .sig3d .led{display:none}
 .statii .st-spec div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;padding:9px 0;border-top:1px solid var(--linie);font-size:1rem;line-height:1.45}
 .statii .st-spec dt{color:var(--text)}.statii .st-spec dd{margin:0;color:var(--ceata)}
 .statii .st-dc>.st-spec{max-width:46em}
+
+/* 30.12: casa 3D interactivă (pagina Casă inteligentă) */
+.cd{padding:0;margin:0;gap:0;border:1px solid rgba(209,154,99,.35);background:#07101f}
+.p-casa .cd-scena{position:relative;aspect-ratio:3/2;overflow:hidden;background:#050d1a url(casa3d/afis.webp) center 30%/cover}
+.p-casa .cd-scena canvas,.p-casa .cd-scena svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.p-casa .cd-scena canvas{opacity:0;transition:opacity .5s}.p-casa .gata .cd-scena canvas{opacity:1}
+.p-casa .cd-scena svg{pointer-events:none}
+.p-casa .cd-scena [data-f]{opacity:0;transition:opacity .8s}.p-casa .cd-scena [data-f].on{opacity:1}
+.p-casa .cd-l0,.p-casa .cd-l1{fill:none;stroke:#C4681C;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.p-casa .cd-l0{opacity:.95}.p-casa .cd-l1{stroke:#fff1da;stroke-dasharray:12 32;animation:cdf 2.4s linear infinite}.p-casa .inv .cd-l1{animation-direction:reverse}
+@keyframes cdf{to{stroke-dashoffset:-88}}
+.p-casa .cd-ora{position:absolute;left:18px;top:14px;font-size:16px;letter-spacing:.08em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #000}
+.p-casa .cd-ex{margin:0;padding:0 18px 16px;font-size:13px;line-height:1.55;color:#a9b5c6}
+.p-casa .cd-stare{display:grid;grid-template-columns:repeat(4,1fr);margin:0;border-block:1px solid rgba(209,154,99,.35)}
+.p-casa .cd-stare div{padding:13px 16px;border-left:1px solid rgba(255,255,255,.1);min-width:0}.p-casa .cd-stare div:first-child{border-left:0}
+.p-casa .cd-stare dt{font-size:12px;color:#D19A63;letter-spacing:.04em}.p-casa .cd-stare dd{margin:3px 0 0;font-size:15px;line-height:1.35;min-height:2.7em;color:#fff;font-variant-numeric:tabular-nums}
+.p-casa .cd-but{display:grid;grid-template-columns:1fr}
+.p-casa .cd-but button{min-height:52px;padding:8px 18px;background:none;border:0;border-top:1px solid rgba(255,255,255,.1);color:#e9edf3;font-family:inherit;font-weight:500;font-size:15px;line-height:1.3;letter-spacing:.01em;text-transform:none;text-align:left;cursor:pointer;transition:background .25s,color .25s}
+.p-casa .cd-but button:first-child{border-top:0}.p-casa .cd-but button:hover{background:rgba(209,154,99,.14)}
+.p-casa .cd-but button[aria-pressed=true]{background:#D19A63;color:#07101f}
+.p-casa .cd-but button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.p-casa .cd-text{margin:0;padding:18px;min-height:4.8em;border-top:1px solid rgba(209,154,99,.35);font-size:16px;line-height:1.6;color:#fff}
+.p-casa .cd-fara .cd-text,.p-casa .cd-fara .cd-but,.p-casa .cd-fara .cd-stare,.p-casa .cd-fara .cd-ora{display:none}
+@media(min-width:960px){.cd{display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:auto auto 1fr auto}.p-casa .cd-scena{grid-column:1;grid-row:1/4}.p-casa .cd-stare{grid-column:1;grid-row:4;border-bottom:0}.p-casa .cd-but{grid-column:2;grid-row:1}.p-casa .cd-text{grid-column:2;grid-row:2}.p-casa .cd-ex{grid-column:2;grid-row:3/5;align-self:end}.p-casa .cd-scena{border-right:1px solid rgba(209,154,99,.35)}.p-casa .cd-stare{border-right:1px solid rgba(209,154,99,.35)}}
+@media(max-width:959px){.cd{border-inline:0;display:flex;flex-direction:column}.p-casa .cd-stare{order:3;border-bottom:0}.p-casa .cd-text{order:2;min-height:4.4em}.p-casa .cd-ex{order:4;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}.p-casa .cd-stare dd{min-height:1.4em}.p-casa .cd-scena{aspect-ratio:4/3}.p-casa .cd-stare{grid-template-columns:1fr 1fr}.p-casa .cd-stare div:nth-child(3){border-left:0}.p-casa .cd-stare div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}.p-casa .cd-but{grid-template-columns:1fr 1fr}.p-casa .cd-but button{padding:8px 14px;font-size:14px}.p-casa .cd-but button:nth-child(2){border-top:0}.p-casa .cd-but button:nth-child(even){border-left:1px solid rgba(255,255,255,.1)}.p-casa .cd-text{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){.cd *{transition:none!important;animation:none!important}}
+.p-casa .cd-ex small{display:block;margin-top:8px;font-size:11.5px;color:#8a97aa}.p-casa .cd-ex a{color:inherit}
+.p-casa .cd{margin-top:clamp(20px,2vw,32px)}
+@media (max-width:959px){.p-casa .cd{margin-inline:calc(50% - 50vw)}}
