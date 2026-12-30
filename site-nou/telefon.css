@@ -26,7 +26,7 @@
   .lat-fix{position:sticky;top:46px;height:calc(100svh - 98px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;margin:0 calc(var(--margine)*-1);touch-action:pan-y}
   .p-iluminat .il-lumini .lat .il-trei{overflow:visible;margin:0;padding:0 var(--margine);scroll-snap-type:none;will-change:transform}
   .p-iluminat .il-lumini .lat .il-trei>li{flex-basis:84%;opacity:.35;transition:opacity .3s}.p-iluminat .il-lumini .lat .il-trei>li.da{opacity:1}
-  .p-iluminat .il-lumini .lat .il-poza,.p-iluminat .il-lumini .lat .il-poza:has(img[src*="spot-planta"]){aspect-ratio:auto;height:clamp(170px,calc(100svh - 290px),118vw)}.p-iluminat .il-lumini .lat .il-poza:has(img[src*="spot-planta"]){aspect-ratio:1051/1966;width:auto;max-width:100%}.p-iluminat .il-lumini .lat .il-poza:has(img[src*="spot-planta"]){width:fit-content}.p-iluminat .il-lumini .lat .il-poza img[src*="spot-planta"]{width:auto}
+  .p-iluminat .il-lumini .lat .il-poza,.p-iluminat .il-lumini .lat .il-poza:has(img[src*="spot-planta"]){aspect-ratio:auto;height:clamp(170px,calc(100svh - 318px),118vw)}.p-iluminat .il-lumini .lat .il-poza:has(img[src*="spot-planta"]){aspect-ratio:1051/1966;width:auto;max-width:100%}.p-iluminat .il-lumini .lat .il-poza:has(img[src*="spot-planta"]){width:fit-content}.p-iluminat .il-lumini .lat .il-poza img[src*="spot-planta"]{width:auto}
   .lat+.il-final{margin-top:12px}
   /* listele strânse: titlu, apăsați, citiți */
   .js .strang{border-bottom:1px solid var(--linie)}
