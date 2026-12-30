@@ -1,101 +1,35 @@
-<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Probă: casa interactivă</title>
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Probă: casa interactivă 3D</title>
 <link rel="stylesheet" href="site4.css"><style>
 body{margin:0;background:#040a14;color:#e9edf3;font-family:Montserrat,system-ui,sans-serif}
-.proba{max-width:1180px;margin:0 auto;padding:40px 24px 70px}
+.proba{max-width:1320px;margin:0 auto;padding:40px 24px 70px}
 .proba h1{font-weight:300;font-size:clamp(22px,3vw,34px);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;line-height:1.3}
 .proba>p{margin:0 0 24px;color:#b9c3d2;font-size:15px;line-height:1.65;max-width:62ch}
-.cd{border:1px solid rgba(209,154,99,.35)}
-.cd-scena{position:relative;aspect-ratio:960/530;width:100%;overflow:hidden;background:#071021}
-.cd-scena svg{display:block;width:100%;height:100%}
-.cd-ora{position:absolute;left:18px;top:14px;font-size:15px;letter-spacing:.08em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #000}
+.cd{padding:0;margin:0;gap:0;border:1px solid rgba(209,154,99,.35);background:#07101f}
+.cd-scena{position:relative;aspect-ratio:3/2;overflow:hidden;background:#050d1a url(casa3d/afis.webp) center 42%/cover}
+.cd-scena canvas,.cd-scena svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cd-scena canvas{opacity:0;transition:opacity .5s}.gata .cd-scena canvas{opacity:1}
+.cd-scena svg{pointer-events:none}
+.cd-scena [data-f]{opacity:0;transition:opacity .8s}.cd-scena [data-f].on{opacity:1}
+.cd-l0,.cd-l1{fill:none;stroke:#E2AE79;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.cd-l0{opacity:.32}.cd-l1{stroke:#ffd9a8;stroke-dasharray:10 34;animation:cdf 2.4s linear infinite}.inv .cd-l1{animation-direction:reverse}
+@keyframes cdf{to{stroke-dashoffset:-88}}
+.cd-ora{position:absolute;left:18px;top:14px;font-size:16px;letter-spacing:.08em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #000}
 .cd-ex{margin:0;padding:0 18px 16px;font-size:13px;line-height:1.55;color:#a9b5c6}
-.cd-stare{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-block:1px solid rgba(209,154,99,.35)}
-.cd-stare div{padding:13px 18px;border-left:1px solid rgba(255,255,255,.1);min-width:0}.cd-stare div:first-child{border-left:0}
-.cd-stare dt{font-size:12px;color:#D19A63;letter-spacing:.04em}.cd-stare dd{margin:3px 0 0;font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
-.cd-but{display:grid;grid-template-columns:repeat(6,1fr)}
-.cd-but button{min-height:58px;padding:8px 6px;background:none;border:0;border-left:1px solid rgba(255,255,255,.1);color:#e9edf3;font:500 14px/1.3 Montserrat,sans-serif;cursor:pointer;transition:background .25s,color .25s}
-.cd-but button:first-child{border-left:0}.cd-but button:hover{background:rgba(209,154,99,.14)}
+.cd-stare{display:grid;grid-template-columns:repeat(4,1fr);margin:0;border-block:1px solid rgba(209,154,99,.35)}
+.cd-stare div{padding:13px 16px;border-left:1px solid rgba(255,255,255,.1);min-width:0}.cd-stare div:first-child{border-left:0}
+.cd-stare dt{font-size:12px;color:#D19A63;letter-spacing:.04em}.cd-stare dd{margin:3px 0 0;font-size:15px;line-height:1.35;min-height:2.7em;color:#fff;font-variant-numeric:tabular-nums}
+.cd-but{display:grid;grid-template-columns:1fr}
+.cd-but button{min-height:52px;padding:8px 18px;background:none;border:0;border-top:1px solid rgba(255,255,255,.1);color:#e9edf3;font:500 15px/1.3 Montserrat,sans-serif;text-align:left;cursor:pointer;transition:background .25s,color .25s}
+.cd-but button:first-child{border-top:0}.cd-but button:hover{background:rgba(209,154,99,.14)}
 .cd-but button[aria-pressed=true]{background:#D19A63;color:#07101f}
 .cd-but button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-.cd-text{margin:0;padding:18px;min-height:3.2em;border-top:1px solid rgba(209,154,99,.35);font-size:16px;line-height:1.6;color:#fff}
-@media(min-width:960px){.cd{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto 1fr auto}.cd-scena{grid-column:1;grid-row:1/4}.cd-stare{grid-column:1;grid-row:4;border-bottom:0}.cd-but{grid-column:2;grid-row:1;grid-template-columns:1fr;border-left:1px solid rgba(209,154,99,.35)}.cd-but button{border-left:0;border-top:1px solid rgba(255,255,255,.1);min-height:52px;text-align:left;padding:8px 20px}.cd-but button:first-child{border-top:0}.cd-text{grid-column:2;grid-row:2/4;border-left:1px solid rgba(209,154,99,.35);padding:20px}.cd-ex{grid-column:2;grid-row:4;border-left:1px solid rgba(209,154,99,.35);padding:12px 20px}}
-@media(max-width:760px){.proba{padding:26px 14px 50px}.cd-scena{aspect-ratio:760/530}.cd-but{grid-template-columns:repeat(2,1fr)}.cd-but button{min-height:50px;border-top:1px solid rgba(255,255,255,.1)}.cd-but button:nth-child(odd){border-left:0}.cd-but button:nth-child(-n+2){border-top:0}.cd-stare div{padding:10px 10px}.cd-stare dd{font-size:14px}.cd-ora{top:10px;left:12px}.cd-ex{padding:0 14px 14px}.cd-stare dd{min-height:2.7em;line-height:1.35}.cd-text{padding:15px 14px;font-size:15px}}
-.cd .cd-umbra,.cd .cd-bec,.cd .cd-ecran,.cd .cd-zi,.cd .cd-noapte,.cd .cd-cald,.cd .cd-fatada{transition:opacity 1s ease}
-.cd .cd-rulou{transition:transform 1.7s cubic-bezier(.45,.05,.4,1)}.cd .cd-soare{transition:transform 2.2s ease-in-out,opacity 1s}
-@media(prefers-reduced-motion:reduce){.cd *{transition:none!important}}
-</style></head><body><main class="proba"><h1>O singură comandă. Mai multe funcții coordonate.</h1><p>Apăsați un scenariu și priviți casa.</p>
-<div class="cd" id="cd"><div class="cd-scena"><span class="cd-ora"></span></div>
-<dl class="cd-stare"><div><dt>Lumini</dt><dd data-s="lum"></dd></div><div><dt>Jaluzele</dt><dd data-s="jal"></dd></div><div><dt>Încălzire</dt><dd data-s="inc"></dd></div></dl>
-<div class="cd-but" role="group" aria-label="Scenarii"></div><p class="cd-text" aria-live="polite"></p><p class="cd-ex">Exemplu de funcționare. Scenariile casei dumneavoastră le stabilim împreună.</p></div></main>
-<script>
-(()=>{const R=document.getElementById('cd'),q=s=>R.querySelector(s);
-// camere: x,y,lățime,înălțime, lampa x, cât coboară
-const C={dorm:[150,200,290,150,350,16],baie:[450,200,110,150,505,6],copil:[570,200,240,150,632,16],hol:[150,362,140,178,256,20],liv:[300,362,290,178,446,24],buc:[600,362,210,178,703,30]};
-const F={dorm:[172,228,92,78],copil:[690,226,96,78],liv:[322,394,104,84],buc:[728,394,68,70]};
-const L='#8d6a49',M='#33435c',M2='#465873',Lm='#e9dcc8';
-const r=(x,y,w,h,f,rx=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${rx}" ${e}/>`;
-const MOB={
-dorm:r(284,326,140,18,'#d9cdbb',4)+r(284,322,96,14,M2,5)+r(388,314,30,13,'#f3ece0',5)+r(422,288,8,62,L,2)+r(290,344,6,6,L)+r(414,344,6,6,L),
-baie:r(462,318,72,26,'#dfe5ec',11)+r(458,314,80,7,'#f3f6f9',3)+r(470,344,6,6,M2)+r(520,344,6,6,M2)+`<path d="M541 350V240h-22" fill="none" stroke="#b9c4d2" stroke-width="3"/>`+r(510,238,16,4,'#b9c4d2',2)+r(466,240,30,40,'#a9bccf',3),
-copil:r(588,302,74,5,L,1)+r(592,307,4,43,L)+r(654,307,4,43,L)+r(606,282,34,20,M,2)+r(686,328,110,14,'#d9cdbb',4)+r(686,324,72,12,'#8aa0b4',5)+r(764,317,26,12,'#f3ece0',5)+r(794,302,6,48,L,2)+r(690,342,5,8,L),
-hol:r(170,424,54,116,'#6b4a30',2)+r(177,432,40,46,'#7d583a',1)+r(177,484,40,48,'#7d583a',1)+`<circle cx="217" cy="486" r="2.6" fill="#f0c890"/>`+r(240,420,40,4,L,1)+`<path d="M249 424q-7 30-5 50h13q1-24-5-50z" fill="${M}"/><path d="M269 424q-6 22-4 40h12q0-20-5-40z" fill="${M2}"/>`+r(238,514,44,6,L,1)+r(242,520,4,20,L)+r(274,520,4,20,L),
-liv:r(306,530,276,5,'#a98b6b',2,'opacity=".5"')+r(318,492,118,28,M2,8)+r(312,504,134,26,M,7)+r(334,500,28,16,'#c58d58',4)+r(396,500,28,16,'#8aa0b4',4)+r(318,530,5,10,L)+r(434,530,5,10,L)+r(466,500,112,24,'#5a4331',2)+r(470,524,4,16,L)+r(570,524,4,16,L),
-buc:r(610,384,66,40,M,2)+`<path d="M643 384v40" stroke="#1d2a40"/>`+r(608,476,112,6,Lm,1)+r(612,482,104,58,M,1)+`<path d="M646 482v58M681 482v58" stroke="#1d2a40"/>`+r(618,456,20,20,'#aab6c4',2)+r(740,494,62,5,L,1)+r(768,499,5,41,L)+r(745,510,16,4,M2,2)+r(751,514,4,26,M2)+r(784,510,16,4,M2,2)+r(790,514,4,26,M2)};
-let d='<defs>',s='';
-for(const k in C){const [x,y,w,h,lx,dr]=C[k];d+=`<radialGradient id="g-${k}" gradientUnits="userSpaceOnUse" cx="${lx}" cy="${y+dr+14}" r="${Math.max(w*.72,130)}"><stop offset="0" stop-color="#ffe3b3"/><stop offset=".35" stop-color="#dba970"/><stop offset="1" stop-color="#7a573a"/></radialGradient>`}
-for(const k in F){const [x,y,w,h]=F[k];d+=`<clipPath id="c-${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>`}
-d+=`<pattern id="lam" width="10" height="7" patternUnits="userSpaceOnUse"><rect width="10" height="7" fill="#6d7c91"/><rect y="5.4" width="10" height="1.6" fill="#3a475b"/></pattern>
-<linearGradient id="cer" x2="0" y2="1"><stop stop-color="#040a16"/><stop offset="1" stop-color="#152743"/></linearGradient><linearGradient id="cerzi" x2="0" y2="1"><stop stop-color="#41698c"/><stop offset="1" stop-color="#b9a78f"/></linearGradient>
-<radialGradient id="gs"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".25" stop-color="#ffd488" stop-opacity=".9"/><stop offset="1" stop-color="#ffd488" stop-opacity="0"/></radialGradient><radialGradient id="ga"><stop stop-color="#ffd9a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
-<linearGradient id="film" x2="1" y2="1"><stop stop-color="#bfe0ff"/><stop offset=".5" stop-color="#4e86c4"/><stop offset="1" stop-color="#e2a86c"/></linearGradient><radialGradient id="gf"><stop stop-color="#8fc3ff" stop-opacity=".5"/><stop offset="1" stop-color="#8fc3ff" stop-opacity="0"/></radialGradient></defs>`;
-s+=r(0,0,960,620,'url(#cer)')+'<g class="cd-noapte">'+[[60,60],[130,130],[230,50],[330,95],[640,60],[720,120],[900,150],[40,210],[930,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#cfdbea"/>`).join('')+'<circle cx="770" cy="98" r="19" fill="#e8edf4"/><circle cx="762" cy="92" r="17" fill="#0a1527"/></g>'+r(0,0,960,620,'url(#cerzi)',0,'class="cd-zi" opacity="0"')+'<g class="cd-soare" opacity="0"><circle r="70" fill="url(#gs)"/><circle r="19" fill="#ffe6ad"/></g>';
-s+='<path d="M0 540H960V620H0z" fill="#0a1424"/><path d="M0 540H960" stroke="#D19A63" stroke-opacity=".5"/>'+[[58,120],[96,86],[884,130],[922,92]].map(([x,h])=>`<path d="M${x} ${540-h}q20 ${h*.6} 9 ${h-8}h-18q-11 -${h*.4} 9 -${h-8}z" fill="#0f2233"/><path d="M${x} 540v-14" stroke="#2b3a4a" stroke-width="3"/>`).join('');
-s+='<path d="M104 200L480 108 856 200z" fill="#101d33"/>'+r(138,196,684,346,'#1c2a42');
-for(const k in C){const [x,y,w,h]=C[k];s+=r(x,y,w,h,`url(#g-${k})`)+r(x,y,w,h,'#c9d8e2',0,'class="cd-zi cd-lz" opacity="0"')+MOB[k]}
-for(const k in C){const [x,y,w,h,lx,dr]=C[k];s+=r(x,y,w,h,'#07101f',0,`class="cd-umbra" data-k="${k}"`)+`<path d="M${lx} ${y}v${dr}" stroke="#d7b48a" stroke-width="1.6"/><path d="M${lx-13} ${y+dr+10}q13 -20 26 0z" fill="#b57f4b"/><g class="cd-bec" data-k="${k}"><circle cx="${lx}" cy="${y+dr+12}" r="34" fill="url(#ga)"/><ellipse cx="${lx}" cy="${y+dr+11}" rx="10" ry="4" fill="#fff4dc"/></g>`}
-for(const k in F){const [x,y,w,h]=F[k];s+=`<g clip-path="url(#c-${k})">`+r(x,y,w,h,'#132746')+r(x,y,w,h,'#a9c4d6',0,'class="cd-zi" opacity="0"')+`<path d="M${x+w/2} ${y}v${h}" stroke="#c9b79f" stroke-width="2.5"/><g class="cd-rulou" data-k="${k}">${r(x,y,w,h,'url(#lam)')}${r(x,y+h-4,w,4,'#c8925c')}</g></g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#c9b79f" stroke-width="3"/>`+r(x-3,y-7,w+6,7,'#55657c',2)}
-s+=r(470,404,106,62,'#0a0f18',3,'stroke="#5d6b80"')+'<g class="cd-ecran" opacity="0"><ellipse cx="500" cy="450" rx="150" ry="85" fill="url(#gf)"/>'+r(474,408,98,54,'url(#film)',1)+'<path d="M474 462l26-24 18 13 24-26 30 37z" fill="#1b3350" opacity=".8"/></g>';
-s+='<g class="cd-cald" fill="none" stroke="#ff9d55" stroke-width="2.4" stroke-linecap="round">'+[[156,356,278],[576,356,228],[456,356,98],[156,546,128],[306,546,278],[606,546,198]].map(([x,y,w])=>{let p=`M${x} ${y}`;for(let i=0;i<Math.floor(w/14);i++)p+=`q3.5 ${i%2?4:-4} 7 0t7 0`;return`<path d="${p}"/>`}).join('')+'</g>';
-s+='<g fill="none" stroke="#D19A63" stroke-width="2.5" stroke-linejoin="round"><path d="M96 203L480 108 864 203"/><path d="M143 196V542M817 196V542"/></g><g stroke="#D19A63" stroke-opacity=".55" stroke-width="1.5"><path d="M138 196H822M445 200V350M565 200V350M295 362V540M595 362V540"/></g>';
-s+=r(126,430,9,20,'#b57f4b',2)+'<g class="cd-fatada"><circle cx="126" cy="452" r="62" fill="url(#ga)"/></g>';
-q('.cd-scena').insertAdjacentHTML('afterbegin',`<svg viewBox="0 40 960 530" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Casă în secțiune: dormitor, baie, camera copilului, hol, living și bucătărie">${d+s}</svg>`);
-const N=o=>({dorm:0,baie:0,copil:0,hol:0,liv:0,buc:0,...o}),J=v=>({dorm:v,copil:v,liv:v,buc:v});
-const st={};let t=[],grade=21,cr;
-const scrie=(k,v)=>{const e=q(`[data-s=${k}]`);if(e.textContent!==v)e.textContent=v};
-function pune(p){Object.assign(st,p);
- for(const k in C){const l=st.L[k];q(`.cd-umbra[data-k=${k}]`).style.opacity=.84*(1-Math.max(l,st.zi*.8));q(`.cd-bec[data-k=${k}]`).style.opacity=l}
- for(const k in F)q(`.cd-rulou[data-k=${k}]`).style.transform=`translateY(${-(1-st.J[k])*(F[k][3]+1)}px)`;
- R.querySelectorAll('.cd-zi').forEach(e=>e.style.opacity=st.zi*(e.classList.contains('cd-lz')?.42:1));q('.cd-noapte').style.opacity=1-st.zi;
- const a=st.soare,so=q('.cd-soare');so.style.opacity=st.zi;so.style.transform=`translate(${100+760*a}px,${190-105*Math.sin(Math.PI*a)}px)`;
- q('.cd-ecran').style.opacity=st.tv;q('.cd-cald').style.opacity=st.cald;q('.cd-fatada').style.opacity=st.fat;
- q('.cd-ora').textContent=st.ora;scrie('lum',st.lum);scrie('jal',st.jal);clearInterval(cr);
- const f=()=>scrie('inc',grade+' °C'+(st.eco?', economie':''));
- if(st.gr!==grade&&!lin)cr=setInterval(()=>{grade+=Math.sign(st.gr-grade);f();if(grade===st.gr)clearInterval(cr)},650);else grade=st.gr;f()}
-const lin=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const baza={zi:0,soare:.1,tv:0,cald:.55,fat:1,eco:false,gr:21};
-const S=[
-['Bun venit acasă','Intrați cu brațele pline, iar lumina e deja aprinsă și în casă e cald.',[
- [0,{...baza,L:N(),J:J(0),fat:0,cald:.1,ora:'18:10',lum:'stinse',jal:'ridicate',gr:19,eco:true}],
- [1000,{fat:1,L:N({hol:1}),cald:1,eco:false,gr:22,lum:'intrare și hol'}],[2100,{L:N({hol:1,liv:.9})}],[2900,{L:N({hol:1,liv:.9,buc:1}),lum:'hol, living, bucătărie'}]]],
-['Plec de acasă','O singură apăsare la ușă: luminile se sting și încălzirea trece pe economie.',[
- [0,{...baza,L:N({hol:1,liv:.9,buc:1,dorm:.8}),J:J(0),ora:'07:40',lum:'aprinse',jal:'ridicate',gr:22}],
- [1000,{L:N({hol:1,liv:.9,buc:1})}],[1500,{L:N({hol:1,liv:.9})}],[2000,{L:N({hol:1})}],[3000,{L:N(),fat:0,cald:.1,gr:18,eco:true,lum:'toate stinse'}]]],
-['Noapte bună','Din pat, stingeți toată casa și coborâți rulourile.',[
- [0,{...baza,L:N({liv:.8,buc:1,hol:1,dorm:.7}),J:J(0),ora:'22:45',lum:'aprinse',jal:'ridicate'}],
- [900,{J:J(1),L:N({liv:.8,hol:1,dorm:.7}),jal:'coboară'}],[1500,{L:N({hol:1,dorm:.6})}],[2100,{L:N({dorm:.45})}],[3200,{L:N(),fat:0,cald:.35,gr:20,lum:'toate stinse',jal:'coborâte'}]]],
-['Cinema','Lumina scade și coboară jaluzelele.',[
- [0,{...baza,L:N({liv:1,buc:.9,hol:.8}),J:J(0),ora:'20:30',lum:'aprinse',jal:'ridicate'}],
- [900,{J:{...J(0),liv:1},L:N({liv:.6,hol:.4}),jal:'coboară în living'}],[2300,{L:N({liv:.16}),tv:1,lum:'reduse în living',jal:'coborâte în living'}]]],
-['Vacanță','Luminile se aprind după program, ca și cum ați fi acasă.',[
- [0,{...baza,L:N(),J:J(0),fat:0,cald:.1,gr:17,eco:true,ora:'19:00',lum:'după program',jal:'ridicate'}],
- [1000,{L:N({buc:1}),fat:1,ora:'19:20'}],[2600,{L:N({liv:.9}),ora:'20:15'}],[4200,{L:N({liv:.9,copil:.8}),ora:'21:10'}],[5800,{L:N({dorm:.8}),J:J(1),jal:'coborâte',ora:'22:20'}],[7400,{L:N(),fat:0,ora:'23:05'}]]],
-['Protecție solară','Jaluzelele se reglează după soare.',[
- [0,{...baza,zi:1,soare:.1,L:N(),J:J(0),fat:0,cald:.1,gr:22,ora:'09:00',lum:'stinse',jal:'ridicate'}],
- [1100,{soare:.24,J:{dorm:.75,liv:.75,copil:0,buc:0},jal:'spre soare, coborâte',ora:'11:00'}],[3600,{soare:.5,J:J(.45),jal:'pe jumătate',ora:'13:30'}],[6100,{soare:.8,J:{dorm:0,liv:0,copil:.75,buc:.75},jal:'spre soare, coborâte',ora:'17:00'}]]]];
-q('.cd-but').innerHTML=S.map(([n],i)=>`<button type="button" aria-pressed="false" data-i="${i}">${n}</button>`).join('');
-q('.cd-but').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t.forEach(clearTimeout);t=[];R.querySelectorAll('.cd-but button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- const [,x,P]=S[b.dataset.i];q('.cd-text').textContent=x;if(lin){pune(Object.assign({},...P.map(p=>p[1])));return}
- for(const [ms,p] of P)ms?t.push(setTimeout(()=>pune(p),ms)):pune(p)});
-pune({...baza,L:N({liv:.85,buc:.9,dorm:.5}),J:J(0),ora:'19:30',lum:'aprinse',jal:'ridicate'});q('.cd-text').textContent='Alegeți un scenariu și vedeți ce se schimbă în casă.';
-})();
-</script></body></html>
+.cd-text{margin:0;padding:18px;min-height:4.8em;border-top:1px solid rgba(209,154,99,.35);font-size:16px;line-height:1.6;color:#fff}
+.cd-fara .cd-but,.cd-fara .cd-stare,.cd-fara .cd-ora{display:none}
+@media(min-width:960px){.cd{display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:auto auto 1fr auto}.cd-scena{grid-column:1;grid-row:1/4}.cd-stare{grid-column:1;grid-row:4;border-bottom:0}.cd-but{grid-column:2;grid-row:1}.cd-text{grid-column:2;grid-row:2}.cd-ex{grid-column:2;grid-row:3/5;align-self:end}.cd-scena{border-right:1px solid rgba(209,154,99,.35)}.cd-stare{border-right:1px solid rgba(209,154,99,.35)}}
+@media(max-width:959px){.proba{padding:26px 0 50px}.proba h1,.proba>p{margin-inline:16px}.cd{border-inline:0;display:flex;flex-direction:column}.cd-stare{order:3;border-bottom:0}.cd-text{order:2;min-height:4.4em}.cd-ex{order:4;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}.cd-stare dd{min-height:1.4em}.cd-scena{aspect-ratio:1/1}.cd-stare{grid-template-columns:1fr 1fr}.cd-stare div:nth-child(3){border-left:0}.cd-stare div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}.cd-but{grid-template-columns:1fr 1fr}.cd-but button{padding:8px 14px;font-size:14px}.cd-but button:nth-child(2){border-top:0}.cd-but button:nth-child(even){border-left:1px solid rgba(255,255,255,.1)}.cd-text{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){.cd *{transition:none!important;animation:none!important}}
+</style></head><body><main class="proba"><h1>O singură comandă. Mai multe funcții coordonate.</h1><p>Alegeți un scenariu și priviți casa.</p>
+<div class="cd" id="cd" data-dir="casa3d/" data-v="1"><div class="cd-scena"><canvas role="img" aria-label="Casă cu garaj, piscină și panouri solare, văzută de sus; luminile, jaluzelele, poarta și mașina se schimbă după scenariul ales"></canvas><svg aria-hidden="true"></svg><span class="cd-ora" data-s="ora"></span></div>
+<dl class="cd-stare"><div><dt>Lumini</dt><dd data-s="lum"></dd></div><div><dt>Jaluzele</dt><dd data-s="jal"></dd></div><div><dt>Temperatură</dt><dd data-s="temp"></dd></div><div><dt data-s="e4"></dt><dd data-s="v4"></dd></div></dl>
+<div class="cd-but" role="group" aria-label="Scenarii"></div><p class="cd-text" aria-live="polite"></p><p class="cd-ex">Simulare 3D, cu valori de exemplu. Scenariile casei dumneavoastră le stabilim împreună. Panourile solare, invertorul și bateriile sunt montate de firme specializate; noi le integrăm în casa inteligentă, dacă echipamentele permit.</p></div></main>
+<script src="casa3d.js?1"></script></body></html>
