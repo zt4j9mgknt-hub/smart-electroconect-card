@@ -123,7 +123,7 @@ function start(i){const g=++gen;tm.forEach(clearTimeout);tm=[];for(const k in A)
  for(const[ms,o,d,t,f]of p)tm.push(setTimeout(()=>{if(g!==gen)return;tinta(o,d??900,o.mas===1&&d?3:0);t&&scrie(t);f!==undefined&&flux(f)},ms+750))}
 q('.cd-but').innerHTML=S.map(([n])=>`<button type="button" aria-pressed="false">${n}</button>`).join('');
 q('.cd-but').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D)start([...b.parentNode.children].indexOf(b))});
-const img=u=>new Promise((k,n)=>{const i=new Image();i.decoding='async';i.onload=()=>k(i);i.onerror=n;i.src=BZ+u+'.webp'});
+const img=u=>new Promise((k,n)=>{const i=new Image();i.decoding='async';i.onload=()=>k(i);i.onerror=n;i.src=BZ+u+'.webp?'+R.dataset.v});
 async function porneste(){const J=await(await fetch(BZ+'date.json?'+(R.dataset.v||''))).json();const inc=async(l)=>Promise.all(l.map(async k=>{const i=await img(k);await i.decode?.().catch(()=>{});ST[k]={t:tex(i),r:J.str[k]}}));
  const nume=Object.keys(J.str);marime();await inc(nume.filter(k=>k.startsWith('sA')));D=J;Object.assign(c,{liv:.85,amb:.9,buc:.8,hol:.7,dorm:.5,cor:.5,ter:.9,pisc:1,alee:1,strada:1});murdar=true;R.classList.add('gata');if(!J.str['zA-luna'])[1,6].forEach(i=>q('.cd-but').children[i].hidden=true);requestAnimationFrame(bucla);
  await inc(nume.filter(k=>!k.startsWith('sA')));tinta({parc:1},600);{const m=Object.keys(J.cad).filter(k=>k[0]==='m');NM=m.length-1;PD=m[0].length-1;if(NM>100)X0=31;LT=X0-2.05+4.8*Math.PI/2+4.3;WP=1-16.3/LT;
