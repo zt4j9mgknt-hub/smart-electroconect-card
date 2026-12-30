@@ -53,3 +53,21 @@
 }
 @media (min-width:701px){.puncte{display:none}}
 @media (prefers-reduced-motion:reduce){.antet,.str-c,.str-b>i,.puncte i{transition:none!important}}
+
+/* casa 3D: imaginea, comenzile și explicația, împreună pe ecran */
+.clum{scroll-margin-top:8px}.cl-ex b{font-weight:500;color:#E8B27C}
+@media (min-width:961px){.p-iluminat .clum{max-width:calc((100svh - 124px)*1.5 + 340px);margin-inline:auto}.cl-ex{min-height:4.5em}}
+@media (min-width:1101px){.p-iluminat .il-lumini .il-trei:has(>li:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,1.6vw,28px)}}
+@media (max-width:700px){
+  .clum{scroll-margin-top:-70px}
+  .cl-tine::after{content:"";display:block;height:50svh}.cl-tine>.clum{position:sticky;top:46px;margin-top:0}.cl-tine{margin-top:26px}.cl-tine+.cl-nota{margin-top:12px!important}
+  .cl-scena{aspect-ratio:auto;height:clamp(176px,calc(100svh - 408px),66.7vw)}
+  .cl-com{padding:10px 16px 12px;gap:10px}
+  .cl-com p.cl-ex{font-size:.9375rem;line-height:1.4;min-height:2.8em;display:flex;align-items:center}
+  .cl-but{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;flex:none}
+  .cl-but button{grid-column:span 2;justify-content:center;text-align:center;min-height:50px;padding:6px 4px;font-size:.875rem;line-height:1.25}
+  .cl-but button:nth-child(n+4),.cl-but button:last-child{grid-column:span 3;min-height:44px}
+  .cl-but button::after{display:none}
+  .cl-reg{display:flex;align-items:center;gap:14px}.cl-reg span{flex:none;margin:0;gap:8px;min-width:118px;font-size:.875rem}.cl-reg input{flex:1;min-width:0}
+  .clum .cl-temp button{min-height:44px;padding:6px;font-size:.875rem}
+}
