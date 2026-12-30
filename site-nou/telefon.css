@@ -71,3 +71,5 @@
   .cl-reg{display:flex;align-items:center;gap:14px}.cl-reg span{flex:none;margin:0;gap:8px;min-width:118px;font-size:.875rem}.cl-reg input{flex:1;min-width:0}
   .clum .cl-temp button{min-height:44px;padding:6px;font-size:.875rem}
 }
+
+.p-iluminat .il-ex{margin:34px 0 14px;font-size:1.05rem;letter-spacing:.04em;color:#D19A63}.p-iluminat .il-rg{max-width:720px;margin:0 0 22px}
