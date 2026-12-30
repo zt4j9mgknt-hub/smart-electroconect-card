@@ -63,7 +63,7 @@ function strat(k,w){if(w<.002)return;const zi=k==='zi',a=ST[zi?'zA-luna':'sA-'+k
 function cadru(k,al,dx=0,dy=0,H){const e=CA[k];if(!e||!e.t)return;gl.uniform1i(G.u.hn,H?H.length:0);if(H)gl.uniform2fv(G.u.hv,H.flat());gl.uniform2f(G.u.dep,dx,dy);gl.uniform1f(G.u.pat,al);gl.uniform1f(G.u.sc,e.r[4]);gl.uniform2f(G.u.dim,e.r[2],e.r[3]);quad(e.t,e.r.slice(0,4))}
 // traseul mașinii (același ca la randare): poziție și direcție după metri
 let NM=90,PD=2,X0=15.6,LT=25.4;
-const RT=[()=>['m',NM,LT],()=>['r',40,10.5+2.4*Math.PI],()=>['d',35,35]];
+const RT=[()=>['m',NM,LT],()=>['r',40,10.5+2.4*Math.PI],()=>['d',70,35]];
 const tras=d=>{const Q=4.8;if(c.ruta===2)return[-7.55+d,-19.3,-1.5*Math.PI];if(c.ruta===1){if(d<10.5)return[-2.75,-4-d,-Math.PI];const t=(d-10.5)/Q;return[-7.55+Q*Math.cos(t),-14.5-Q*Math.sin(t),-Math.PI-t]}const L1=X0-2.05,L2=Q*Math.PI/2;if(d<L1)return[X0-d,-16.3,-Math.PI/2];if(d<L1+L2){const t=(d-L1)/Q;return[2.05-Q*Math.sin(t),-11.5-Q*Math.cos(t),-Math.PI/2-t]}return[-2.75,Math.min(-4,-11.5+d-L1-L2),-Math.PI]};
 const drum=y=>-.44+.34*Math.min(1,Math.max(0,(y+14.8)/1.6));
 const cen=d=>{const[x,y]=tras(d);return P(x,y,drum(y)+.7)};
@@ -82,7 +82,7 @@ function desen(){gl.viewport(0,0,CW,CH);gl.disable(gl.BLEND);const nr=Object.key
  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.disable(gl.BLEND);lipit(BF.fond.t);gl.enable(gl.BLEND);
  strG();gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);
  if(c.poarta>.001&&c.poarta<.999){const f=c.poarta*NP,i=Math.floor(f),n=x=>'p'+String(x).padStart(2,'0');cadru(n(i),1);if(f-i>.02)cadru(n(i+1),f-i)}
- if(c.mas>=0&&c.masa>.002){const[lt,NM,LT]=RT[c.ruta](),f=Math.min(1,c.mas)*NM,i=Math.min(NM-1,Math.floor(f)),q=f-i,n=x=>lt==='d'&&!x?'r040':lt+String(x).padStart(lt==='m'?PD:3,'0'),A=cen(LT*i/NM),B=cen(LT*(i+1)/NM),dx=B[0]-A[0],dy=B[1]-A[1],H=contur(LT*f/NM);gl.uniform1f(G.u.mar,Math.hypot(dx,dy)+3);cadru(n(i),c.masa,q*dx,q*dy,H);if(q>.004)cadru(n(i+1),q*c.masa,(q-1)*dx,(q-1)*dy,H)}
+ if(c.mas>=0&&c.masa>.002){const[lt,NM,LT]=RT[c.ruta](),f=Math.min(1,c.mas)*NM,i=Math.min(NM-1,Math.floor(f)),q=f-i,n=x=>lt==='d'?(x?(x%2?'h':'d')+String((x+x%2)/2).padStart(3,'0'):'r040'):lt+String(x).padStart(lt==='m'?PD:3,'0'),A=cen(LT*i/NM),B=cen(LT*(i+1)/NM),dx=B[0]-A[0],dy=B[1]-A[1],H=contur(LT*f/NM);gl.uniform1f(G.u.mar,Math.hypot(dx,dy)+3);cadru(n(i),c.masa,q*dx,q*dy,H);if(q>.004)cadru(n(i+1),q*c.masa,(q-1)*dx,(q-1)*dy,H)}
  gl.blendFunc(gl.ONE,gl.ONE);lipit(BF.lum.t);
  gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,CW,CH);gl.useProgram(F.p);gl.bindTexture(gl.TEXTURE_2D,ft);gl.uniform1f(F.u.ev,.85-.65*c.zi);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 // animare
@@ -113,7 +113,7 @@ const S=[
 ['Seară la piscină','Apa, terasa și grădina se luminează dintr-o singură apăsare.',{...B,parc:1,liv:.7,amb:.7,buc:.7,alee:0},{ora:'21:30',lum:'în casă',jal:'ridicate',temp:'22 °C',e4:'Piscina',v4:'stinsă'},[
  [600,{pisc:1},2400,{v4:'luminată',lum:'piscina'}],[1700,{ter:1},1500,{lum:'piscina și terasa'}],[2600,{alee:1},1500,{lum:'piscina, terasa, grădina'}],[3300,{liv:.35,amb:.8,buc:.25},2200,{v4:'luminată, 28 °C'}]]],
 ['Noapte bună','Din pat, stingeți casa și coborâți jaluzelele. Pe hol rămâne o lumină slabă.',{...B,parc:1,liv:.8,amb:.8,buc:.9,hol:1,dorm:.8,copil:.5,cor:.8,ter:.8,pisc:.8,garaj:1,garajl:1},{ora:'23:10',lum:'aprinse',jal:'ridicate',temp:'22 °C',e4:'Garajul',v4:'a rămas deschis'},[
- [700,{jal:1},3000,{jal:'coboară'}],[900,{pisc:0,ter:0},1500,{lum:'se sting pe rând'}],[1700,{buc:0},1100],[2300,{liv:0,amb:0},1300],[2700,{garaj:0},2800,{v4:'se închide singur'}],[3300,{copil:0},900],[3900,{hol:0,cor:.10},1500,{jal:'coborâte',temp:[22,19,3000,' °C']}],[5300,{garajl:0},700,{v4:'închis'}],[5700,{dorm:0,alee:.35},2000,{lum:'doar holul, slab'}]]],
+ [700,{jal:1},3000,{jal:'coboară'}],[900,{pisc:0,ter:0},1500,{lum:'se sting pe rând'}],[1700,{buc:0},1100],[2300,{liv:0,amb:0},1300],[2700,{garaj:0},2800,{v4:'se închide singur'}],[3300,{copil:0},900],[3900,{hol:.12,cor:.45},1500,{jal:'coborâte',temp:[22,19,3000,' °C']}],[5300,{garajl:0},700,{v4:'închis'}],[5700,{dorm:0,alee:.35},2000,{lum:'doar holul, slab'}]]],
 ['Energie de la soare','Ziua, panourile alimentează casa, încarcă mașina și bateriile și încălzesc piscina.',{...B,parc:1,zi:1,alee:0,strada:0},{ora:'12:30',lum:'stinse',jal:'ridicate',temp:'22 °C',e4:'Bateriile',v4:'52%'},[
  [500,{},0,{},'sol'],[1500,{},0,{},'sol casa'],[2500,{},0,{v4:[52,86,9000,'%, se încarcă']},'sol casa bat'],[3500,{jal:.5},2600,{jal:'umbresc livingul'},'sol casa bat mas'],[4600,{},0,{},'sol casa bat mas pisc']]],
 ['Pană de curent','Strada rămâne fără curent. Casa trece pe baterii, dacă sistemul are funcție de rezervă.',{...B,parc:1,liv:.9,amb:1,buc:1,hol:.9,dorm:.7,cor:.7,pisc:.9,ter:.9},{ora:'20:15',lum:'aprinse',jal:'ridicate',temp:'22 °C',e4:'Bateriile',v4:'86%'},[
