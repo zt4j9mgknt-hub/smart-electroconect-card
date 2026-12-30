@@ -10,9 +10,9 @@ const pr=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADE
 const NQ=8;
 const G=pr(`#version 300 es
 in vec2 a;uniform vec4 r,v;out vec2 t,s;void main(){t=a;s=r.xy+a*r.zw;vec2 c=(s-v.xy)/v.zw;gl_Position=vec4(c.x*2.-1.,1.-c.y*2.,0,1);}`,`#version 300 es
-precision highp float;in vec2 t,s;uniform sampler2D i;uniform float w,sc,alt,pat;uniform vec2 dim;uniform sampler2D ms;uniform vec2 dep,hv[8];uniform int hn;out vec4 o;
+precision highp float;in vec2 t,s;uniform sampler2D i;uniform float w,sc,alt,pat;uniform vec2 dim;uniform sampler2D ms;uniform vec2 dep,hv[8];uniform int hn;uniform float mar;out vec4 o;
 float ed(vec2 a,vec2 b,vec2 p){vec2 d=b-a;return (d.x*(p.y-a.y)-d.y*(p.x-a.x))/max(length(d),1e-4);}
-void main(){vec2 tt=t;if(pat>=0.&&hn>2){float d=1e4;for(int k=0;k<hn;k++)d=min(d,ed(hv[k],hv[(k+1)%hn],s));tt=t-dep*smoothstep(-7.,3.,d)/dim;}
+void main(){vec2 tt=t;if(pat>=0.&&hn>2){float d=1e4;for(int k=0;k<hn;k++)d=min(d,ed(hv[k],hv[(k+1)%hn],s));tt=t-dep*smoothstep(-mar-9.,-mar,d)/dim;}
 vec3 c=pow(texture(i,tt).rgb,vec3(2.2))*sc;
 if(pat>=0.){vec2 e=min(t,1.-t)*dim;o=vec4(c,clamp(min(e.x,e.y)/12.,0.,1.)*pat);return;}
 float m=texelFetch(ms,ivec2(gl_FragCoord.xy),0).r;o=vec4(c*w*(alt>.5?m:1.-m),0);}`);
@@ -82,7 +82,7 @@ function desen(){gl.viewport(0,0,CW,CH);gl.disable(gl.BLEND);const nr=Object.key
  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.disable(gl.BLEND);lipit(BF.fond.t);gl.enable(gl.BLEND);
  strG();gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);
  if(c.poarta>.001&&c.poarta<.999){const f=c.poarta*NP,i=Math.floor(f),n=x=>'p'+String(x).padStart(2,'0');cadru(n(i),1);if(f-i>.02)cadru(n(i+1),f-i)}
- if(c.mas>=0&&c.masa>.002){const[lt,NM,LT]=RT[c.ruta](),f=Math.min(1,c.mas)*NM,i=Math.min(NM-1,Math.floor(f)),q=f-i,n=x=>lt==='d'&&!x?'r040':lt+String(x).padStart(lt==='m'?PD:3,'0'),A=cen(LT*i/NM),B=cen(LT*(i+1)/NM),dx=B[0]-A[0],dy=B[1]-A[1],H=contur(LT*f/NM);cadru(n(i),c.masa,q*dx,q*dy,H);if(q>.004)cadru(n(i+1),q*c.masa,(q-1)*dx,(q-1)*dy,H)}
+ if(c.mas>=0&&c.masa>.002){const[lt,NM,LT]=RT[c.ruta](),f=Math.min(1,c.mas)*NM,i=Math.min(NM-1,Math.floor(f)),q=f-i,n=x=>lt==='d'&&!x?'r040':lt+String(x).padStart(lt==='m'?PD:3,'0'),A=cen(LT*i/NM),B=cen(LT*(i+1)/NM),dx=B[0]-A[0],dy=B[1]-A[1],H=contur(LT*f/NM);gl.uniform1f(G.u.mar,Math.hypot(dx,dy)+3);cadru(n(i),c.masa,q*dx,q*dy,H);if(q>.004)cadru(n(i+1),q*c.masa,(q-1)*dx,(q-1)*dy,H)}
  gl.blendFunc(gl.ONE,gl.ONE);lipit(BF.lum.t);
  gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,CW,CH);gl.useProgram(F.p);gl.bindTexture(gl.TEXTURE_2D,ft);gl.uniform1f(F.u.ev,.85-.65*c.zi);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 // animare
@@ -118,7 +118,7 @@ const S=[
  [500,{},0,{},'sol'],[1500,{},0,{},'sol casa'],[2500,{},0,{v4:[52,86,9000,'%, se încarcă']},'sol casa bat'],[3500,{jal:.5},2600,{jal:'umbresc livingul'},'sol casa bat mas'],[4600,{},0,{},'sol casa bat mas pisc']]],
 ['Pană de curent','Strada rămâne fără curent. Casa trece pe baterii, dacă sistemul are funcție de rezervă.',{...B,parc:1,liv:.9,amb:1,buc:1,hol:.9,dorm:.7,cor:.7,pisc:.9,ter:.9},{ora:'20:15',lum:'aprinse',jal:'ridicate',temp:'22 °C',e4:'Bateriile',v4:'86%'},[
  [1100,{strada:0,liv:0,amb:0,buc:0,hol:0,dorm:0,cor:0,pisc:0,ter:0,alee:0,led:.15},120,{lum:'pană de curent'}],[2100,{led:1,tehnic:.5},400,{},'-bat'],[2500,{hol:.7,buc:.9},700,{lum:'esențiale'},'-bat casa'],[3100,{liv:.55,amb:.6,cor:.4,alee:.5},1200,{lum:'esențiale, din baterii',v4:[86,84,7000,'%, alimentează casa']}]]]];
-function start(i){const g=++gen;tm.forEach(clearTimeout);tm=[];for(const k in A)delete A[k];const[,x,b,t0,p]=S[i];R.querySelectorAll('.cd-but button').forEach((e,k)=>e.setAttribute('aria-pressed',k===i));q('.cd-text').textContent=x;flux();
+let astept=-1;function start(i){if(!R.classList.contains('tot')){astept=i;R.querySelectorAll('.cd-but button').forEach((e,k)=>e.setAttribute('aria-pressed',k===i));q('.cd-text').textContent='Se pregătește casa. Scenariul pornește imediat.';return}const g=++gen;tm.forEach(clearTimeout);tm=[];for(const k in A)delete A[k];const[,x,b,t0,p]=S[i];R.querySelectorAll('.cd-but button').forEach((e,k)=>e.setAttribute('aria-pressed',k===i));q('.cd-text').textContent=x;flux();
  const ap=c.mas>=0&&c.masa>0;if(ap){c.masa=0}const init={...b};delete init.poarta;c.poarta=b.poarta||0;c.mas=b.mas;c.ruta=0;delete init.mas;tinta(init,lin?0:700);scrie(t0);
  if(lin){for(const[,o,,t,f]of p){tinta({...o,mas:-1,masa:0},0);t&&scrie(t);f&&flux(f)}return}
  for(const[ms,o,d,t,f]of p)tm.push(setTimeout(()=>{if(g!==gen)return;tinta(o,d??900,o.mas===1&&d?(c.ruta===2?4:c.ruta===1?0:3):0);t&&scrie(t);f!==undefined&&flux(f)},ms+750))}
@@ -130,7 +130,7 @@ async function porneste(){const J=await(await fetch(BZ+'date.json?'+(R.dataset.v
  await inc(nume.filter(k=>!k.startsWith('sA')));tinta({parc:1},600);{const m=Object.keys(J.cad).filter(k=>k[0]==='m');NM=m.length-1;PD=m[0].length-1;X0=31;LT=X0-2.05+4.8*Math.PI/2+7.5;WP=1-19.5/LT;
  // toate cadrele stau gata pe placa video, ca mișcarea să nu aștepte după nimic
  const L=Object.keys(J.cad);let p=0;const unul=async()=>{while(p<L.length){const k=L[p++],i=await img(k);await i.decode?.().catch(()=>{});await new Promise(requestAnimationFrame);CA[k]={t:tex(i),r:J.cad[k]};murdar=true}};await Promise.all([1,2,3,4,5,6].map(unul))}
- R.classList.add('tot')}
+ R.classList.add('tot');if(astept>=0)start(astept)}
 scrie({ora:'20:00',lum:'aprinse',jal:'ridicate',temp:'22 °C',e4:'Mașina',v4:'se încarcă'});q('.cd-text').textContent='Alegeți un scenariu și priviți casa.';
 new ResizeObserver(()=>{marime()}).observe(cv);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fara()});
 window.__cd={c,S,start,tinta,desen,CA,ST,get D(){return D},A};
