@@ -1396,3 +1396,21 @@ html:not(.js) .sig3d .led{display:none}
 @media (max-width:700px){.cb-nume{font-size:42px}}
 /* 30.12: Mentenanță: raportul, sub lista de verificări */
 .ment-raport{margin-top:clamp(28px,3vw,44px)}
+
+/* 30.12: Iluminat: casa 3D cu luminile pe comenzi separate */
+.clum{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,25vw,340px);margin-top:clamp(26px,3vw,44px);border:1px solid rgba(209,154,99,.35);background:#07101f}
+.cl-scena{position:relative;aspect-ratio:3/2;overflow:hidden;background:#050d1a}.cl-scena img,.cl-scena canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.cl-scena canvas{opacity:0;transition:opacity .5s}.clum.gata canvas{opacity:1}
+.cl-com{display:flex;flex-direction:column;gap:18px;padding:clamp(18px,1.8vw,26px);border-left:1px solid rgba(209,154,99,.35)}.cl-com p{margin:0;font-size:1rem;line-height:1.5}
+.cl-but{display:grid;gap:8px;flex:1}
+.clum button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.18);color:#dfe6f0;font-family:inherit;font-weight:500;font-size:15px;line-height:1.3;letter-spacing:.01em;text-transform:none;text-align:left;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.cl-but button::after{content:"";flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid #8592a6;transition:.3s}
+.clum button[aria-pressed=true]{background:rgba(209,154,99,.16);border-color:#D19A63;color:#fff}.cl-but button[aria-pressed=true]::after{background:#F6C48E;border-color:#F6C48E;box-shadow:0 0 10px rgba(246,196,142,.7)}
+.clum button:hover{border-color:#D19A63}.clum :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.cl-reg{display:block}.cl-reg span{display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px}.cl-reg output{color:#E8B27C}.cl-reg input{width:100%;height:28px;margin:0;accent-color:#D19A63;cursor:pointer}
+.cl-temp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.clum .cl-temp button{justify-content:center;text-align:center}
+.cl-nota{margin:12px 0 clamp(30px,3.4vw,52px)!important;font-size:.875rem!important;color:#a9b5c6}
+.cl-fara .cl-com{display:none}.clum.cl-fara{grid-template-columns:1fr}
+@media (max-width:960px){.clum{grid-template-columns:minmax(0,1fr);margin-inline:calc(50% - 50vw);border-inline:0}.cl-com{border-left:0;border-top:1px solid rgba(209,154,99,.35);padding:18px 20px 22px}.cl-but{grid-template-columns:1fr 1fr}.cl-but button:last-child{grid-column:1/-1}}
+@media (max-width:380px){.clum button{font-size:14px;padding-inline:11px}}
+#cl.clum{padding:0}
