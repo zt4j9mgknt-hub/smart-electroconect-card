@@ -1,3 +1,5 @@
+/* descrierile: „De stabilit din timp” și legătura spre lucrări */
+.cat-lista .cat-t{grid-area:p}.p-iluminat .il-casete .dst,.cat-lista .dst{margin-top:12px;color:var(--ceata)}.dst b{all:unset;font-weight:500;color:var(--accent-viu,#D19A63)}.p-iluminat .vezi{margin-top:6px}.vezi a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-viu,#D19A63);text-underline-offset:4px}
 /* Așezarea pe telefon. Pe ecrane peste 700 px nu se schimbă nimic. */
 @media (max-width:700px){
   /* antetul: când coborâți, rămân doar taburile */
