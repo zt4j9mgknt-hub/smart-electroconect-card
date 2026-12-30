@@ -1,0 +1,46 @@
+/* Așezarea pe telefon. Pe ecrane peste 700 px nu se schimbă nimic. */
+@media (max-width:700px){
+  /* antetul: când coborâți, rămân doar taburile */
+  .antet{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+  .js .antet.strans:not(:focus-within){transform:translateY(calc(var(--sus-antet,54px)*-1))}
+  .bara a{min-height:48px}
+  /* scris mic, mărit */
+  .et,.p-serviciu .et{font-size:.875rem!important;letter-spacing:.12em}
+  .galerie p,.cl-nota,.cb-nota{font-size:.9375rem!important;line-height:1.45!important;letter-spacing:.02em!important;text-transform:none!important}
+  .buton{font-size:.9375rem}
+  .subsol small,.subsol-meniu small{font-size:.875rem}
+  /* spații între secțiuni */
+  .p-serviciu .il-sec,.p-serviciu .categorii,.p-serviciu .lucrari-tip,.p-serviciu .ce-facem{padding-top:44px!important;padding-bottom:44px!important}
+  .p-serviciu .final{padding-top:56px;padding-bottom:56px}
+  /* pozele, din lateral */
+  .p-iluminat .il-lumini .il-trei{display:flex;gap:14px;margin:28px calc(var(--margine)*-1) 0;padding:0 var(--margine) 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--margine);scrollbar-width:none;overscroll-behavior-x:contain}
+  .p-iluminat .il-lumini .il-trei::-webkit-scrollbar{display:none}
+  .p-iluminat .il-lumini .il-trei>li{flex:0 0 80%;scroll-snap-align:start}
+  .p-iluminat .il-lumini .il-poza,.p-iluminat .il-lumini .il-poza:has(img[src*="spot-planta"]){aspect-ratio:1/1;margin-bottom:16px}
+  .p-iluminat .il-lumini .il-poza img[src*="spot-planta"]{object-position:50% 78%}
+  .p-iluminat .il-final{margin-top:26px}
+  .puncte{display:flex;justify-content:center;gap:9px;margin-top:18px}.puncte i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28);transition:background .25s,transform .25s}.puncte i.da{background:var(--accent-viu,#D19A63);transform:scale(1.35)}
+  /* listele strânse: titlu, apăsați, citiți */
+  .js .strang{border-bottom:1px solid var(--linie)}
+  .js .strang>li{padding:0!important}
+  .js .strang h3{margin:0!important}
+  .str-b{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer}
+  .str-b:focus-visible{outline:2px solid var(--accent-viu);outline-offset:2px}
+  .str-b>span{flex:1;min-width:0}
+  .str-b>i{flex:none;width:10px;height:10px;margin-right:5px;border:solid var(--accent-viu,#D19A63);border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .25s}
+  .str-b[aria-expanded=true]>i{transform:rotate(-135deg)}
+  .str-c{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
+  .str-da>.str-c{grid-template-rows:1fr;visibility:visible}
+  .str-c>div{overflow:hidden;min-height:0}
+  .str-c>div>:last-child{padding-bottom:20px}
+  .p-iluminat .js-x,.js .p-iluminat .cat-lista.strang>li.cu-poza{display:block}
+  .js .cat-lista.strang h3{font-size:1rem;letter-spacing:.05em;line-height:1.35}
+  .js .cat-lista.strang p{font-size:1.0625rem;line-height:1.6}
+  .str-b .cat-poza{flex:none;width:72px;margin:0;aspect-ratio:4/3}
+  .js .p-iluminat .il-casete.strang{gap:0;border-top:0}
+  .js .p-iluminat .il-casete.strang>li{border:0;border-top:1px solid var(--linie)}
+  .js .p-iluminat .il-casete.strang h3{font-size:1.0625rem;letter-spacing:.05em}
+  .p-iluminat .il-nota{margin-top:26px}
+}
+@media (min-width:701px){.puncte{display:none}}
+@media (prefers-reduced-motion:reduce){.antet,.str-c,.str-b>i,.puncte i{transition:none!important}}
