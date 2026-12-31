@@ -30,7 +30,7 @@
       if (tr && ales === 2) toate('button', liste[2]).forEach(function (y) { y.setAttribute('aria-pressed', 'false'); });
       toate('.aprins image', c).forEach(function (x) { x.classList.toggle('nu', !!stinse[x.getAttribute('data-i')]); });
       inc.forEach(function (x, i) { x.setAttribute('aria-pressed', String(tr ? i === ales : !stinse[i])); });
-      info.textContent = tr ? 'Apăsați pe un tub sau pe o încăpere și vedeți ce alimentează.' : 'Apăsați pe o încăpere ca să stingeți sau să aprindeți lumina.';
+      info.textContent = tr ? 'Apăsați pe un tub sau pe o încăpere și vedeți ce alimentează.' : 'Apăsați pe o încăpere ca să opriți sau să porniți iluminatul.';
     }
     function pas(n, singur) {
       clearTimeout(t);
