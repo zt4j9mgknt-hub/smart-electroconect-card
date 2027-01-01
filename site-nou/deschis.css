@@ -1,8 +1,8 @@
 /* PROBĂ: varianta deschisă. Scena de sus, antetul și subsolul rămân închise, ca pozele de noapte să-și păstreze lumina. */
 html,body{background:#F7F5F1}
 body.v4{--noapte:#F7F5F1;--adanc:#fff;--bleumarin:#fff;--accent:#96531F;--accent-viu:#96531F;--alb:#0B2545;--ceata:#0B2545;--text:#33475E;--text-slab:#56687C;--linie:rgba(11,37,69,.15);--linie-tare:rgba(11,37,69,.32);--cablu:#B87333;--cablu-viu:#96531F;--curent:#96531F;--cald:#96531F;--cald2:#96531F;--tx-buton:#fff;color:#0B2545}
-body.v4 .start,body.v4 .antet,body.v4 .subsol,body.v4 .marire,body.v4 .previz{--noapte:#040B17;--adanc:#071426;--bleumarin:#0B2545;--accent:#D19A63;--accent-viu:#E2A66B;--alb:#fff;--ceata:#F3F1EA;--text:#B9C6D4;--text-slab:#8EA4BC;--linie:rgba(150,196,236,.17);--linie-tare:rgba(150,196,236,.34);--cablu:#D0915A;--cablu-viu:#E2A66B;--curent:#FFE2B8;--cald:#FFE2B8;--cald2:#FFB566;--tx-buton:#071426;color:#F3F1EA}
-.start,.subsol{background-color:#040B17}
+body.v4 .start,body.v4 .clum,body.v4 .prag,body.v4 .antet,body.v4 .subsol,body.v4 .marire,body.v4 .previz{--noapte:#040B17;--adanc:#071426;--bleumarin:#0B2545;--accent:#D19A63;--accent-viu:#E2A66B;--alb:#fff;--ceata:#F3F1EA;--text:#B9C6D4;--text-slab:#8EA4BC;--linie:rgba(150,196,236,.17);--linie-tare:rgba(150,196,236,.34);--cablu:#D0915A;--cablu-viu:#E2A66B;--curent:#FFE2B8;--cald:#FFE2B8;--cald2:#FFB566;--tx-buton:#071426;color:#F3F1EA}
+.start,.subsol,.prag{background-color:#040B17}
 /* titluri puțin mai groase: literele subțiri se pierd pe fundal deschis */
 .servicii h2,.pentru h2,.intelegem h2,.lucrari h2,.pasi h2,.cerere h2,.lista strong,.pasi h3,.pentru-lista h3,.pas-titlu,.fisa h3{font-weight:300!important}
 body.acasa .pasi ol p,.pasi ol p{color:var(--text)}
@@ -14,3 +14,11 @@ body.acasa .pasi ol p,.pasi ol p{color:var(--text)}
 .banda:not(.lipita){background:#F7F5F1}.banda.lipita{background:rgba(247,245,241,.985)}
 .cerere input[type=text],.cerere input[type=tel],.cerere textarea{background:#fff;color:#0B2545}
 .varf{background:#fff!important;color:#0B2545!important;border:1px solid rgba(11,37,69,.32)!important}
+/* mai putin spatiu gol intre sectiuni */
+body.v4{--aer:clamp(64px,7vw,108px)}
+.p-iluminat .il-ex{color:#96531F}
+@media(min-width:1100px){
+.servicii-st{min-width:0}body.acasa .previz{aspect-ratio:1.15}
+}
+.final-sag{display:none}
+body.v4 .cl-nota{color:#56687C}body.v4 .clum .cl-ex,body.v4 .clum .cl-rn{color:#F3F1EA}body.v4 .clum{color:#F3F1EA;background:#040B17}
