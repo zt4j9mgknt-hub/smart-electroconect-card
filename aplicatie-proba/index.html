@@ -79,7 +79,7 @@ function arata(sus){const[h,x]=ruta(),f=Object.hasOwn(E,h)?E[h]:E.acasa;let v=x;
  const a={s:'santiere',sr:'santiere',sd:'santiere',sf:'santiere',sm:'santiere',f:'bani',alt:'meniu',aprob:'acasa',raport:S.rol==='om'?'rapoarte':'acasa',foto:'acasa',cer:'acasa',intreb:'acasa',concediu:'acasa'}[h]||h;
  $('#nav').innerHTML=N.map(n=>`<button data-h="${n[0]}" class="${a===n[0]?'a':''}" ${a===n[0]?'aria-current="page"':''}>${I(n[1])}${n[2]}</button>`).join('');if(sus)scrollTo(0,0)}
 const du=h=>{if(location.hash.slice(1)===h)arata(1);else{adanc++;location.hash=h}},ora=()=>new Date().toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'}),zi=d=>new Date(d+'T12:00').toLocaleDateString('ro-RO',{day:'numeric',month:'long'});
-const A={inapoi(){if(adanc>0){adanc-=2;history.back()}else du('acasa')},rol(v){S.rol=v;du('acasa');spune(v==='om'?'Așa vede aplicația un electrician':'Acesta este ecranul tău')},tema(v){pune(v);arata()},reset(){location.hash='';location.reload()},
+const A={inapoi(){if(adanc>0){adanc-=2;history.back()}else du('acasa')},rol(v){if(v==='om')return void(location.href='electrician.html');S.rol=v;du('acasa');spune(v==='om'?'Așa vede aplicația un electrician':'Acesta este ecranul tău')},tema(v){pune(v);arata()},reset(){location.hash='';location.reload()},
  alege(v,k){const l=S[k],i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);const c=$('#cant')?.value;arata();if(c)$('#cant').value=c},ore(v){S.ore=Math.min(14,Math.max(.5,S.ore+ +v));arata()},
  ajung(){S.ajuns=ora();arata();spune('Spor la lucru!')},plec(){S.plecat=ora();arata();spune(S.trimis?'O seară bună!':'Mai ai de completat raportul de azi.')},
  trimit(){if(!S.lucrat.length){du('raport/1');return spune('Alege întâi ce ai lucrat.')}S.trimis=true;du('acasa');spune('Raport trimis')},
